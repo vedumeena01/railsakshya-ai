@@ -130,6 +130,7 @@ class Coverage:
     no_speech: dict[str, float] = field(default_factory=dict)  # recording id -> length, when nothing was heard in it
     loose: list[Event] = field(default_factory=list)  # understood, but tied to no opening message
     not_understood: list[Event] = field(default_factory=list)  # heard, transcribed, meaning unknown
+    riddles: list[Event] = field(default_factory=list)  # checked by a person, meaning still unknown
     remarks: set[str] = field(default_factory=set)  # events with words that may report a danger, not yet judged by a person
 
     def absolute(self, seg: Segment) -> float:
@@ -169,6 +170,7 @@ def _answer(target: str, field_name: str, value: str) -> dict[str, str]:
     return {"target_id": target, "field": field_name, "value": value}
 
 
+SAME_PERIOD_S = 600.0
 OWN_NUMBER = "the number is the Gate Keeper's own"
 ON_SHEET = "the number is on the sheet for this train"
 
@@ -189,7 +191,10 @@ def _which(e: Event, name: str, prompt: str) -> Question:
 
 def _gives_no(e: Event, name: str) -> bool:
     """A person has settled that this message does not give this value."""
-    return e.reviewed or f"reviewer: {name} not said" in e.notes
+    if f"reviewer: {name} not said" in e.notes:
+        return True
+    # Checked words settle it only if the system understood all of them: "my number one two" may well be the private number.
+    return e.reviewed and not any(n.startswith("number with no clear meaning") for n in e.notes)
 
 
 def _tied(d: Draft, e: Event) -> bool:
@@ -234,12 +239,12 @@ def _doubts(ctx: _Ctx, events: Sequence[Event], about: str | None = None) -> lis
     for e in events:
         if e.id in ctx.draft.ambiguous or (ctx.draft.contested and e.act is Act.GATE_CLOSED):
             out.append(("correlation", "the message could belong to more than one movement"))
+        if e.id in ctx.cover.remarks:  # also when a person typed the words: nobody has said yet what the unknown ones mean
+            out.append(("extraction", "the message has words that a person must hear first"))
+        if not e.act_certain:  # typed words do not settle what kind of message they are
+            out.append(("extraction", "the meaning of the message was inferred, not matched to a known phrase"))
         if e.reviewed:
             continue  # a person has settled what was said
-        if not e.act_certain:
-            out.append(("extraction", "the meaning of the message was inferred, not matched to a known phrase"))
-        if e.id in ctx.cover.remarks:
-            out.append(("extraction", "the message has words that a person must hear first"))
         if e.role_basis == "conflict":
             out.append(("speaker", "the voice and the wording point to different people"))
         if about in e.slots and e.slots[about].method == "human":
@@ -578,6 +583,12 @@ def identify_scenario(d: Draft, earlier: Sequence[Draft], reopen_window_s: float
     return "UNIDENTIFIED"
 
 
+DECIDED_BY = {  # the messages that made identify_scenario choose this scenario
+    "PERMISSION_TO_OPEN": {Act.REQUEST_OPEN, Act.PERMIT_OPEN}, "MOVEMENT_CANCELLED": {Act.CANCELLED}, "PREVIOUS_TRAIN_NOT_PASSED": {Act.PREV_NOT_PASSED},
+    "CLOSURE_CONFIRMATION": {Act.ASK_CLOSED}, "NORMAL_CLOSURE": {Act.INSTRUCT_CLOSE}, "RECLOSURE_AFTER_OPENING": {Act.INSTRUCT_CLOSE},
+}  # fmt: skip
+
+
 def remark(ctx: _Ctx, e: Event) -> Finding:
     """Numbers and times say nothing about a lorry on the track. Built in, so that no rule pack can switch it off."""
     words = " … ".join(dict.fromkeys(e.unexplained))
@@ -594,6 +605,10 @@ def evaluate(d: Draft, scenario: str, pack: RulePack, cover: Coverage, tid: str,
     ctx = _Ctx(d, pack, cover, earlier, everyone)
     findings: list[Finding] = []
     severity: dict[str, str] = {}
+    chosen_by = [e for e in d.events if e.act in DECIDED_BY.get(scenario, set())]
+    supposed = "the message that shows what kind of call this is was not heard clearly" if chosen_by and all(_doubts(ctx, [e]) for e in chosen_by) else ""
+    if any(_time(d.events[0]) - SAME_PERIOD_S <= _time(e) <= d.last + SAME_PERIOD_S for e in cover.riddles):  # it may be a cancellation, or the instruction another reply answers
+        supposed = "nobody has said yet what kind of message another one from the same period is"
     for rid in pack.scenarios[scenario].rules if scenario in pack.scenarios else []:
         rule = pack.rules[rid]
         severity[rid] = rule.severity
@@ -614,6 +629,8 @@ def evaluate(d: Draft, scenario: str, pack: RulePack, cover: Coverage, tid: str,
                     near = [e for m in ctx.everyone if m is not d for e in m.events] + cover.not_understood
                     shaky = [e for e in near if not e.reviewed and first - 60 <= _time(e) <= last + (rule.due_s or 0) + 60]
                     doubts = [("correlation", "another message from the same period, which may belong to this movement, has not been checked")] if shaky else []
+            if supposed and not doubts:
+                doubts = [("extraction", supposed)]
             if doubts:
                 f.question = f.question or next((_whose(ctx, e) if e.id in d.ambiguous else _shown(e) for e in shaky if e.id in d.ambiguous or not e.reviewed), None)
                 f.result = R.HUMAN_REVIEW_REQUIRED

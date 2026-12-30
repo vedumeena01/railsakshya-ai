@@ -25,7 +25,7 @@ from ai_engine.metrics import wilson
 from ai_engine.pipeline import Correction, analyse_segments, corrected, evaluate_events, overall
 from ai_engine.rules import FIELD_NAMES as NAMES
 from ai_engine.rules import SPOKEN_OF
-from ai_engine.schema import HEARD_AS_SHOWN, Act, Analysis, Question
+from ai_engine.schema import DANGER, HEARD_AS_SHOWN, NO_DANGER, NOTHING_NEW, Act, Analysis, Question, Segment
 from benchmarks.bench_audio import EPOCH, FOLDER, RECOGNITION_CODE, with_gates
 from benchmarks.harness import packs
 from datasets.scenarios import expected
@@ -47,6 +47,9 @@ class Reviewer:
 
     def heard(self, a: Analysis, event_id: str) -> dict[str, Any] | None:
         recording = event_id.partition(".s")[0]
+        text = next((e.text for e in a.events if e.id == event_id), None)
+        if exact := next((t for t in self.turns[recording] if t["text"] == text), None):  # one of several messages typed for this passage
+            return exact
         s = next((s for s in a.segments if s.id == event_id.rpartition(".e")[0]), None)
         return self.turn(recording, s.start, s.end) if s else self.turns[recording][0]
 
@@ -56,6 +59,7 @@ class Reviewer:
         if not mine:  # the system found no speech in this call
             return "typed", Correction(target_id=recording, field="text", value="\n".join(t["text"] for t in self.turns[recording]) or "-")
         seg = max(mine, key=lambda s: min(end, s.end) - max(start, s.start))
+        self.typed.add(seg.id)
         said = []
         for t in self.turns[recording]:
             if max(mine, key=lambda s: min(s.end, t["end"]) - max(s.start, t["start"])).id == seg.id:
@@ -70,13 +74,15 @@ class Reviewer:
         if passage and sum(min(passage.end, t["end"]) - max(passage.start, t["start"]) > 0.6 * (t["end"] - t["start"]) for t in self.turns[passage.recording_id]) > 1 and passage.id not in self.typed:
             self.typed.add(passage.id)  # two messages under one question: a person would type both
             return self.retype(a, q.recording_id, passage.start, passage.end)
+        if q.field == "remark":  # none of the calls in these sets reports a danger, except the ones made for it
+            return "chosen", Correction(**q.answers[DANGER if turn and turn["act"] == Act.OTHER else NO_DANGER])
         if q.field in ("gate", "train", "direction", "pn"):
             if q.field in truth:
                 return "chosen" if truth[q.field] in q.answers else "value typed", Correction(target_id=q.event_id or "", field=q.field, value=truth[q.field])
             pick = q.answers.get("not said")
         elif q.field == "act":
             pick = next((v for v in q.answers.values() if turn and v["value"] == turn["act"]), None)
-            if pick is None and turn is None:
+            if pick is None and (turn is None or (passage and passage.id in self.typed)):  # typing it did not help: say that it is something else
                 pick = q.answers.get("no")
         elif q.field == "association":
             if "yes" in q.answers:
@@ -99,6 +105,20 @@ class Reviewer:
         elif q.field == "confirm":
             pick = q.answers["yes"]
         return ("chosen", Correction(**pick)) if pick else self.retype(a, q.recording_id, q.start, q.end)
+
+    def explain(self, a: Analysis, s: Segment, event_id: str) -> tuple[str, Correction]:
+        """A message nobody could place: type it, and if the words are still not known, say what kind of message it is."""
+        if s.id not in self.typed:
+            self.typed.add(s.id)
+            return self.retype(a, s.recording_id, s.start, s.end)
+        text = next(e.text for e in a.events if e.id == event_id)
+        turn = next((t for t in self.turns[s.recording_id] if t["text"] == text), None) or self.turn(s.recording_id, s.start, s.end)
+        rest = turn and any(e.id != event_id and e.id.rpartition(".e")[0] == s.id and e.act == turn["act"] and self.heard(a, e.id) is turn for e in a.events)  # the end of a message already placed
+        if turn is None or rest:
+            return "chosen", Correction(target_id=event_id, field="confirm", value=NOTHING_NEW)
+        if turn["act"] == Act.OTHER:
+            return "chosen", Correction(target_id=event_id, field="confirm", value=DANGER)
+        return "chosen", Correction(target_id=event_id, field="act", value=turn["act"])
 
     def at(self, turn: dict[str, Any], edge: str) -> float:
         offset = next(o for r, o in self.offsets.items() if any(t is turn for t in self.turns[r]))
@@ -143,7 +163,7 @@ def review(entry: dict[str, Any], folder: Path, code: str) -> dict[str, Any]:
             clip, (kind, fix) = (q.recording_id, q.start, q.end), who.answer(a, q)
         elif a.unlinked_event_ids:
             s = next(s for s in a.segments if s.id == a.unlinked_event_ids[0].rpartition(".e")[0])
-            clip, (kind, fix) = (s.recording_id, s.start, s.end), who.retype(a, s.recording_id, s.start, s.end)
+            clip, (kind, fix) = (s.recording_id, s.start, s.end), who.explain(a, s, a.unlinked_event_ids[0])
         else:
             stuck = "no question offered"
             break

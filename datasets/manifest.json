@@ -187,5 +187,23 @@
    "hi": 17
   },
   "phrasing": "fresh templates"
+ },
+ "audio_danger": {
+  "scenarios": 60,
+  "files": 120,
+  "seed": 5201,
+  "snr_db": [
+   30.0,
+   20.0,
+   12.0,
+   6.0
+  ],
+  "minutes": 22.3,
+  "by_language": {
+   "te": 23,
+   "hi": 25,
+   "en": 12
+  },
+  "phrasing": "dev templates with fresh remarks"
  }
 }

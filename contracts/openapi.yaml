@@ -4,7 +4,7 @@ info:
   title: RailSakshya AI
   description: Decision support for authorised reviewers. Not a safety clearance and not an instruction to move a train or operate a gate. Judged
     against a DEMONSTRATION rule pack that no railway authority has approved.
-  version: 1.1.0
+  version: 1.1.1
 paths:
   /api/v1/health:
     get:

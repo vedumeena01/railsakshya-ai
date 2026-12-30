@@ -1,25 +1,98 @@
 {
  "date": "2026-12-30",
  "sets": [
-  "final",
-  "final2",
-  "final3"
+  "final4",
+  "unseen"
  ],
  "synthetic": true,
  "meaning": [
   "The forced version believes the best transcript. A value it did not hear, or that differs, is a deviation.",
   "It stands for a simple \"transcribe, then match\" system. It is our own construction, not somebody's product."
  ],
- "correct_calls_accused": "90/98",
+ "correct_calls_accused": "64/69",
  "accused_95ci": [
-  0.847,
-  0.958
+  0.841,
+  0.969
  ],
- "faulty_calls_passed": "0/71",
- "accused_by_noise": {
-  "12 dB": "23/24",
-  "20 dB": "16/19",
-  "30 dB": "21/25",
-  "6 dB": "30/30"
+ "faulty_calls_passed": "0/45",
+ "with_a_third_outcome": {
+  "correct_calls_accused": "0/69",
+  "correct_calls_settled": "5/69"
+ },
+ "by_set": {
+  "final4": {
+   "correct_calls_accused": "31/36",
+   "accused_95ci": [
+    0.713,
+    0.939
+   ],
+   "faulty_calls_passed": "0/19",
+   "with_a_third_outcome": {
+    "correct_calls_accused": "0/36",
+    "correct_calls_settled": "5/36"
+   }
+  },
+  "unseen": {
+   "correct_calls_accused": "33/33",
+   "accused_95ci": [
+    0.896,
+    1.0
+   ],
+   "faulty_calls_passed": "0/26",
+   "with_a_third_outcome": {
+    "correct_calls_accused": "0/33",
+    "correct_calls_settled": "0/33"
+   }
+  }
+ },
+ "by_noise": {
+  "6 dB": {
+   "correct_calls_accused": "20/20",
+   "accused_95ci": [
+    0.839,
+    1.0
+   ],
+   "faulty_calls_passed": "0/11",
+   "with_a_third_outcome": {
+    "correct_calls_accused": "0/20",
+    "correct_calls_settled": "0/20"
+   }
+  },
+  "12 dB": {
+   "correct_calls_accused": "16/17",
+   "accused_95ci": [
+    0.73,
+    0.99
+   ],
+   "faulty_calls_passed": "0/11",
+   "with_a_third_outcome": {
+    "correct_calls_accused": "0/17",
+    "correct_calls_settled": "0/17"
+   }
+  },
+  "20 dB": {
+   "correct_calls_accused": "13/13",
+   "accused_95ci": [
+    0.772,
+    1.0
+   ],
+   "faulty_calls_passed": "0/13",
+   "with_a_third_outcome": {
+    "correct_calls_accused": "0/13",
+    "correct_calls_settled": "0/13"
+   }
+  },
+  "30 dB": {
+   "correct_calls_accused": "15/19",
+   "accused_95ci": [
+    0.567,
+    0.915
+   ],
+   "faulty_calls_passed": "0/10",
+   "with_a_third_outcome": {
+    "correct_calls_accused": "0/19",
+    "correct_calls_settled": "5/19"
+   }
+  }
  }
 }

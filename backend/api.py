@@ -28,7 +28,7 @@ from .config import LOOPBACK, ROLES, Settings
 from .service import NEARBY_S, Service, blank_stages
 from .store import new_id
 
-API_VERSION = "1.1.0"
+API_VERSION = "1.1.1"
 IST = timezone(timedelta(hours=5, minutes=30))
 MEDIA = {".wav": "audio/wav", ".mp3": "audio/mpeg", ".flac": "audio/flac", ".ogg": "audio/ogg", ".m4a": "audio/mp4"}
 JOBS_SQL = "SELECT j.*, r.filename, r.station, r.duration_s, r.data_origin, r.recorded_at, r.uploaded_at FROM jobs j JOIN recordings r ON r.id=j.recording_id"

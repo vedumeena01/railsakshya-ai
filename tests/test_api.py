@@ -95,6 +95,7 @@ def test_message_nobody_understood_keeps_the_recording_open(api: Api) -> None:
     a = api.analysis(job)
     note = next(r for r in a["rule_evaluations"] if r["rule_id"] == "S02")
     assert a["overall_verdict"] == "REVIEW_REQUIRED" and {t["verdict"] for t in a["transactions"]} == {"COMPLIANT"}
+    assert {"nothing new", "instruction to close", "cancellation", "danger"} <= set(note["question"]["options"])  # unknown wording is not a dead end
     r = api.post(f"/jobs/{job}/reviews", json=REVIEW | {"decision": "CORRECT_FIELDS", "answers": [note["question"]["answers"]["nothing new"]]})
     assert r.status_code == 201
     a = api.analysis(job)

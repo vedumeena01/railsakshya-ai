@@ -66,6 +66,11 @@ def _fit(d: Draft, e: Event) -> tuple[int, list[str]]:
     return agree, clash
 
 
+def _unheard(d: Draft, e: Event) -> int:
+    """How many particulars of this message the movement neither confirms nor contradicts, because it has no value for them."""
+    return sum(name in e.slots and e.slots[name].best != UNHEARD and not d.values(name) for name in KEYS)
+
+
 def _continues(d: Draft, e: Event) -> bool:
     """The rest of an instruction that was cut in two: same speaker's number, nothing else new."""
     first = d.events[-1]
@@ -91,6 +96,12 @@ def _attach(e: Event, pool: list[Scored]) -> bool:
             names = ", ".join("/".join(sorted(d.values("train"))) or "?" for d in best)
             target.notes.append(f"the {e.act.value} message does not say which movement it answers (could be: {names})")
             for d in best:
+                d.contested = True
+        elif e.act is Act.GATE_CLOSED and not names_train and (rivals := [d for d, n in clean if d is not target and n + _unheard(d, e) >= top]):
+            # "Gate 83 closed" fits the movement that names gate 83, but also one whose gate number was not made out.
+            names = ", ".join("/".join(sorted(d.values("train"))) or "?" for d in [target, *rivals])
+            target.notes.append(f"the {e.act.value} message may answer another movement whose particulars were not made out (could be: {names})")
+            for d in [target, *rivals]:
                 d.contested = True
         if len(best) > 1 or (target.contested and not names_train):
             target.ambiguous.append(e.id)

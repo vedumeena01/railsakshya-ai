@@ -19,4 +19,4 @@ export const API_BASE_URL: string =
 export const ALLOWED_AUDIO_EXTENSIONS = ['.wav', '.mp3', '.flac', '.ogg', '.m4a'] as const;
 export const MAX_AUDIO_SIZE_BYTES = 50 * 1024 * 1024; // 50 MB (proposed contract limit)
 export const RULE_PACK_DEFAULT_VERSION = 'demo-page-0.1.0-draft';
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.1.1';

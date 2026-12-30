@@ -78,14 +78,15 @@ def _pool(kind: str, seen: list[str], partial: bool, fm: Formats) -> set[str]:
 
 
 def _acoustic(kind: str, seen: list[str], area: tuple[int, int], exact: tuple[int, int] | None, words: list[str],
-              language: str, scorer: PhraseScorer, cfg: ExtractConfig) -> list[Reading]:  # fmt: skip
+              language: str, scorer: PhraseScorer, cfg: ExtractConfig, garbled: bool = False) -> list[Reading]:  # fmt: skip
     """Score every other value of the same shape against the audio itself.
 
     `area` may hold unknown words beside the number at `exact`: they can be a misheard part of
-    it, so values are tried with and without the word that follows.
+    it, so values are tried with and without the word that follows. A garbled number may also
+    have swallowed a digit ("eight zero" written as one word like "eight"), so other lengths count too.
     """
     lo, hi = area
-    pool = _pool(kind, seen, exact is None or lo < exact[0], cfg.formats)
+    pool = _pool(kind, seen, garbled or exact is None or lo < exact[0], cfg.formats)
     after = " ".join(words[exact[1] : hi]) if exact else ""
     options = [(v, f"{form} {tail}".strip()) for v in sorted(pool | set(seen)) for form in spoken_forms(v, language) for tail in {"", after}]
     if not options:
@@ -122,7 +123,7 @@ def _number_slot(kind: str, span: NumberSpan, first: int, words: list[str], time
     partial = first < span.start
     end = span.end + bool(suffix)
     follows = end < len(words) and not lexicon.known(words[end]) and not is_number(words[end])
-    readings = _acoustic(kind, fits, (first, end + follows), (span.start, end), words, seg.language, scorer, cfg) if scorer and fits else []
+    readings = _acoustic(kind, fits, (first, end + follows), (span.start, end), words, seg.language, scorer, cfg, not span.exact) if scorer and fits else []
     if kind == "train" and not fits:
         slot = _read_digits(first, words, times, seg, scorer, cfg)
         if slot:
@@ -133,7 +134,7 @@ def _number_slot(kind: str, span: NumberSpan, first: int, words: list[str], time
         readings = _keep_written(readings or [Reading(value=fits[0], weight=1.0, origin="asr")], longer)
     # Sound before the number that no longer reading explains means part of it was lost.
     well_formed = bool(fits) and (not partial or (bool(readings) and (len(readings[0].value) > len(fits[0]) or bool(cfg.formats.known_gates))))
-    checked = bool(readings) or _trusted(span.start, end, times, seg, cfg)
+    checked = (bool(readings) or _trusted(span.start, end, times, seg, cfg)) and not (end == len(words) and _cut_short(words[end - 1], seg))
     if not readings:
         chosen = (fits or list(span.readings[:1]))[: cfg.max_readings]
         readings = [Reading(value=v, weight=1 / len(chosen), origin="asr" if span.exact else "lexical") for v in chosen]
@@ -208,6 +209,13 @@ def _run_on(kind: str, span: NumberSpan, words: list[str], cfg: ExtractConfig) -
                 if s.start == 0 and s.end == span.end - span.start + 1 and (longer := s.fitting(lambda r: cfg.formats.fits(kind, r))):
                     return longer[0]
     return None
+
+
+def _cut_short(last: str, seg: Segment) -> bool:
+    """A passage that ends in "twenty" may have lost the "one" of twenty-one, and sound that is not there cannot be checked."""
+    if seg.asr_provider == HUMAN_TRANSCRIPT:
+        return False
+    return any(len(r) == 2 and r[1] == "0" and r[0] > "1" for s in find_numbers([last]) for r in s.readings)
 
 
 def _trusted(first: int, last: int, times: list[Word] | None, seg: Segment, cfg: ExtractConfig) -> bool:

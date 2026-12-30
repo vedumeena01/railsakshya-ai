@@ -77,7 +77,7 @@ def retype(events: list[Event], segments: list[Segment], recordings: Sequence[Re
                     e.id = f"{s.id}.e{n}"
                     heard.append(e)
             for e in heard:
-                e.reviewed, e.act_certain, e.at = True, e.act is not Act.OTHER, None if at is None else at + e.start
+                e.reviewed, e.act_certain, e.at = True, e.act_certain and e.act is not Act.OTHER, None if at is None else at + e.start
                 e.role = ACT_ROLE.get(e.act, s.role)
                 e.role_basis = "human"
                 out.append(e)
@@ -132,6 +132,10 @@ def apply_corrections(events: list[Event], segments: list[Segment], corrections:
             if c.value == Act.OTHER.value:  # "no, it is not that" does not say what it is
                 e.notes.append(f"reviewer: not {e.act.value}")
             e.act, e.act_method, e.act_certain = Act(c.value), "human", True
+            if e.act is Act.READBACK and "pn" in e.slots:
+                e.pn_kind = "readback"
+            elif "pn" in e.slots and e.act in ACT_ROLE and e.pn_kind != "readback":  # who gives this message is part of its meaning
+                e.pn_kind = "master" if ACT_ROLE[e.act] is Role.SM else "gate"
         elif c.field == "role":
             e.role, e.role_basis = Role(c.value), "human"
             if "pn" in e.slots and e.pn_kind != "readback":
@@ -143,8 +147,8 @@ def apply_corrections(events: list[Event], segments: list[Segment], corrections:
                 start=old.start if old else e.start, end=old.end if old else e.end,
                 time_precision=old.time_precision if old else "segment", method="human", checked=True,
             )  # fmt: skip
-            if c.field == "pn" and e.pn_kind is None:
-                e.pn_kind = {Role.SM: "master", Role.GK: "gate"}.get(e.role, "unknown")
+            if c.field == "pn" and e.pn_kind is None:  # a number in a read-back is the Station Master's, whoever says it
+                e.pn_kind = "readback" if e.act is Act.READBACK else {Role.SM: "master", Role.GK: "gate"}.get(ACT_ROLE.get(e.act, e.role), "unknown")
     return list(out.values())
 
 
@@ -165,6 +169,12 @@ def open_remarks(events: list[Event], segments: Sequence[Segment], cfg: EngineCo
     return {e.id for e in events if e.segment_id not in settled and (e.warning or len(e.unexplained) >= (1 if e.segment_id in typed else cfg.unknown_words))}
 
 
+def _riddle(e: Event) -> bool:
+    """A person has been at this message, and the system still does not know what kind of message it is. Until somebody says so, it may change what the call should contain."""
+    odd = e.slots or any(n.startswith("number with no clear meaning") for n in e.notes) or len(e.text.split()) >= MIN_WORDS
+    return e.act is Act.OTHER and (e.reviewed or e.act_method == "human") and bool(odd) and f"reviewer: {NOTHING_NEW}" not in e.notes
+
+
 def evaluate_events(events: list[Event], segments: list[Segment], recordings: Sequence[RecordingInfo], packs: Sequence[RulePack],
                     cfg: EngineConfig, covered_until: float | None = None, corrections: Sequence[Correction] = (), about: str | None = None) -> tuple[list[Transaction], list[str]]:  # fmt: skip
     """Correlate and judge. Separate from extraction so a correction can be re-run in milliseconds.
@@ -176,10 +186,12 @@ def evaluate_events(events: list[Event], segments: list[Segment], recordings: Se
     silent = {c.target_id for c in corrections if c.field == "speech" and c.value == "no"}
     by_rec = {r.id: r for r in recordings}
     remarks = open_remarks(events, segments, cfg)
+    riddles = {e.id: e for e in events if _riddle(e)}
     cover = Coverage(
         until=covered_until, segments={s.id: s for s in segments}, clock={r.id: r.clock_uncertainty_s for r in recordings},
         base={r.id: r.started_at for r in recordings},
-        not_understood=[e for e in events if e.act is Act.OTHER and not e.reviewed and (e.slots or e.id in remarks or len(e.text.split()) >= MIN_WORDS)], remarks=remarks,
+        not_understood=[e for e in events if e.id in riddles or (e.act is Act.OTHER and not e.reviewed and (e.slots or e.id in remarks or len(e.text.split()) >= MIN_WORDS))], remarks=remarks,
+        riddles=list(riddles.values()),
         no_speech={r.id: r.quality.duration_s for r in recordings if r.quality and r.id not in silent and not any(s.recording_id == r.id for s in segments)},
         poor_audio={r.id: r.quality.problems for r in recordings if r.quality and r.quality.grade != "good"},
         touched=frozenset(r.id for r in recordings for c in corrections if c.target_id == r.id or c.target_id.startswith(f"{r.id}.")),
@@ -217,7 +229,7 @@ def evaluate_events(events: list[Event], segments: list[Segment], recordings: Se
             when = d.events[0].at
             out.append(evaluate(d, identify_scenario(d, drafts[:i]), pack_for(packs, when), cover, f"T-{d.events[0].id}", drafts[:i], drafts))
     # A loose departure notice is harmless, and so is small talk. Anything else that nobody explained keeps the recording open.
-    return out, [e.id for e in events if e.id not in linked and (e.id in remarks or (not e.reviewed and e.act is not Act.DEPARTED and (e.act is not Act.OTHER or e.slots)))]
+    return out, [e.id for e in events if e.id not in linked and (e.id in remarks or e.id in riddles or (not e.reviewed and e.act is not Act.DEPARTED and (e.act is not Act.OTHER or e.slots)))]
 
 
 def overall(transactions: Sequence[Transaction], unexplained: Sequence[str]) -> Outcome:

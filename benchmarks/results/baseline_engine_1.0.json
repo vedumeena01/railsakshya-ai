@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-30",
+ "sets": [
+  "final",
+  "final2",
+  "final3"
+ ],
+ "synthetic": true,
+ "meaning": [
+  "The forced version believes the best transcript. A value it did not hear, or that differs, is a deviation.",
+  "It stands for a simple \"transcribe, then match\" system. It is our own construction, not somebody's product."
+ ],
+ "correct_calls_accused": "90/98",
+ "accused_95ci": [
+  0.847,
+  0.958
+ ],
+ "faulty_calls_passed": "0/71",
+ "accused_by_noise": {
+  "12 dB": "23/24",
+  "20 dB": "16/19",
+  "30 dB": "21/25",
+  "6 dB": "30/30"
+ }
+}

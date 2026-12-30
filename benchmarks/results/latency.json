@@ -6,108 +6,136 @@
   "ram_gb": 15.6,
   "gpu": "none used"
  },
- "other_load_percent": 5.2,
+ "other_load_percent": 3.0,
  "synthetic": true,
- "recordings": 12,
- "audio_s": 162.3,
- "real_time_factor": 0.426,
- "seconds_per_recording_median": 4.81,
- "seconds_per_recording_max": 11.02,
- "judging_share": 0.033,
+ "recordings": 16,
+ "audio_s": 199.8,
+ "real_time_factor": 0.434,
+ "seconds_per_recording_median": 4.92,
+ "seconds_per_recording_max": 11.04,
+ "judging_share": 0.05,
  "cores_used_mean": 4.8,
- "peak_memory_mb": 1104,
- "first_recording_with_model_loading_s": 9.7,
+ "peak_memory_mb": 1063,
+ "first_recording_with_model_loading_s": 11.3,
  "rows": [
+  {
+   "file": "D5001-00016-c0.wav",
+   "audio_s": 23.1,
+   "recognition_s": 10.97,
+   "judging_s": 0.33,
+   "cores_used": 3.9
+  },
+  {
+   "file": "D5001-00016-c1.wav",
+   "audio_s": 5.9,
+   "recognition_s": 2.33,
+   "judging_s": 0.72,
+   "cores_used": 4.4
+  },
   {
    "file": "S4101-00010-c0.wav",
    "audio_s": 16.7,
-   "recognition_s": 9.46,
-   "judging_s": 0.28,
-   "cores_used": 3.9
+   "recognition_s": 7.42,
+   "judging_s": 0.35,
+   "cores_used": 4.2
   },
   {
    "file": "S4101-00010-c1.wav",
    "audio_s": 6.7,
-   "recognition_s": 3.28,
-   "judging_s": 0.1,
-   "cores_used": 5.1
+   "recognition_s": 3.06,
+   "judging_s": 0.15,
+   "cores_used": 5.0
   },
   {
    "file": "S4101-00016-c0.wav",
    "audio_s": 18.0,
-   "recognition_s": 8.64,
-   "judging_s": 0.22,
+   "recognition_s": 8.4,
+   "judging_s": 0.3,
    "cores_used": 4.3
   },
   {
    "file": "S4101-00016-c1.wav",
    "audio_s": 6.8,
-   "recognition_s": 2.82,
-   "judging_s": 0.1,
-   "cores_used": 5.2
+   "recognition_s": 2.77,
+   "judging_s": 0.13,
+   "cores_used": 5.3
   },
   {
    "file": "S4101-00021-c0.wav",
    "audio_s": 19.4,
-   "recognition_s": 9.47,
-   "judging_s": 0.3,
+   "recognition_s": 9.43,
+   "judging_s": 0.32,
    "cores_used": 4.2
   },
   {
    "file": "S4101-00021-c1.wav",
    "audio_s": 4.5,
-   "recognition_s": 1.87,
-   "judging_s": 0.07,
-   "cores_used": 6.0
+   "recognition_s": 1.85,
+   "judging_s": 0.1,
+   "cores_used": 5.8
   },
   {
    "file": "S4101-00029-c0.wav",
    "audio_s": 36.3,
-   "recognition_s": 10.53,
-   "judging_s": 0.49,
+   "recognition_s": 10.36,
+   "judging_s": 0.68,
    "cores_used": 4.2
   },
   {
    "file": "S4101-00029-c1.wav",
    "audio_s": 10.7,
-   "recognition_s": 4.47,
-   "judging_s": 0.14,
+   "recognition_s": 4.59,
+   "judging_s": 0.19,
    "cores_used": 4.5
   },
   {
    "file": "S4101-00029-c2.wav",
    "audio_s": 11.4,
-   "recognition_s": 4.88,
-   "judging_s": 0.14,
+   "recognition_s": 4.86,
+   "judging_s": 0.19,
    "cores_used": 4.6
   },
   {
    "file": "S4101-00037-c0.wav",
    "audio_s": 16.7,
-   "recognition_s": 7.57,
-   "judging_s": 0.21,
+   "recognition_s": 7.74,
+   "judging_s": 0.34,
    "cores_used": 4.4
   },
   {
    "file": "S4101-00037-c1.wav",
    "audio_s": 5.5,
-   "recognition_s": 2.25,
-   "judging_s": 0.08,
+   "recognition_s": 2.28,
+   "judging_s": 0.11,
    "cores_used": 5.5
+  },
+  {
+   "file": "S4101-00056-c0.wav",
+   "audio_s": 12.2,
+   "recognition_s": 5.33,
+   "judging_s": 0.21,
+   "cores_used": 4.7
+  },
+  {
+   "file": "S4101-00056-c1.wav",
+   "audio_s": 2.7,
+   "recognition_s": 1.0,
+   "judging_s": 0.02,
+   "cores_used": 6.4
   },
   {
    "file": "S4101-00064-c0.wav",
    "audio_s": 22.0,
-   "recognition_s": 9.24,
-   "judging_s": 0.36,
+   "recognition_s": 9.13,
+   "judging_s": 0.46,
    "cores_used": 4.2
   },
   {
    "file": "S4101-00064-c1.wav",
    "audio_s": 4.3,
-   "recognition_s": 1.78,
-   "judging_s": 0.07,
-   "cores_used": 6.0
+   "recognition_s": 1.8,
+   "judging_s": 0.09,
+   "cores_used": 5.9
   }
  ]
 }

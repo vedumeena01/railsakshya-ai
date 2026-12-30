@@ -8,8 +8,8 @@ from datetime import UTC, datetime
 from typing import Any
 
 from ai_engine.pipeline import corrected
-from ai_engine.rules import RulePack
-from ai_engine.schema import UNHEARD, Act, CheckResult, Event, Finding, Segment, Slot, Transaction
+from ai_engine.rules import SPOKEN_OF, RulePack
+from ai_engine.schema import DANGER, NOTHING_NEW, UNHEARD, Act, CheckResult, Event, Finding, Segment, Slot, Transaction
 
 from . import contract as c
 from .service import STAGES, Service
@@ -212,11 +212,15 @@ class Presenter:
             def says(field: str, value: str, event: Event = e) -> dict[str, str]:
                 return {"target_id": event.id, "field": field, "value": value}
 
+            # Wording the system has never met must not be a dead end: the person says what kind of message it is, and the rules go on from there.
+            answers = {NOTHING_NEW: says("confirm", NOTHING_NEW)} | {name: says("act", act.value) for act, name in SPOKEN_OF.items() if act is not e.act} | {DANGER: says("confirm", DANGER)}
             q = c.ReviewQuestion(
-                prompt=f'What does this message say? It was recognised as "{e.text[:160]}".', field="act", options=["nothing new", "train cancelled", "earlier train not passed", "departure notice"],
-                recording_id=e.recording_id, start_sec=e.start, end_sec=e.end, accepts_value=False, event_id=e.id, passage_id=e.segment_id,
-                answers={"nothing new": says("confirm", "nothing new"), "train cancelled": says("act", "CANCELLED"), "earlier train not passed": says("act", "PREV_NOT_PASSED"), "departure notice": says("act", "DEPARTED")},
+                prompt=f'What does this message say? It was recognised as "{e.text[:160]}".', field="act", options=list(answers),
+                recording_id=e.recording_id, start_sec=e.start, end_sec=e.end, accepts_value=False, event_id=e.id, passage_id=e.segment_id, answers=answers,
             )  # fmt: skip
+            if f"reviewer: {DANGER}" in e.notes:
+                out.append(self._note("S02", "Every message is understood and belongs to a transaction", "A reviewer heard a sign of danger in this message. Escalate it; the figures of the call do not settle this.", e))
+                continue
             why = f'This message may report {e.warning}: "{" … ".join(e.unexplained)}". It belongs to no transaction, so the recording cannot be called compliant.' if e.warning else "One message could not be tied to any transaction, so the recording cannot be called compliant."
             out.append(self._note("S02", "Every message is understood and belongs to a transaction", why, e, q))
         return out
