@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from .numbers import bare
 from .schema import UNHEARD, Act, Event
 
 OPENERS = {Act.INSTRUCT_CLOSE, Act.ASK_CLOSED}
@@ -44,6 +45,11 @@ def _time(e: Event) -> float:
     return e.at if e.at is not None else e.start
 
 
+def letter_left_out(a: str, b: str) -> bool:
+    """12 and 12A may be the same gate said in short, or two gates."""
+    return a != b and bare(a) == bare(b) and bare(a) in (a, b)
+
+
 def _fit(d: Draft, e: Event) -> tuple[int, list[str]]:
     """(number of particulars that agree, particulars that contradict)."""
     agree, clash = 0, []
@@ -53,6 +59,8 @@ def _fit(d: Draft, e: Event) -> tuple[int, list[str]]:
             continue
         if known & set(slot.values) or (not slot.well_formed and any(v.endswith(slot.best) for v in known)):
             agree += 1  # equal, or a shortened number: "seven two zero" for 12720
+        elif name == "gate" and any(letter_left_out(a, b) for a in known for b in slot.values):
+            agree += 1  # "gate 12" for 12A: the rules ask about it
         else:
             clash.append(name)
     return agree, clash

@@ -22,7 +22,7 @@ from typing import Any, Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, model_validator
 
-from .correlate import OPENERS, Draft
+from .correlate import OPENERS, Draft, letter_left_out
 from .schema import DANGER, HEARD_AS_SHOWN, NO_DANGER, UNHEARD, UNRELATED, Act, CheckResult, Event, Evidence, Finding, Outcome, Question, Role, Segment, Slot, Transaction
 
 R = CheckResult
@@ -36,12 +36,13 @@ class Rule(BaseModel):
     model_config = ConfigDict(extra="forbid")
     title: str
     source: str
-    check: Literal["required", "order", "agree", "pn_readback", "pn_distinct", "interval", "association", "trains_passed"]
+    check: Literal["required", "order", "agree", "pn_readback", "pn_distinct", "interval", "association", "trains_passed", "pn_fresh"]
     severity: Literal["deviation", "review", "info"] = "deviation"
     event: Act | None = None
     slot: str | None = None
     due_after: Act | None = None
     due_s: float | None = None
+    later: bool = False  # only a message after `due_after` counts
     first: Act | None = None
     then: Act | None = None
     min_s: float | None = None
@@ -169,6 +170,7 @@ def _answer(target: str, field_name: str, value: str) -> dict[str, str]:
 
 
 OWN_NUMBER = "the number is the Gate Keeper's own"
+ON_SHEET = "the number is on the sheet for this train"
 
 
 def _question(e: Event, slot: Slot, who: str) -> Question:
@@ -350,7 +352,9 @@ def _missing(ctx: _Ctx, rid: str, rule: Rule, what: str, partial: Sequence[Event
             return _finding(ctx, rid, rule, R.HUMAN_REVIEW_REQUIRED, f"No {what} matches this movement, but one was heard whose numbers fit no instruction.", [anchor, e], question=q, error_source="correlation")
         unclear = [s for s in ctx.cover.segments.values() if not s.intelligible and t0 - 30 <= ctx.cover.absolute(s) <= horizon + 60]
         if not unclear:
-            puzzling = [e for e in ctx.cover.not_understood if f"reviewer: not {rule.event}" not in e.notes and t0 - 30 <= _time(e) <= horizon + 60]
+            # So may a message of this movement whose meaning was only guessed, or that has unknown words.
+            guessed = [e for e in ctx.draft.events if e is not anchor and e.act is not rule.event and e.act not in OPENERS and not e.reviewed and (not e.act_certain or e.id in ctx.cover.remarks)]
+            puzzling = [e for e in [*ctx.cover.not_understood, *guessed] if f"reviewer: not {rule.event}" not in e.notes and t0 - 30 <= _time(e) <= horizon + 60]
             if puzzling:
                 e = puzzling[0]
                 q = Question(field="act", event_id=e.id, prompt=f"Is this message the {what}?", options=["yes", "no"], recording_id=e.recording_id, start=e.start, end=e.end,
@@ -370,6 +374,8 @@ def _check(ctx: _Ctx, rid: str, rule: Rule) -> Finding:
         assert rule.event
         label = SPOKEN_OF.get(rule.event, rule.event.value.replace("_", " ").lower()) + (" with a private number" if rule.slot == "pn" else "")
         found = ctx.events(rule.event)
+        if rule.later and rule.due_after and (start := ctx.first(rule.due_after)):
+            found = [e for e in found if _time(e) > _time(start)]
         if not found:
             return _missing(ctx, rid, rule, label)
         if rule.slot:
@@ -411,6 +417,12 @@ def _check(ctx: _Ctx, rid: str, rule: Rule) -> Finding:
                 return _finding(ctx, rid, rule, R.NOT_APPLICABLE, f"No message in which the other party would repeat the {name} was found.", [instr])
             q = _which(due, rule.slot, f"Which {name} does this message give, if any?")
             return _finding(ctx, rid, rule, R.HUMAN_REVIEW_REQUIRED, f"The reply was heard, but no {name} was made out in it, so agreement is not shown.", [instr, due], question=q, pivot_fields=[rule.slot], error_source="transcription")
+        for a, sa, b, sb in pairs:
+            if rule.slot == "gate" and letter_left_out(sa.best, sb.best):
+                e, s = (a, sa) if sa.best < sb.best else (b, sb)  # the one without the letter
+                ask = Question(field="gate", event_id=e.id, prompt=f"Is a letter spoken after gate number {s.best}?", options=sorted({sa.best, sb.best}), recording_id=e.recording_id, start=max(0.0, s.start - 1.0), end=s.end + 1.0,
+                             answers={v: _answer(e.id, "gate", v) for v in sorted({sa.best, sb.best})}) if s.method != "human" else None  # fmt: skip
+                return _finding(ctx, rid, rule, R.HUMAN_REVIEW_REQUIRED, f"One party said gate {sa.best}, the other {sb.best}. These can be two different gates.", [a, b], question=ask, pivot_fields=["gate"], error_source="transcription")
         return _compare(ctx, rid, rule, pairs, lambda x, y: x == y, "Both parties said {a}.", "instructed {a}, repeated as {b}")
     if rule.check in ("pn_readback", "pn_distinct"):
         giver = next((e for e in d.events if e.pn_kind == "master" and "pn" in e.slots), None)
@@ -436,6 +448,8 @@ def _check(ctx: _Ctx, rid: str, rule: Rule) -> Finding:
         return _interval(ctx, rid, rule)
     if rule.check == "trains_passed":
         return _trains_passed(ctx, rid, rule)
+    if rule.check == "pn_fresh":
+        return _pn_fresh(ctx, rid, rule)
     if d.ambiguous:
         amb = [e for e in d.events if e.id in d.ambiguous]
         return _finding(ctx, rid, rule, R.CONFLICTING_EVIDENCE, " ".join(d.notes), amb, question=_whose(ctx, amb[0]), error_source="correlation")
@@ -500,6 +514,28 @@ def _interval(ctx: _Ctx, rid: str, rule: Rule) -> Finding:
     q = Question(field="interval", event_id=b.id, prompt="Is the interval inside the window? It is too close to the limit to measure automatically.", options=["inside", "outside"],
                  recording_id=b.recording_id, start=b.start, end=b.end, answers={v: _answer(b.id, "interval", v) for v in ("inside", "outside")})  # fmt: skip
     return _finding(ctx, rid, rule, R.HUMAN_REVIEW_REQUIRED, text + ". The measurement is too close to the limit to call.", [a, b], question=q, pivot_fields=["interval"], error_source="audio")
+
+
+def _pn_fresh(ctx: _Ctx, rid: str, rule: Rule) -> Finding:
+    """Did either party give the number of the movement before this one again?"""
+    before = next((d for d in reversed(ctx.earlier) if d.has(*OPENERS) and d.values("gate") & ctx.draft.values("gate")), None)
+    if before is None:
+        return _finding(ctx, rid, rule, R.NOT_APPLICABLE, "No earlier movement at this gate is in the recordings supplied.")
+    seen = False
+    for acts in ((Act.GATE_CLOSED,), tuple(OPENERS)):
+        old, new = (next((e for e in d.events if e.act in acts and "pn" in e.slots and e.slots["pn"].well_formed), None) for d in (before, ctx.draft))
+        if old is None or new is None:
+            continue
+        seen = True
+        if old.slots["pn"].best != new.slots["pn"].best or old.slots["pn"].best == UNHEARD or f"reviewer: {ON_SHEET}" in new.notes:
+            continue
+        v = new.slots["pn"].best
+        q = Question(field="confirm", event_id=new.id, prompt=f"The {_who(new)} gives {v}, the same number as for the train before. Is it really the number on the sheet for this train? If not, escalate it.", options=["yes"],
+                     recording_id=new.recording_id, start=new.start, end=new.end, answers={"yes": _answer(new.id, "confirm", ON_SHEET)})  # fmt: skip
+        return _finding(ctx, rid, rule, R.HUMAN_REVIEW_REQUIRED, f"The {_who(new)} gave {v} for the previous movement at this gate too. By chance this happens about once in {10 ** len(v)} calls.", [old, new], question=q, error_source="protocol")
+    if not seen:
+        return _finding(ctx, rid, rule, R.NOT_APPLICABLE, "The two movements have no private numbers to compare.")
+    return _finding(ctx, rid, rule, R.PASS, "The numbers differ from those of the movement before.")
 
 
 def _trains_passed(ctx: _Ctx, rid: str, rule: Rule) -> Finding:

@@ -3,7 +3,8 @@
 # being accepted as gate 5. A station that is not listed here still works, with more reviews.
 #
 # STN:
-#   gates: ["14", "22", "31"]
+#   gates: ["14", "22", "31A"]
+#   pn_digits: [2]         # how long a private number is here; [2, 3] allows both
 #   line_gate: null        # set only when this logger channel is wired to exactly one gate
 stations:
   DEMO:

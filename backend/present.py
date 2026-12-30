@@ -315,7 +315,7 @@ def dashboard(service: Service, rows: list[dict[str, Any]], gate: str | None) ->
     if gate:
         items = [i for i in items if gate in i.gate_ids]
     kinds: dict[str, set[str]] = {"TIMING": set(), "PN_CORRELATION": set(), "SEQUENCE": set()}
-    gates: dict[str, dict[str, int]] = {}
+    gates: dict[tuple[str, str], dict[str, int]] = {}  # (station, gate): the same number at two stations is two gates
     scenarios: dict[c.Scenario, int] = {}
     checks = {p.id + p.version + rid: CATEGORY.get(r.check, "") for p in service.packs for rid, r in p.rules.items()}
     for i in items:
@@ -327,14 +327,15 @@ def dashboard(service: Service, rows: list[dict[str, Any]], gate: str | None) ->
                 if status_of(f, pack_of(service, t)) == "FAIL" and kind in kinds:
                     kinds[kind].add(i.job_id)
             if t.gate and (not gate or t.gate == gate):
-                gates.setdefault(t.gate, {}).update({t.outcome.value: gates.get(t.gate, {}).get(t.outcome.value, 0) + 1})
+                row_of = gates.setdefault((i.station_code or "", t.gate), {})
+                row_of[t.outcome.value] = row_of.get(t.outcome.value, 0) + 1
     verdicts = [i.overall_verdict for i in items if i.status in ("completed", "failed")]
     origins = {i.data_origin for i in items}
     return c.Dashboard(
         totals=c.Totals(total_recordings=len({i.recording_id for i in items if i.status in ("completed", "failed")}), compliant=verdicts.count("COMPLIANT"), potential_deviations=verdicts.count("POTENTIAL_DEVIATION"),
                         review_required=verdicts.count("REVIEW_REQUIRED"), pending_reviews=sum(i.review_status == "PENDING" and i.status == "completed" for i in items), failed_jobs=verdicts.count("PROCESSING_FAILED"),
                         timing_deviations=len(kinds["TIMING"]), pn_deviations=len(kinds["PN_CORRELATION"]), sequence_deviations=len(kinds["SEQUENCE"]), gates_monitored=len(gates)),
-        gate_breakdown=[c.GateRow(gate_id=g, total=sum(v.values()), compliant=v.get("COMPLIANT", 0), potential_deviations=v.get("POTENTIAL_DEVIATION", 0), review_required=v.get("REVIEW_REQUIRED", 0)) for g, v in sorted(gates.items())],
+        gate_breakdown=[c.GateRow(gate_id=g, station_code=s or None, total=sum(v.values()), compliant=v.get("COMPLIANT", 0), potential_deviations=v.get("POTENTIAL_DEVIATION", 0), review_required=v.get("REVIEW_REQUIRED", 0)) for (s, g), v in sorted(gates.items())],
         scenario_breakdown=[c.ScenarioCount(scenario=s, count=n) for s, n in sorted(scenarios.items())], verdict_distribution=[c.VerdictCount(verdict=v, count=verdicts.count(v)) for v in dict.fromkeys(verdicts)],
         data_origin="AUTHORIZED_REAL" if "AUTHORIZED_REAL" in origins else "LOCAL_TEST" if "LOCAL_TEST" in origins else "SYNTHETIC_DEMO",
     )  # fmt: skip

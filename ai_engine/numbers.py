@@ -229,8 +229,25 @@ def digit_forms(language: str) -> list[tuple[str, str]]:
     return [(str(d), f) for d in range(10) for f in spoken_forms(str(d), language)]
 
 
+# A gate may be numbered 12A. The letter is written as the recogniser spells its name.
+LETTERS = {"te": {"A": "ఎ", "B": "బి", "C": "సి", "D": "డి", "E": "ఇ"}, "hi": {"A": "ए", "B": "बी", "C": "सी", "D": "डी", "E": "ई"}}
+_LETTER_OF = {name: letter for names in LETTERS.values() for letter, name in names.items() if letter != "E"} | {"ఏ": "A", "బీ": "B", "సీ": "C", "డీ": "D"} | {c.lower(): c for c in "ABCDE"}
+
+
+def letter(word: str) -> str:
+    """The gate letter this word names, or nothing. ఈ and ई are left out: they also mean "this"."""
+    return _LETTER_OF.get(word.lower(), "")
+
+
+def bare(gate: str) -> str:
+    return gate.rstrip("ABCDE")
+
+
 def spoken_forms(digits: str, language: str) -> list[str]:
     """Ways a speaker might say `digits`; used to score alternatives against the audio."""
+    if digits and digits[-1].isalpha():
+        name = LETTERS.get(language, {}).get(digits[-1], digits[-1].lower())
+        return [f"{form} {name}" for form in spoken_forms(digits[:-1], language)]
     native: list[str]
     if language == "te":
         native, units, teens, tens = _TE_UNITS, _TE_EN_UNITS, _TE_EN_TEENS, _TE_EN_TENS

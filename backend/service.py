@@ -73,7 +73,7 @@ class Service:
         if not path.exists():
             return {}
         raw = (yaml.safe_load(path.read_text("utf-8")) or {}).get("stations") or {}
-        return {str(k): {"gates": frozenset(str(g) for g in v.get("gates") or ()), "line_gate": v.get("line_gate")} for k, v in raw.items()}
+        return {str(k): {"gates": frozenset(str(g) for g in v.get("gates") or ()), "line_gate": v.get("line_gate"), "pn_digits": tuple(v.get("pn_digits") or (2,))} for k, v in raw.items()}
 
     # --- recognisers ------------------------------------------------------------------------
     @property
@@ -111,9 +111,8 @@ class Service:
 
     def engine_config(self, station: str | None) -> EngineConfig:
         cfg = EngineConfig()
-        gates = self.stations.get(station or "", {}).get("gates")
-        if gates:
-            cfg.extract.formats = Formats(known_gates=gates)
+        if known := self.stations.get(station or ""):
+            cfg.extract.formats = Formats(known_gates=known["gates"], pn=known["pn_digits"])
         return cfg
 
     # --- worker -----------------------------------------------------------------------------

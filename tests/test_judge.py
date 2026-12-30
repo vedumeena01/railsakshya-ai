@@ -192,6 +192,12 @@ def test_gates_with_letters_are_different_gates(language: str, a: str, b: str) -
     assert result(ring(usual(language, i.replace(plain, a)), language)) == V
 
 
+@pytest.mark.parametrize("words", ["okay sir train number 12728 up your private number 47 written down", "okay sir train number 12728 up your private number 47 noted down"])
+def test_down_is_not_always_a_direction(words: str) -> None:
+    assert result(ring(usual("en", reply=words))) == C
+    assert result(ring(usual("en", closed="sir gate number 12 gate is closed and the barrier is down my private number 61"))) == C
+
+
 def test_the_same_gate_number_twice_running_is_questioned() -> None:
     """A Gate Keeper who gives the number of the last train again may be reading it from memory."""
     later = "gate number 12 train number 17015 down is coming close the gate my private number 52"
@@ -205,7 +211,7 @@ def test_everyday_words_for_the_gate(language: str) -> None:
     swaps = {
         "en": [("gate is closed", "barrier is closed"), ("gate is closed", "gate is shut"), ("gate is closed", "gate closed and locked")],
         "hi": [("गेट", "फाटक"), ("बंद कर दिया", "लगा दिया"), ("प्राइवेट नंबर", "पी एन")],
-        "te": [("గేట్", "గేటు"), ("మూసేశాను", "వేశాను"), ("ప్రైవేట్ నంబర్", "పి ఎన్")],
+        "te": [("గేట్", "గేటు"), ("మూసేశాను", "గేటు వేశాను"), ("ప్రైవేట్ నంబర్", "పి ఎన్")],
     }[language]
     for old, new in swaps:
         i, r, z = (x.replace(old, new) for x in SAID[language])

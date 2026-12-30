@@ -318,7 +318,7 @@ def test_summary_counts_by_day_and_gate(api: Api) -> None:
     day = datetime.fromisoformat(a["recording"]["recorded_at"]).astimezone(IST).date().isoformat()
     full = api.get("/dashboard/summary", params={"date_from": day, "date_to": day}).json()
     assert full["totals"]["total_recordings"] == len(jobs) and full["totals"]["timing_deviations"] >= 1
-    assert full["gate_breakdown"][0]["gate_id"] == s.turns[0].truth["gate"]
+    assert full["gate_breakdown"][0]["gate_id"] == s.turns[0].truth["gate"] and full["gate_breakdown"][0]["station_code"] == "TEST"
     assert api.get("/dashboard/summary", params={"date_from": "2020-01-01", "date_to": "2020-01-01"}).json()["totals"]["total_recordings"] == 0
     assert api.get("/dashboard/summary", params={"date_from": "1/2/2026"}).status_code == 400
     assert api.get("/reports/daily", params={"date": day}).text.count("\r\n") > 5
@@ -406,8 +406,24 @@ def test_status_reports_real_state(api: Api) -> None:
     assert pack["active_version"] == pack["rule_packs"][0]["version"] and all(p["approval_status"] == "DRAFT_PENDING_RAILWAY_APPROVAL" for p in pack["rule_packs"])
 
 
+def test_the_same_gate_number_at_two_stations_is_two_gates(api: Api) -> None:
+    s = build("normal", 7, "te", "dev", "Xs")
+    infos = api.script.add(s)
+    for station in ("AAA", "BBB"):
+        for i in infos:
+            api.script.calls[f"{station}{i.filename}"] = api.script.calls[i.filename]
+            api.run(f"{station}{i.filename}", station=station, at=i.started_at)
+    found = api.get("/dashboard/summary").json()
+    assert found["totals"]["gates_monitored"] == 2 and {r["station_code"] for r in found["gate_breakdown"]} == {"AAA", "BBB"}
+
+
+def test_length_of_private_numbers_is_a_station_setting(api: Api) -> None:
+    api.service.stations["THREE"] = {"gates": frozenset(), "line_gate": None, "pn_digits": (3,)}
+    assert api.service.engine_config("THREE").extract.formats.pn == (3,) and api.service.engine_config("TEST").extract.formats.pn == (2,)
+
+
 def test_gate_that_the_station_does_not_have_is_not_trusted(api: Api) -> None:
     s = build("wrong_pn_readback", 7, "te", "dev", "Xg")
-    api.service.stations["TEST"] = {"gates": frozenset({"1"}), "line_gate": None}
+    api.service.stations["TEST"] = {"gates": frozenset({"1"}), "line_gate": None, "pn_digits": (2,)}
     jobs = [api.run(i.filename, at=i.started_at) for i in api.script.add(s)]
     assert {api.analysis(j)["overall_verdict"] for j in jobs} == {"REVIEW_REQUIRED"}

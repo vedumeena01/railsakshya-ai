@@ -1,6 +1,7 @@
-"""Train the fallback intent classifier on the "dev" phrase templates only.
+"""Train the fallback intent classifier on the "dev" and "held" phrase templates.
 
-"held" templates are never read here, which keeps the held-out measurement honest.
+"fresh" templates are never read here, which keeps the measurement on unknown wording honest.
+Practice remarks about a danger are taught as "none of the protocol messages".
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ from sklearn.linear_model import LogisticRegression
 from ai_engine.intent import WEIGHTS, features
 from ai_engine.numbers import spoken_forms
 from ai_engine.schema import Act
-from datasets.phrasebank import CHATTER, DEV, DIRECTION
+from datasets.phrasebank import CHATTER, DANGER, DEV, DIRECTION, HELD
 
 
 def main() -> None:
@@ -25,14 +26,14 @@ def main() -> None:
     texts, labels = [], []
     for lang, acts in DEV.items():
         for act, phrases in acts.items():
-            for phrase in phrases:
+            for phrase in [*phrases, *HELD[lang][act]]:
                 for _ in range(20):
                     fill = {k: rng.choice(spoken_forms(str(rng.randrange(10 ** (n - 1), 10**n)), lang)) for k, n in (("gate", 2), ("train", 5), ("pn", 2))}
                     words = phrase.format(dir=rng.choice(list(DIRECTION[lang].values())), **fill).split()
                     # Drop a word now and then so no single word carries the whole decision.
                     texts.append(" ".join(w for w in words if rng.random() > 0.12))
                     labels.append(act.value)
-        for remark in CHATTER[lang]:
+        for remark in [*CHATTER[lang], *DANGER["dev"]["remark"][lang]]:
             for _ in range(20):
                 texts.append(" ".join(w for w in remark.split() if rng.random() > 0.12))
                 labels.append(Act.OTHER.value)

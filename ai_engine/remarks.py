@@ -38,13 +38,15 @@ WARNING: dict[str, list[str]] = {
 EVERYDAY: dict[str, str] = {
     "te": """హలో సార్ సర్ మేడమ్ గారు అండి అన్న బాబు సరే ఓకే అవును ఆ ఊ నమస్కారం నమస్తే ధన్యవాదాలు థాంక్యూ బాగున్నారా నేను మేము మీరు మీ మా నా మన మాకు నాకు మీకు ఇది అది ఈ ఆ ఇక్కడ అక్కడ ఇప్పుడు ఇప్పుడే ఇంకా ఇక వెంటనే త్వరగా
         స్టేషన్ మాస్టర్ మాస్టారు గేట్‌మ్యాన్ గేట్మ్యాన్ మిత్ర కీపర్ నుంచి నుండి కి కు లో ను ని గా మీద వైపు కోసం కూడా మరియు కానీ అని అంటే వస్తోంది వస్తుంది వస్తున్నది రాబోతోంది ఉంది ఉన్నాను ఉన్నాం చెప్పండి చెబుతున్నాను వినండి వినిపిస్తోందా మాట్లాడుతున్నాను మాట్లాడండి
-        చేయండి చేశాను చేసి చేయగలరు దయచేసి ఇవ్వండి తీసుకోండి ఇస్తున్నాను రాసుకోండి నోట్ నంబర్ నెంబర్ నంబరు ప్రైవేట్ ట్రైన్ గేట్ లైన్ అప్ డౌన్ మళ్ళీ ఒకసారి ఒక్క నిమిషం క్లియర్ పూర్తిగా మొత్తం ముందు సురక్షితంగా వివరాలు మెయిల్ ఎక్స్‌ప్రెస్ ఎక్స్ప్రెస్ ప్యాసింజర్ గూడ్స్ స్పెషల్ బండి రైలు వర్షం ఎక్కువగా సరిగ్గా గట్టిగా""",
+        చేయండి చేశాను చేసి చేయగలరు దయచేసి ఇవ్వండి తీసుకోండి ఇస్తున్నాను రాసుకోండి నోట్ నంబర్ నెంబర్ నంబరు ప్రైవేట్ ట్రైన్ గేట్ లైన్ అప్ డౌన్ మళ్ళీ ఒకసారి ఒక్క నిమిషం క్లియర్ పూర్తిగా మొత్తం ముందు సురక్షితంగా వివరాలు మెయిల్ ఎక్స్‌ప్రెస్ ఎక్స్ప్రెస్ ప్యాసింజర్ గూడ్స్ స్పెషల్ బండి రైలు వర్షం ఎక్కువగా సరిగ్గా గట్టిగా
+        బయలుదేరబోతోంది అలాగే వేసి వేసే ఉందని తాళం చివరి పెట్టె దీపం""",
     "hi": """हेलो हैलो सर साहब जी मैडम भाई भैया ठीक है ओके हां हाँ अच्छा नमस्ते नमस्कार धन्यवाद शुक्रिया कैसे हैं मैं हम आप तुम मेरा मेरी मेरे हमारा आपका आपकी आपके यह ये वह वो इस उस यहां वहां अभी अब और भी तो ही को का की के से में पर ने तक लिए एक बार
         स्टेशन मास्टर गेटमैन गेटमित्र मित्र कीपर बोल रहा रहे रही हूं हूँ हो है हैं था थी थे गया गई गए कर करके करो कीजिए दीजिए दो दिया दी लीजिए लो लिया सुनिए सुनो बोलिए बोलो बताइए बताओ आवाज आ आने आई आया जा जाए कृपया तुरंत जल्दी फिर दोबारा मिनट रुकिए
-        नंबर नम्बर संख्या प्राइवेट गाड़ी ट्रेन गेट लाइन अप डाउन वाली वाला पूरी पूरा तरह सुरक्षित विवरण नोट मेल एक्सप्रेस पैसेंजर मालगाड़ी स्पेशल पहली पहले पिछली देख देखा बारिश बहुत साफ जोर""",
+        नंबर नम्बर संख्या प्राइवेट गाड़ी ट्रेन गेट लाइन अप डाउन वाली वाला पूरी पूरा तरह सुरक्षित विवरण नोट मेल एक्सप्रेस पैसेंजर मालगाड़ी स्पेशल पहली पहले पिछली देख देखा बारिश बहुत साफ जोर
+        आएगी ताला लगा हुआ आखिरी डिब्बे बत्ती देखी चल चुकी हमारे""",
     "en": """hello hi sir madam ok okay yes ya yeah right good morning afternoon evening night thank thanks you i am we are my your our me us it its is was be been the a an this that there here now just at from to for of in on and also then with by has have had will shall can may please kindly
         station master gate gates gatekeeper gateman keeper mitra speaking calling listen hear say said tell again once more minute number numbers private train up down line side coming come leaving going running due expected ready given give giving take note noted down write written complete completely fully secured locked lock properly
-        full particulars details express mail passenger goods special local cabin control loud loudly clear how earlier previous next first before seen see saw still raining heavily""",
+        full particulars details express mail passenger goods special local cabin control loud loudly clear how earlier previous next first before seen see saw still raining heavily start shortly shut stays past went last lamp left go so""",
 }  # fmt: skip
 
 
@@ -137,12 +139,13 @@ def spotting_list() -> tuple[tuple[str, str], ...]:
     return tuple((s, p) for s, p in [*pairs, *(("stop or wait", p) for p in SOUND_ONLY)] if ord(p[0]) > 0x900)
 
 
-def left_over(words: Sequence[str], written: Sequence[str] | None = None, numbers: Iterable[int] = (), sounds: Iterable[tuple[str, str]] = ()) -> Rest:
+def left_over(words: Sequence[str], written: Sequence[str] | None = None, numbers: Iterable[int] = (), sounds: Iterable[tuple[str, str]] = (), corrections: Iterable[int] = ()) -> Rest:
     """`words` as understood; `written` as the recogniser wrote them, if phrases were repaired from the
     sound; `numbers` = positions taken as part of a number (these can still be a warning: "gate number not");
-    `sounds` = warnings from spotting_list() found in the audio itself."""
+    `sounds` = warnings from spotting_list() found in the audio itself; `corrections` = positions of a "no, ..."
+    with which the speaker takes a value back."""
     keys = [key(w) for w in words]
-    done = _explained(keys)
+    done = _explained(keys) | set(corrections)
     warned = _warned(words, keys, done)
     done |= set(numbers)
     rest = [w for i, w in enumerate(words) if i in warned or not (i in done or _is_everyday(keys[i]))]

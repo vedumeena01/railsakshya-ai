@@ -1252,6 +1252,11 @@ components:
         gate_id:
           type: string
           title: Gate Id
+        station_code:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Station Code
         total:
           type: integer
           title: Total

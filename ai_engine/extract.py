@@ -13,11 +13,13 @@ import numpy as np
 
 from . import lexicon, remarks
 from .asr.base import PhraseScorer, Word
-from .numbers import NumberSpan, digit_forms, find_numbers, is_number, spoken_forms
+from .numbers import NumberSpan, bare, digit_forms, find_numbers, is_number, letter, spoken_forms
 from .phonetic import key, tokens
 from .schema import ACT_ROLE, HUMAN_TRANSCRIPT, UNHEARD, Act, Event, Reading, Role, Segment, Slot
 
 ESTIMATE_TOLERANCE = 0.10  # share of the segment length
+BESIDE_DIRECTION = {key(w) for w in ("train", "line", "direction", "side", "express", "mail", "passenger", "goods", "special")}
+BEFORE_DIRECTION = {key(w) for w in ("sorry", "correction", "in", "or")} | lexicon.TAKE_BACK
 DIRECTION_WORDS = {"te": {"UP": "అప్", "DN": "డౌన్"}, "hi": {"UP": "अप", "DN": "डाउन"}}
 
 
@@ -31,7 +33,7 @@ class Formats:
     known_gates: frozenset[str] = frozenset()
 
     def fits(self, kind: str, value: str) -> bool:
-        if len(value) not in getattr(self, kind):
+        if len(bare(value) if kind == "gate" else value) not in getattr(self, kind):
             return False
         return kind != "gate" or not self.known_gates or value in self.known_gates
 
@@ -56,6 +58,7 @@ class _Mention:
     kind: str
     slot: Slot
     pos: int
+    end: int = 0  # word after the value
 
 
 def normalise(text: str) -> str:
@@ -113,29 +116,75 @@ def _when(first: int, last: int, words: list[str], times: list[Word] | None, seg
 
 
 def _number_slot(kind: str, span: NumberSpan, first: int, words: list[str], times: list[Word] | None, seg: Segment, method: str,
-                 scorer: PhraseScorer | None, cfg: ExtractConfig) -> Slot:  # fmt: skip
-    """`first` is before the number when unknown words stand between it and its cue."""
-    fits = span.fitting(lambda r: cfg.formats.fits(kind, r))
+                 scorer: PhraseScorer | None, cfg: ExtractConfig, suffix: str = "") -> Slot:  # fmt: skip
+    """`first` is before the number when unknown words stand between it and its cue. `suffix` is the letter of a gate number."""
+    fits = [v + suffix for v in span.fitting(lambda r: cfg.formats.fits(kind, r + suffix))]
     partial = first < span.start
-    follows = span.end < len(words) and not lexicon.known(words[span.end]) and not is_number(words[span.end])
-    readings = _acoustic(kind, fits, (first, span.end + follows), (span.start, span.end), words, seg.language, scorer, cfg) if scorer and fits else []
+    end = span.end + bool(suffix)
+    follows = end < len(words) and not lexicon.known(words[end]) and not is_number(words[end])
+    readings = _acoustic(kind, fits, (first, end + follows), (span.start, end), words, seg.language, scorer, cfg) if scorer and fits else []
     if kind == "train" and not fits:
         slot = _read_digits(first, words, times, seg, scorer, cfg)
         if slot:
             return slot
     if readings and fits and readings[0].value not in fits:
         readings = _keep_written(readings, fits[0])
-    if fits and follows and (longer := _run_on(kind, span, words, cfg)) and longer != fits[0]:
+    if fits and follows and not suffix and (longer := _run_on(kind, span, words, cfg)) and longer != fits[0]:
         readings = _keep_written(readings or [Reading(value=fits[0], weight=1.0, origin="asr")], longer)
     # Sound before the number that no longer reading explains means part of it was lost.
     well_formed = bool(fits) and (not partial or (bool(readings) and (len(readings[0].value) > len(fits[0]) or bool(cfg.formats.known_gates))))
-    checked = bool(readings) or _trusted(span.start, span.end, times, seg, cfg)
+    checked = bool(readings) or _trusted(span.start, end, times, seg, cfg)
     if not readings:
         chosen = (fits or list(span.readings[:1]))[: cfg.max_readings]
         readings = [Reading(value=v, weight=1 / len(chosen), origin="asr" if span.exact else "lexical") for v in chosen]
-    start, end, precision, tolerance = _when(first, span.end, words, times, seg)
-    return Slot(field=kind, readings=readings, raw_text=" ".join(words[first : span.end]), start=start, end=end,
+    t0, t1, precision, tolerance = _when(first, end, words, times, seg)
+    return Slot(field=kind, readings=readings, raw_text=" ".join(words[first:end]), start=t0, end=t1,
                 time_precision=precision, tolerance_s=tolerance, method=method, well_formed=well_formed, checked=checked)  # fmt: skip
+
+
+def _is_direction(words: list[str], keys: list[str], s: int, e: int) -> bool:
+    """English "up" and "down" are everyday words too: "noted down", "the gate is down". They are a direction
+    beside a number, a train or a line, or when a direction is being corrected."""
+    if e - s > 1 or not words[s].isascii():
+        return True
+    return (s > 0 and (is_number(words[s - 1]) or keys[s - 1] in BESIDE_DIRECTION | BEFORE_DIRECTION)) or (e < len(keys) and keys[e] in BESIDE_DIRECTION)
+
+
+def _gate_letter(words: list[str], at: int, span: NumberSpan, fm: Formats) -> str:
+    """The letter in "gate 12 A". In "gate 12, a passenger train is coming" the same sound is the English article."""
+    found = letter(words[at]) if at < len(words) else ""
+    if not found or (fm.known_gates and not any(r + found in fm.known_gates for r in span.readings)):
+        return ""
+    after = [key(w) for w in words[at + 1 : at + 3]]
+    if words[at].lower() == "a" and after and (not (lexicon.known(words[at + 1]) or is_number(words[at + 1])) or (after[0] == "train" and after[-1] not in lexicon.NUMBER_WORDS)) and after[0] not in ("is", "it", "sir", "has"):
+        return ""
+    return found
+
+
+def _corrections(out: list[_Mention], words: list[str], keys: list[str]) -> tuple[set[int], list[str]]:
+    """People correct themselves: "train 12718 up, sorry, train 12728 up". What is said again replaces what was said
+    first, in the same order, and nothing else is touched. Returns the words that announce it, and a note for each."""
+    strong = lexicon.find("CORRECTION", keys)
+    weak = [(i, i + 1) for i, k in enumerate(keys) if k in lexicon.TAKE_BACK and not any(s <= i < e for s, e in strong)]
+    weak += [(i, i + 2) for i in range(len(keys) - 1) if keys[i : i + 2] == ["i", "mean"]]
+    used, notes = set[int](), list[str]()
+    for s, e in sorted([*strong, *weak]):
+        before, after = [m for m in out if m.pos < s], [m for m in out if m.pos >= e]
+        if not before or not after or ((s, e) in weak and s - before[-1].end > 0):
+            continue
+        lead = words[e : after[0].pos]
+        if len(lead) > 4 or not all(lexicon.known(w) for w in lead):
+            continue  # "sorry for the delay, train ..." announces something new
+        at = max((i for i, m in enumerate(before) if m.kind == after[0].kind), default=None)
+        while at is not None and after:
+            m = after.pop(0)
+            if m.slot.best != UNHEARD:
+                if m.slot.best != before[at].slot.best:
+                    notes.append(f"the speaker corrected the {m.kind} from {before[at].slot.best} to {m.slot.best}")
+                m.slot.method = "correction"
+                used |= set(range(s, e))
+            at = next((i for i in range(at + 1, len(before)) if after and before[i].kind == after[0].kind), None)
+    return used, notes
 
 
 def _keep_written(readings: list[Reading], written: str, share: float = 0.2) -> list[Reading]:
@@ -260,7 +309,7 @@ def _unheard_slot(kind: str, cue: tuple[int, int], words: list[str], times: list
     if kind == "train":
         while hi < len(words) and is_number(words[hi]):
             hi += 1
-    if hi == lo and hi < len(words):
+    if hi == lo and hi < len(words) and kind != "pn":
         return None  # another known phrase follows at once, e.g. "గేట్ నంబర్ ... గేట్"
     readings: list[Reading] = []
     if kind == "train" and hi > lo:
@@ -301,14 +350,14 @@ def _spoken_directions(found: list[_Mention], words: list[str], seg: Segment, sc
         _, a, b = best[ranked[0]]
         slot = Slot(field="direction", readings=[Reading(value=v, weight=kept[v] / sum(kept.values()), origin="acoustic") for v in ranked], raw_text="", start=seg.start + a,
                     end=seg.start + b, method="recovered", checked=best[ranked[0]][0] <= cfg.spot_sure)  # fmt: skip
-        out.append(_Mention("direction", slot, train.pos))
+        out.append(_Mention("direction", slot, train.pos, train.end))
     return out
 
 
 def _mentions(seg: Segment, words: list[str], times: list[Word] | None, scorer: PhraseScorer | None,
-              cfg: ExtractConfig, stray: list[str] | None = None, taken: set[int] | None = None) -> list[_Mention]:  # fmt: skip
+              cfg: ExtractConfig, stray: list[str] | None = None, taken: set[int] | None = None, fixed: tuple[set[int], list[str]] | None = None) -> list[_Mention]:  # fmt: skip
     keys = [key(w) for w in words]
-    fixes = [e for _, e in lexicon.find("CORRECTION", keys)]
+    fixes = [e for _, e in lexicon.find("CORRECTION", keys)] + [i + 1 for i, k in enumerate(keys) if k in lexicon.TAKE_BACK or keys[max(0, i - 1) : i + 1] == ["i", "mean"]]
     cues: list[tuple[int, int, str]] = []
     for kind, concept in (("pn", "PN"), ("train", "TRAIN"), ("gate", "GATE")):
         cues += [(s, e, kind) for s, e in lexicon.find(concept, keys)]
@@ -331,7 +380,7 @@ def _mentions(seg: Segment, words: list[str], times: list[Word] | None, scorer: 
         if before and between_ok:
             kind, method = max(before)[2], "cue"
             answered.add(max(before))
-        elif out and any(out[-1].pos < f <= span.start for f in fixes):
+        elif out and any(out[-1].pos < f <= span.start and span.start - f <= 2 for f in fixes):
             kind, method = out[-1].kind, "correction"  # "forty two, sorry, forty three"
         elif any(len(r) in cfg.formats.train for r in span.readings):
             kind, method = "train", "length"
@@ -342,22 +391,31 @@ def _mentions(seg: Segment, words: list[str], times: list[Word] | None, scorer: 
         first = span.start
         if method == "cue":  # unknown words between the cue and the number may be part of it
             first = max(before)[1]
-        slot = _number_slot(kind, span, first, words, times, seg, method, scorer, cfg)
+        suffix = _gate_letter(words, span.end, span, cfg.formats) if kind == "gate" else ""
+        slot = _number_slot(kind, span, first, words, times, seg, method, scorer, cfg, suffix)
         if slot.well_formed:
-            taken |= set(range(first, span.start))
-        out.append(_Mention(kind, slot, span.start))
+            taken |= set(range(first, span.end + bool(suffix)))
+        out.append(_Mention(kind, slot, span.start, span.end + bool(suffix)))
     for cue in kept:
         if cue not in answered and (cue[2] == "pn" or keys[cue[1] - 1] in lexicon.NUMBER_WORDS):
-            slot = _unheard_slot(cue[2], cue[:2], words, times, seg, scorer, cfg)
-            if slot:
-                taken |= set(range(cue[0], cue[0] + len(slot.raw_text.split())))
-                out.append(_Mention(cue[2], slot, cue[1]))
+            unheard = _unheard_slot(cue[2], cue[:2], words, times, seg, scorer, cfg)
+            if unheard:
+                stop = cue[0] + len(unheard.raw_text.split())
+                taken |= set(range(cue[0], stop))
+                out.append(_Mention(cue[2], unheard, cue[1], stop))
     for value, concept in (("UP", "UP"), ("DN", "DN")):
         for s, e in lexicon.find(concept, keys):
-            out.append(_Mention("direction", _direction_slot(value, s, e, words, times, seg, scorer, cfg), s))
+            if not _is_direction(words, keys, s, e):
+                continue
+            out.append(_Mention("direction", _direction_slot(value, s, e, words, times, seg, scorer, cfg), s, e))
     if scorer and times and seg.language in DIRECTION_WORDS:
         out += _spoken_directions(sorted(out, key=lambda m: m.pos), words, seg, scorer, cfg)
-    return sorted(out, key=lambda m: (m.pos, m.kind == "direction"))
+    out.sort(key=lambda m: (m.pos, m.kind == "direction"))
+    announced, notes = _corrections(out, words, keys)
+    if fixed is not None:
+        fixed[0].update(announced)
+        fixed[1].extend(notes)
+    return out
 
 
 def _group(mentions: Iterable[_Mention]) -> list[dict[str, Slot]]:
@@ -476,8 +534,9 @@ def extract_events(seg: Segment, words: list[Word] | None = None, scorer: Phrase
     keys = [key(t) for t in toks]
     stray: list[str] = []
     taken: set[int] = set()
-    items = _group(_mentions(seg, toks, times, scorer, cfg, stray, taken))
-    rest = remarks.left_over(toks, written, taken, dict.fromkeys(alarms))
+    fixed = set[int](), list[str]()
+    items = _group(_mentions(seg, toks, times, scorer, cfg, stray, taken, fixed))
+    rest = remarks.left_over(toks, written, taken, dict.fromkeys(alarms), fixed[0])
     has = {k for i in items for k in i}
     act, method, certain = classify_act(keys, has, cfg, seg.text, weak)
     # A message we could not interpret is still returned: silence and "not understood" differ.
@@ -491,7 +550,7 @@ def extract_events(seg: Segment, words: list[Word] | None = None, scorer: Phrase
         notes = _merge_second(slots, second_items[n]) if len(second_items) == len(items) else []
         notes += [f"{k} number is incomplete: heard '{s.raw_text}'" for k, s in slots.items() if not s.well_formed]
         notes += [f"{k} number recovered from the audio, not from the transcript" for k, s in slots.items() if s.method == "recovered"]
-        notes += [f"number with no clear meaning: '{s}'" for s in stray]
+        notes += [f"number with no clear meaning: '{s}'" for s in stray] + fixed[1]
         kind = None
         if "pn" in slots:
             if act is Act.READBACK or (yours and not mine):

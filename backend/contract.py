@@ -352,6 +352,7 @@ class Totals(BaseModel):
 
 class GateRow(BaseModel):
     gate_id: str
+    station_code: str | None = None  # gate numbers repeat from station to station
     total: int
     compliant: int
     potential_deviations: int

@@ -73,7 +73,7 @@ def test_unintelligible_message_is_never_treated_as_silence(seed: int, kind: str
     x.text, x.intelligible = "", False
     a = analyse_segments(segments, infos, packs(), EngineConfig(), word_times(segments), covered_until=until)
     for t in a.transactions:
-        assert not [f for f in t.findings if f.result is CheckResult.MISSING_INFORMATION and f.rule_id != "R19" and s.expected_outcome == "COMPLIANT"]
+        assert not [f for f in t.findings if f.result is CheckResult.MISSING_INFORMATION and f.rule_id not in ("R19", "R23") and s.expected_outcome == "COMPLIANT"]  # these two only inform
 
 
 @given(text=st.text(max_size=120), language=st.sampled_from(["te", "hi", "en", ""]))
@@ -186,7 +186,7 @@ def test_pack_follows_the_indian_calendar_day() -> None:
     ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
     at = lambda *a: pack_for(packs(), dt.datetime(*a, tzinfo=ist).timestamp()).version  # noqa: E731
     assert at(2026, 11, 13, 23, 59) == "1.0.0"
-    assert at(2026, 11, 14, 0, 1) == "1.1.0"  # still 13 November in UTC
+    assert at(2026, 11, 14, 0, 1) == "1.2.0"  # still 13 November in UTC
 
 
 def test_no_pack_in_force_is_an_error_not_a_guess() -> None:
