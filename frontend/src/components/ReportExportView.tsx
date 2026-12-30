@@ -1,13 +1,7 @@
 import { Download, FileSpreadsheet, Printer } from 'lucide-react';
 import type { AnalysisResult } from '../types/api';
 import { buildReportJson, buildRulesCsv, triggerDownload } from '../utils/export';
-import {
-  evidenceLabel,
-  formatDateTime,
-  formatTime,
-  ruleStatusLabel,
-  scenarioLabel,
-} from '../utils/format';
+import { evidenceLabel, formatDateTime, formatTime, ruleStatusLabel, scenarioLabel, verdictLabel } from '../utils/format';
 import { VerdictBadge } from './StatusBadge';
 
 interface ReportExportViewProps {
@@ -93,6 +87,11 @@ export function ReportExportView({ analysis }: ReportExportViewProps) {
               Review: <strong>{analysis.review_status.replace(/_/g, ' ')}</strong> · Evidence:{' '}
               <span className="font-mono">{evidenceLabel(analysis.overall_confidence, analysis.confidence_level)}</span>
             </div>
+            {analysis.reviewed && analysis.review_history.length > 0 && (
+              <div className="mt-1 text-xs text-ink-secondary">
+                After the reviewer&apos;s answers: <strong>{verdictLabel(analysis.reviewed.overall_verdict)}</strong>. Above is the machine&apos;s own result.
+              </div>
+            )}
           </div>
         </div>
 

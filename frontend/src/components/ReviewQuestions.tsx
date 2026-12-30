@@ -33,7 +33,9 @@ export function ReviewQuestions({ analysis, onSubmitReview, signedInName }: Revi
     else grouped.set(key, { question: r.question, rules: [r.rule_id] });
   }
   const open = [...grouped.entries()];
-  if (open.length === 0 && !analysis.reviewed) return null;
+  // Answers about a neighbouring call also lead to a new judgement; that is only worth a line when it changed something.
+  const answered = analysis.reviewed && (analysis.review_history.length > 0 || analysis.reviewed.overall_verdict !== analysis.overall_verdict);
+  if (open.length === 0 && !answered) return null;
 
   const play = async (q: ReviewQuestion) => {
     const player = audio.current;
@@ -80,9 +82,9 @@ export function ReviewQuestions({ analysis, onSubmitReview, signedInName }: Revi
   return (
     <section className="mb-4 rounded-lg border border-border-hairline bg-surface p-4" aria-label="Questions to settle">
       <h2 className="text-sm font-semibold text-ink">{open.length ? `Questions to settle (${open.length})` : 'No open questions'}</h2>
-      {analysis.reviewed && (
+      {answered && analysis.reviewed && (
         <p className="mt-1 text-xs text-ink-secondary">
-          Machine: <b>{verdictLabel(analysis.overall_verdict)}</b>. After your answers: <b>{verdictLabel(analysis.reviewed.overall_verdict)}</b>. The machine result is kept unchanged.
+          Machine: <b>{verdictLabel(analysis.overall_verdict)}</b>. After the answers: <b>{verdictLabel(analysis.reviewed.overall_verdict)}</b>. The machine result is kept unchanged.
         </p>
       )}
       <audio ref={audio} preload="none" onTimeUpdate={(e) => e.currentTarget.currentTime >= stopAt.current && e.currentTarget.pause()} />

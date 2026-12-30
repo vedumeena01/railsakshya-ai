@@ -94,11 +94,11 @@ export function ConfidencePill({ value }: { value: number | null | undefined }) 
 export function ReadingsPill({ rule }: { rule: RuleEvaluation }) {
   const tested = rule.readings_tested ?? 0;
   if (rule.confidence !== null && rule.confidence !== undefined) return <ConfidencePill value={rule.confidence} />;
-  if (tested < 1 || rule.status === 'NOT_APPLICABLE') return null;
+  if (tested < 2 || rule.status === 'NOT_APPLICABLE') return null;
   const failing = rule.readings_failing ?? 0;
   const text =
     failing === 0 || failing === tested
-      ? tested === 1 ? '1 reading tested' : `all ${tested} readings agree`
+      ? `all ${tested} readings agree`
       : `${failing} of ${tested} readings fail`;
   return (
     <span className="rounded bg-surface-subtle px-1.5 py-0.5 text-[11px] text-ink-secondary" title="Every plausible reading of the audio is tested. A deviation is reported only when all of them fail.">

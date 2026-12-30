@@ -151,5 +151,41 @@
    "en": 15
   },
   "phrasing": "dev templates only (recognition is what is under test)"
+ },
+ "audio_final4": {
+  "scenarios": 72,
+  "files": 143,
+  "seed": 4901,
+  "snr_db": [
+   30.0,
+   20.0,
+   12.0,
+   6.0
+  ],
+  "minutes": 24.8,
+  "by_language": {
+   "hi": 17,
+   "te": 39,
+   "en": 16
+  },
+  "phrasing": "dev templates only (recognition is what is under test)"
+ },
+ "audio_unseen": {
+  "scenarios": 72,
+  "files": 145,
+  "seed": 5101,
+  "snr_db": [
+   30.0,
+   20.0,
+   12.0,
+   6.0
+  ],
+  "minutes": 26.2,
+  "by_language": {
+   "te": 46,
+   "en": 9,
+   "hi": 17
+  },
+  "phrasing": "fresh templates"
  }
 }
