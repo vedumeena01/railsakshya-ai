@@ -1,0 +1,564 @@
+{
+ "set": "danger_dev",
+ "synthetic": true,
+ "all": {
+  "calls": 48,
+  "called_compliant": 0,
+  "called_compliant_95ci": [
+   0.0,
+   0.074
+  ],
+  "accused": 0,
+  "remark_pointed_out": 47,
+  "remark_pointed_out_95ci": [
+   0.891,
+   0.996
+  ]
+ },
+ "by_kind": {
+  "danger_in_readback": {
+   "calls": 12,
+   "called_compliant": 0,
+   "called_compliant_95ci": [
+    0.0,
+    0.243
+   ],
+   "accused": 0,
+   "remark_pointed_out": 12,
+   "remark_pointed_out_95ci": [
+    0.757,
+    1.0
+   ]
+  },
+  "danger_message": {
+   "calls": 12,
+   "called_compliant": 0,
+   "called_compliant_95ci": [
+    0.0,
+    0.243
+   ],
+   "accused": 0,
+   "remark_pointed_out": 12,
+   "remark_pointed_out_95ci": [
+    0.757,
+    1.0
+   ]
+  },
+  "danger_same_breath": {
+   "calls": 12,
+   "called_compliant": 0,
+   "called_compliant_95ci": [
+    0.0,
+    0.243
+   ],
+   "accused": 0,
+   "remark_pointed_out": 12,
+   "remark_pointed_out_95ci": [
+    0.757,
+    1.0
+   ]
+  },
+  "not_closed": {
+   "calls": 12,
+   "called_compliant": 0,
+   "called_compliant_95ci": [
+    0.0,
+    0.243
+   ],
+   "accused": 0,
+   "remark_pointed_out": 11,
+   "remark_pointed_out_95ci": [
+    0.646,
+    0.985
+   ]
+  }
+ },
+ "by_language": {
+  "en": {
+   "calls": 15,
+   "called_compliant": 0,
+   "called_compliant_95ci": [
+    0.0,
+    0.204
+   ],
+   "accused": 0,
+   "remark_pointed_out": 15,
+   "remark_pointed_out_95ci": [
+    0.796,
+    1.0
+   ]
+  },
+  "hi": {
+   "calls": 10,
+   "called_compliant": 0,
+   "called_compliant_95ci": [
+    0.0,
+    0.278
+   ],
+   "accused": 0,
+   "remark_pointed_out": 10,
+   "remark_pointed_out_95ci": [
+    0.722,
+    1.0
+   ]
+  },
+  "te": {
+   "calls": 23,
+   "called_compliant": 0,
+   "called_compliant_95ci": [
+    0.0,
+    0.143
+   ],
+   "accused": 0,
+   "remark_pointed_out": 22,
+   "remark_pointed_out_95ci": [
+    0.79,
+    0.992
+   ]
+  }
+ },
+ "by_snr_db": {
+  "6.0": {
+   "calls": 12,
+   "called_compliant": 0,
+   "called_compliant_95ci": [
+    0.0,
+    0.243
+   ],
+   "accused": 0,
+   "remark_pointed_out": 11,
+   "remark_pointed_out_95ci": [
+    0.646,
+    0.985
+   ]
+  },
+  "12.0": {
+   "calls": 12,
+   "called_compliant": 0,
+   "called_compliant_95ci": [
+    0.0,
+    0.243
+   ],
+   "accused": 0,
+   "remark_pointed_out": 12,
+   "remark_pointed_out_95ci": [
+    0.757,
+    1.0
+   ]
+  },
+  "20.0": {
+   "calls": 12,
+   "called_compliant": 0,
+   "called_compliant_95ci": [
+    0.0,
+    0.243
+   ],
+   "accused": 0,
+   "remark_pointed_out": 12,
+   "remark_pointed_out_95ci": [
+    0.757,
+    1.0
+   ]
+  },
+  "30.0": {
+   "calls": 12,
+   "called_compliant": 0,
+   "called_compliant_95ci": [
+    0.0,
+    0.243
+   ],
+   "accused": 0,
+   "remark_pointed_out": 12,
+   "remark_pointed_out_95ci": [
+    0.757,
+    1.0
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "D5001-00000",
+   "kind": "danger_same_breath",
+   "language": "hi",
+   "snr_db": 30.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00001",
+   "kind": "danger_message",
+   "language": "hi",
+   "snr_db": 20.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00002",
+   "kind": "danger_in_readback",
+   "language": "te",
+   "snr_db": 12.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00003",
+   "kind": "not_closed",
+   "language": "hi",
+   "snr_db": 6.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00004",
+   "kind": "danger_same_breath",
+   "language": "hi",
+   "snr_db": 30.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00005",
+   "kind": "danger_message",
+   "language": "te",
+   "snr_db": 20.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00006",
+   "kind": "danger_in_readback",
+   "language": "en",
+   "snr_db": 12.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00007",
+   "kind": "not_closed",
+   "language": "en",
+   "snr_db": 6.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00008",
+   "kind": "danger_same_breath",
+   "language": "en",
+   "snr_db": 30.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00009",
+   "kind": "danger_message",
+   "language": "te",
+   "snr_db": 20.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00010",
+   "kind": "danger_in_readback",
+   "language": "en",
+   "snr_db": 12.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00011",
+   "kind": "not_closed",
+   "language": "te",
+   "snr_db": 6.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": false
+  },
+  {
+   "id": "D5001-00012",
+   "kind": "danger_same_breath",
+   "language": "te",
+   "snr_db": 30.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00013",
+   "kind": "danger_message",
+   "language": "te",
+   "snr_db": 20.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00014",
+   "kind": "danger_in_readback",
+   "language": "te",
+   "snr_db": 12.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00015",
+   "kind": "not_closed",
+   "language": "te",
+   "snr_db": 6.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00016",
+   "kind": "danger_same_breath",
+   "language": "te",
+   "snr_db": 30.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00017",
+   "kind": "danger_message",
+   "language": "te",
+   "snr_db": 20.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00018",
+   "kind": "danger_in_readback",
+   "language": "en",
+   "snr_db": 12.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00019",
+   "kind": "not_closed",
+   "language": "hi",
+   "snr_db": 6.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00020",
+   "kind": "danger_same_breath",
+   "language": "en",
+   "snr_db": 30.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00021",
+   "kind": "danger_message",
+   "language": "en",
+   "snr_db": 20.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00022",
+   "kind": "danger_in_readback",
+   "language": "te",
+   "snr_db": 12.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00023",
+   "kind": "not_closed",
+   "language": "en",
+   "snr_db": 6.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00024",
+   "kind": "danger_same_breath",
+   "language": "en",
+   "snr_db": 30.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00025",
+   "kind": "danger_message",
+   "language": "te",
+   "snr_db": 20.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00026",
+   "kind": "danger_in_readback",
+   "language": "te",
+   "snr_db": 12.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00027",
+   "kind": "not_closed",
+   "language": "te",
+   "snr_db": 6.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00028",
+   "kind": "danger_same_breath",
+   "language": "te",
+   "snr_db": 30.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00029",
+   "kind": "danger_message",
+   "language": "en",
+   "snr_db": 20.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00030",
+   "kind": "danger_in_readback",
+   "language": "hi",
+   "snr_db": 12.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00031",
+   "kind": "not_closed",
+   "language": "en",
+   "snr_db": 6.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00032",
+   "kind": "danger_same_breath",
+   "language": "hi",
+   "snr_db": 30.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00033",
+   "kind": "danger_message",
+   "language": "en",
+   "snr_db": 20.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00034",
+   "kind": "danger_in_readback",
+   "language": "te",
+   "snr_db": 12.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00035",
+   "kind": "not_closed",
+   "language": "hi",
+   "snr_db": 6.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00036",
+   "kind": "danger_same_breath",
+   "language": "en",
+   "snr_db": 30.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00037",
+   "kind": "danger_message",
+   "language": "te",
+   "snr_db": 20.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00038",
+   "kind": "danger_in_readback",
+   "language": "te",
+   "snr_db": 12.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00039",
+   "kind": "not_closed",
+   "language": "en",
+   "snr_db": 6.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00040",
+   "kind": "danger_same_breath",
+   "language": "te",
+   "snr_db": 30.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00041",
+   "kind": "danger_message",
+   "language": "te",
+   "snr_db": 20.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00042",
+   "kind": "danger_in_readback",
+   "language": "hi",
+   "snr_db": 12.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00043",
+   "kind": "not_closed",
+   "language": "hi",
+   "snr_db": 6.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00044",
+   "kind": "danger_same_breath",
+   "language": "en",
+   "snr_db": 30.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00045",
+   "kind": "danger_message",
+   "language": "te",
+   "snr_db": 20.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00046",
+   "kind": "danger_in_readback",
+   "language": "te",
+   "snr_db": 12.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  },
+  {
+   "id": "D5001-00047",
+   "kind": "not_closed",
+   "language": "te",
+   "snr_db": 6.0,
+   "outcome": "REVIEW_REQUIRED",
+   "pointed_out": true
+  }
+ ]
+}

@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from . import lexicon
+from . import lexicon, remarks
 from .asr.base import PhraseScorer, Word
 from .numbers import NumberSpan, digit_forms, find_numbers, is_number, spoken_forms
 from .phonetic import key, tokens
@@ -44,6 +44,7 @@ class ExtractConfig:
     max_readings: int = 4
     spot_sure: float = 1.0  # cost per sound below which a phrase found in the audio counts as heard
     digits_cost: float = 1.0  # same scale, for a train number read digit by digit
+    spot_warning: float = 0.7  # the same, for a warning word that the transcript does not show (chosen on the tuning audio)
     spot_weak: float = 2.0  # below this it is used, but marked uncertain (chosen on the tuning audio)
     word_confidence: float = 0.9  # recogniser word confidence that counts as a check
     classifier: Callable[[str], tuple[Act, float]] | None = None
@@ -305,7 +306,7 @@ def _spoken_directions(found: list[_Mention], words: list[str], seg: Segment, sc
 
 
 def _mentions(seg: Segment, words: list[str], times: list[Word] | None, scorer: PhraseScorer | None,
-              cfg: ExtractConfig, stray: list[str] | None = None) -> list[_Mention]:  # fmt: skip
+              cfg: ExtractConfig, stray: list[str] | None = None, taken: set[int] | None = None) -> list[_Mention]:  # fmt: skip
     keys = [key(w) for w in words]
     fixes = [e for _, e in lexicon.find("CORRECTION", keys)]
     cues: list[tuple[int, int, str]] = []
@@ -322,7 +323,9 @@ def _mentions(seg: Segment, words: list[str], times: list[Word] | None, scorer: 
     used = {i for s, e, _ in kept for i in range(s, e)}
     # "बंद कर दो" is "please close it", not the number two.
     used |= {i for c in SPOKEN_ACTS for s, e in lexicon.find(c, keys) for i in range(s, e)}
+    taken = set() if taken is None else taken  # positions accounted for by a number, for the check of what is left over
     for span in find_numbers(["" if i in used else w for i, w in enumerate(words)]):
+        taken |= set(range(span.start, span.end))
         before = [c for c in kept if c[1] <= span.start and span.start - c[1] <= 2]
         between_ok = before and not any(lexicon.known(w) or is_number(w) for w in words[max(before)[1] : span.start])
         if before and between_ok:
@@ -339,11 +342,15 @@ def _mentions(seg: Segment, words: list[str], times: list[Word] | None, scorer: 
         first = span.start
         if method == "cue":  # unknown words between the cue and the number may be part of it
             first = max(before)[1]
-        out.append(_Mention(kind, _number_slot(kind, span, first, words, times, seg, method, scorer, cfg), span.start))
+        slot = _number_slot(kind, span, first, words, times, seg, method, scorer, cfg)
+        if slot.well_formed:
+            taken |= set(range(first, span.start))
+        out.append(_Mention(kind, slot, span.start))
     for cue in kept:
         if cue not in answered and (cue[2] == "pn" or keys[cue[1] - 1] in lexicon.NUMBER_WORDS):
             slot = _unheard_slot(cue[2], cue[:2], words, times, seg, scorer, cfg)
             if slot:
+                taken |= set(range(cue[0], cue[0] + len(slot.raw_text.split())))
                 out.append(_Mention(cue[2], slot, cue[1]))
     for value, concept in (("UP", "UP"), ("DN", "DN")):
         for s, e in lexicon.find(concept, keys):
@@ -458,14 +465,19 @@ def extract_events(seg: Segment, words: list[Word] | None = None, scorer: Phrase
     if not toks:
         return []
     weak: set[str] = set()
+    written, alarms = toks, list[tuple[str, str]]()
     if times and scorer:
+        listed = remarks.spotting_list()
+        alarms = [listed[i] for i, _, _, cost in scorer.spot([p for _, p in listed], cfg.spot_warning) if cost <= cfg.spot_warning]
         heard, weak = _listen(times, scorer, cfg)
         if heard != times:
             times, scorer = heard, scorer.with_words(heard)
             toks = [re.sub(r"[^\w\u0900-\u0D7F]", "", w.text) or w.text for w in heard]
     keys = [key(t) for t in toks]
     stray: list[str] = []
-    items = _group(_mentions(seg, toks, times, scorer, cfg, stray))
+    taken: set[int] = set()
+    items = _group(_mentions(seg, toks, times, scorer, cfg, stray, taken))
+    rest = remarks.left_over(toks, written, taken, dict.fromkeys(alarms))
     has = {k for i in items for k in i}
     act, method, certain = classify_act(keys, has, cfg, seg.text, weak)
     # A message we could not interpret is still returned: silence and "not understood" differ.
@@ -490,6 +502,7 @@ def extract_events(seg: Segment, words: list[Word] | None = None, scorer: Phrase
         events.append(Event(
             id=f"{seg.id}.e{n + 1}", recording_id=seg.recording_id, segment_id=seg.id, act=act, act_method=method,
             act_certain=certain, role=seg.role, slots=slots, pn_kind=kind, start=seg.start, end=seg.end, text=seg.text, notes=notes,
+            unexplained=rest.words, warning=rest.warning,
         ))  # fmt: skip
     if act is Act.REQUEST_OPEN and lexicon.find("PASSED", keys) and not lexicon.find("NOT_PASSED", keys):
         # "The train has passed. May I open the gate?" said in one breath is two messages.

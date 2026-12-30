@@ -4,6 +4,8 @@
     python datasets/generate_dataset.py --audio 69 --seed 2027                      (dev set, used for tuning)
     python datasets/generate_dataset.py --audio 72 --seed 4100 --audio-set test
     python datasets/generate_dataset.py --audio 72 --seed 4300 --audio-set final   (measured once, after all changes)
+    python datasets/generate_dataset.py --audio 72 --seed 5100 --audio-set unseen  (the same, in sentences the engine was not built around)
+    python datasets/generate_dataset.py --audio 60 --seed 5200 --audio-set danger  (correct calls in which someone reports a danger)
 
 Output goes to datasets/generated/ (not committed). Only manifest.json is kept in Git.
 """
@@ -20,11 +22,11 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from datasets.scenarios import Scenario, generate
+from datasets.scenarios import Scenario, generate, generate_danger
 
 OUT = HERE / "generated"
-FOLDERS = {"dev": "audio", "test": "audio_test", "final": "audio_final", "final2": "audio_final2", "final3": "audio_final3"}
-SNRS = {"dev": (20.0, 12.0, 6.0), "test": (30.0, 20.0, 12.0, 6.0), "final": (30.0, 20.0, 12.0, 6.0), "final2": (30.0, 20.0, 12.0, 6.0), "final3": (30.0, 20.0, 12.0, 6.0)}
+FOLDERS = {"dev": "audio"} | {s: f"audio_{s}" for s in ("test", "final", "final2", "final3", "final4", "unseen", "danger_dev", "danger")}
+SNRS = {s: (30.0, 20.0, 12.0, 6.0) if s != "dev" else (20.0, 12.0, 6.0) for s in FOLDERS}
 
 
 def _render(job: tuple[Scenario, float, bool, str]) -> dict[str, Any]:
@@ -36,7 +38,10 @@ def _render(job: tuple[Scenario, float, bool, str]) -> dict[str, Any]:
 
 def audio_jobs(n: int, seed: int, held_share: float, which: str = "dev") -> list[tuple[Scenario, float, bool, str]]:
     """Every scenario kind, cycling through noise levels; one in six uses two channels."""
-    picked = generate(n, seed + 1, held_share=held_share, languages={"te": 0.6, "hi": 0.25, "en": 0.15})
+    if which.startswith("danger"):
+        picked = generate_danger(n, seed + 1, "dev" if which == "danger_dev" else "fresh")
+    else:
+        picked = generate(n, seed + 1, held_share=held_share, languages={"te": 0.6, "hi": 0.25, "en": 0.15}, wording="fresh" if which == "unseen" else None)
     snrs = SNRS[which]
     return [(s, snrs[i % len(snrs)], i % 6 == 5, FOLDERS[which]) for i, s in enumerate(picked)]
 
@@ -73,7 +78,7 @@ def main() -> int:
         manifest[FOLDERS[a.audio_set]] = {
             "scenarios": len(entries), "files": sum(len(e["calls"]) for e in entries), "seed": a.seed + 1, "snr_db": list(SNRS[a.audio_set]),
             "minutes": round(sum(t["end"] - t["start"] for e in entries for c in e["calls"] for t in c["turns"]) / 60, 1),
-            "by_language": dict(Counter(e["language"] for e in entries)), "phrasing": "dev templates only (recognition is what is under test)",
+            "by_language": dict(Counter(e["language"] for e in entries)), "phrasing": {"unseen": "fresh templates", "danger": "dev templates with fresh remarks"}.get(a.audio_set, "dev templates only (recognition is what is under test)"),
         }  # fmt: skip
     manifest_file.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
     print(json.dumps(manifest, ensure_ascii=False, indent=1))

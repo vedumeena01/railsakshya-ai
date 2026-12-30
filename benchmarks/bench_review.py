@@ -28,7 +28,7 @@ from ai_engine.rules import SPOKEN_OF
 from ai_engine.schema import HEARD_AS_SHOWN, Act, Analysis, Question
 from benchmarks.bench_audio import EPOCH, FOLDER, RECOGNITION_CODE, with_gates
 from benchmarks.harness import packs
-from datasets.scenarios import KINDS
+from datasets.scenarios import expected
 
 LIMIT = 25  # answers after which the reviewer gives up
 Clip = tuple[str, float, float]
@@ -156,7 +156,7 @@ def review(entry: dict[str, Any], folder: Path, code: str) -> dict[str, Any]:
         clips.append(clip)
         how[kind] += 1
     audio = sum(r.quality.duration_s for r in recs if r.quality)
-    return {"id": entry["id"], "kind": entry["kind"], "language": entry["language"], "snr_db": entry["snr_db"], "expected": KINDS[entry["kind"]][1], "machine": first, "after_review": result,
+    return {"id": entry["id"], "kind": entry["kind"], "language": entry["language"], "snr_db": entry["snr_db"], "expected": expected(entry), "machine": first, "after_review": result,
             "answers": len(fixes), "how": dict(how), "listened_s": round(seconds(clips), 1), "audio_s": round(audio, 1), "stuck": stuck}  # fmt: skip
 
 

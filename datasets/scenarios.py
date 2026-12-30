@@ -12,7 +12,7 @@ from typing import Any
 from ai_engine.numbers import spoken_forms
 from ai_engine.schema import Act
 
-from .phrasebank import DIRECTION, templates
+from .phrasebank import DANGER, DIRECTION, templates
 
 C, D, V = "COMPLIANT", "POTENTIAL_DEVIATION", "REVIEW_REQUIRED"
 # kind -> (scenario, expected outcome, rule expected to fail, share of the dataset)
@@ -274,7 +274,55 @@ def build(kind: str, seed: int, language: str, split: str, sid: str) -> Scenario
     return Scenario(sid, kind, scenario, outcome, rule, language, split, "|".join(sorted(set(b.families))), seed, b.turns, moved, round(covered, 2))
 
 
-def generate(n: int, seed: int, held_share: float = 0.3, languages: dict[str, float] | None = None) -> list[Scenario]:
+def expected(entry: dict[str, Any]) -> str:
+    """The outcome a scenario of the audio manifest must have. The first two sets were written before echoed numbers became a case for review."""
+    return KINDS[entry["kind"]][1] if entry["kind"] in KINDS else str(entry["expected_outcome"])
+
+
+DANGER_KINDS = ("danger_same_breath", "danger_message", "danger_in_readback", "not_closed")
+
+
+def build_danger(kind: str, seed: int, language: str, split: str, sid: str, sentence: str) -> Scenario:
+    """A call that is correct in every number and time, with a sign of danger. It may be anything but compliant."""
+    s = build("normal", seed, language, "dev", sid)
+    closing, readback = s.turns[-1], s.turns[1]
+    if kind == "danger_message":
+        s.turns.append(Turn("GK", Act.OTHER.value, sentence, round(closing.start + closing.duration + 0.8, 2), round(0.42 * len(sentence.split()) + 0.6, 2), call=closing.call))
+    elif kind == "not_closed":
+        gate = next(t.truth["gate"] for t in s.turns if "gate" in t.truth)
+        text = sentence.format(gate=spoken_forms(gate, language)[-1], pn=closing.pn_text)
+        lead = 0.42 * len(text.split(closing.pn_text)[0].split()) - (closing.pn_offset or 0) * closing.duration
+        closing.start, closing.duration, closing.text = round(closing.start - lead, 2), round(0.42 * len(text.split()) + 0.6, 2), text
+        closing.pn_offset, closing.act = len(text.split(closing.pn_text)[0]) / len(text), Act.OTHER.value
+    else:
+        t = closing if kind == "danger_same_breath" else readback
+        old, t.text = t.duration, f"{t.text} {sentence}"
+        t.duration = round(0.42 * len(t.text.split()) + 0.6, 2)
+        if t.pn_offset is not None:
+            t.pn_offset *= old / t.duration
+        if t is readback:  # later messages of the same call are said later
+            for x in s.turns[2:]:
+                if x.call == t.call:
+                    x.start = round(x.start + t.duration - old, 2)
+    s.kind, s.expected_outcome, s.expected_rule, s.split = kind, V, "S04", split
+    return s
+
+
+def generate_danger(n: int, seed: int, split: str) -> list[Scenario]:
+    """Every remark set aside for this split, in turn, in each of the places it can be said."""
+    rng, out = random.Random(seed), []
+    left: dict[tuple[str, str], list[str]] = {}
+    for i in range(n):
+        kind, language = DANGER_KINDS[i % len(DANGER_KINDS)], rng.choices(["te", "hi", "en"], [0.5, 0.3, 0.2])[0]
+        group = "not_closed" if kind == "not_closed" else "remark"
+        pool = left.setdefault((group, language), [])
+        if not pool:
+            pool += rng.sample(DANGER[split][group][language], len(DANGER[split][group][language]))
+        out.append(build_danger(kind, rng.randrange(2**31), language, split, f"D{seed}-{i:05d}", pool.pop()))
+    return out
+
+
+def generate(n: int, seed: int, held_share: float = 0.3, languages: dict[str, float] | None = None, wording: str | None = None) -> list[Scenario]:
     rng = random.Random(seed)
     languages = languages or {"te": 0.45, "hi": 0.35, "en": 0.2}
     kinds, weights = list(KINDS), [k[3] for k in KINDS.values()]
@@ -283,5 +331,6 @@ def generate(n: int, seed: int, held_share: float = 0.3, languages: dict[str, fl
         kind = kinds[i % len(kinds)] if i < 2 * len(kinds) else rng.choices(kinds, weights)[0]
         lang = rng.choices(list(languages), list(languages.values()))[0]
         split = "held" if rng.random() < held_share else "dev"
+        split = wording or split
         out.append(build(kind, rng.randrange(2**31), lang, split, f"S{seed}-{i:05d}"))
     return out

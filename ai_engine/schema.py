@@ -37,6 +37,8 @@ ACT_ROLE: dict[Act, Role] = {
 
 # Answers that settle a whole message. Any other answer settles only the point it was asked about.
 HEARD_AS_SHOWN, NOTHING_NEW, UNRELATED = "heard as shown", "nothing new", "unrelated"
+# Answers about words the system could not place. Only these settle a warning; no answer about a number does.
+NO_DANGER, DANGER = "no danger", "danger"
 
 UNHEARD = "?"  # a number was announced but could not be made out
 
@@ -112,6 +114,8 @@ class Event(BaseModel):
     at: float | None = None  # absolute time (epoch seconds) when the recording start is known
     text: str = ""
     notes: list[str] = Field(default_factory=list)
+    unexplained: list[str] = Field(default_factory=list)  # words that no protocol phrase, number or everyday word accounts for
+    warning: str | None = None  # the kind of danger those words may report
 
 
 class CheckResult(StrEnum):

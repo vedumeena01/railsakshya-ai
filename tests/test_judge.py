@@ -69,7 +69,7 @@ ALONE = {  # said as a message of its own, often in two or three words
 
 @pytest.mark.parametrize(("language", "words"), [(k, w) for k, ws in ADDED.items() for w in ws])
 def test_danger_in_the_same_breath_is_never_compliant(language: str, words: str) -> None:
-    i, r, z = SAID[language]
+    _, r, z = SAID[language]
     assert result(ring(usual(language, closed=f"{z} {words}"), language)) == V
     assert result(ring(usual(language, reply=f"{r} {words}"), language)) != C
 

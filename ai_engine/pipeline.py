@@ -14,9 +14,9 @@ from .extract import ExtractConfig, extract_events, normalise
 from .intent import classify
 from .roles import assign_roles
 from .rules import Coverage, RulePack, evaluate, identify_scenario, pack_for
-from .schema import ACT_ROLE, HEARD_AS_SHOWN, HUMAN_TRANSCRIPT, NOTHING_NEW, Act, Analysis, Event, Outcome, Reading, RecordingInfo, Role, Segment, Slot, Transaction
+from .schema import ACT_ROLE, HEARD_AS_SHOWN, HUMAN_TRANSCRIPT, NO_DANGER, NOTHING_NEW, Act, Analysis, Event, Outcome, Reading, RecordingInfo, Role, Segment, Slot, Transaction
 
-MIN_WORDS = 4  # shorter remarks ("hello", "yes sir") are not treated as unexplained messages
+MIN_WORDS = 4  # a message this long without a recognised meaning may be the one that seems to be missing
 
 
 class Correction(BaseModel):
@@ -34,6 +34,7 @@ class EngineConfig:
     extract: ExtractConfig = field(default_factory=lambda: ExtractConfig(classifier=classify))
     max_gap_s: float = 900.0
     use_alternatives: bool = True  # False = trust the single best transcript (baseline for benchmarks)
+    unknown_words: int = 2  # this many words of one machine transcript that nothing explains send it to a person (1 would send half of the correct calls)
 
 
 @dataclass
@@ -140,6 +141,14 @@ def corrected(events: list[Event], segments: list[Segment], recordings: Sequence
     return apply_corrections(events, segments, fixes), segments
 
 
+def open_remarks(events: list[Event], segments: Sequence[Segment], cfg: EngineConfig) -> set[str]:
+    """Events with words that may matter and that no person has judged. In a typed text every unknown word
+    counts; a recogniser garbles words all the time, so there it takes a known warning or several of them."""
+    typed = {s.id for s in segments if s.asr_provider == HUMAN_TRANSCRIPT}
+    settled = {e.segment_id for e in events if f"reviewer: {NO_DANGER}" in e.notes or f"reviewer: {NOTHING_NEW}" in e.notes}
+    return {e.id for e in events if e.segment_id not in settled and (e.warning or len(e.unexplained) >= (1 if e.segment_id in typed else cfg.unknown_words))}
+
+
 def evaluate_events(events: list[Event], segments: list[Segment], recordings: Sequence[RecordingInfo], packs: Sequence[RulePack],
                     cfg: EngineConfig, covered_until: float | None = None, corrections: Sequence[Correction] = (), about: str | None = None) -> tuple[list[Transaction], list[str]]:  # fmt: skip
     """Correlate and judge. Separate from extraction so a correction can be re-run in milliseconds.
@@ -150,10 +159,11 @@ def evaluate_events(events: list[Event], segments: list[Segment], recordings: Se
     events, segments = corrected(events, segments, recordings, corrections, cfg)
     silent = {c.target_id for c in corrections if c.field == "speech" and c.value == "no"}
     by_rec = {r.id: r for r in recordings}
+    remarks = open_remarks(events, segments, cfg)
     cover = Coverage(
         until=covered_until, segments={s.id: s for s in segments}, clock={r.id: r.clock_uncertainty_s for r in recordings},
         base={r.id: r.started_at for r in recordings},
-        not_understood=[e for e in events if e.act is Act.OTHER and not e.reviewed and (e.slots or len(e.text.split()) >= MIN_WORDS)],
+        not_understood=[e for e in events if e.act is Act.OTHER and not e.reviewed and (e.slots or e.id in remarks or len(e.text.split()) >= MIN_WORDS)], remarks=remarks,
         no_speech={r.id: r.quality.duration_s for r in recordings if r.quality and r.id not in silent and not any(s.recording_id == r.id for s in segments)},
         poor_audio={r.id: r.quality.problems for r in recordings if r.quality and r.quality.grade != "good"},
         touched=frozenset(r.id for r in recordings for c in corrections if c.target_id == r.id or c.target_id.startswith(f"{r.id}.")),
@@ -190,8 +200,8 @@ def evaluate_events(events: list[Event], segments: list[Segment], recordings: Se
                 continue
             when = d.events[0].at
             out.append(evaluate(d, identify_scenario(d, drafts[:i]), pack_for(packs, when), cover, f"T-{d.events[0].id}", drafts[:i], drafts))
-    # A loose departure notice is harmless. Anything else that nobody explained keeps the recording open.
-    return out, [e.id for e in events if e.id not in linked and not e.reviewed and e.act is not Act.DEPARTED and (e.act is not Act.OTHER or e in cover.not_understood)]
+    # A loose departure notice is harmless, and so is small talk. Anything else that nobody explained keeps the recording open.
+    return out, [e.id for e in events if e.id not in linked and (e.id in remarks or (not e.reviewed and e.act is not Act.DEPARTED and (e.act is not Act.OTHER or e.slots)))]
 
 
 def overall(transactions: Sequence[Transaction], unexplained: Sequence[str]) -> Outcome:

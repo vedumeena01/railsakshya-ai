@@ -217,7 +217,8 @@ class Presenter:
                 recording_id=e.recording_id, start_sec=e.start, end_sec=e.end, accepts_value=False, event_id=e.id, passage_id=e.segment_id,
                 answers={"nothing new": says("confirm", "nothing new"), "train cancelled": says("act", "CANCELLED"), "earlier train not passed": says("act", "PREV_NOT_PASSED"), "departure notice": says("act", "DEPARTED")},
             )  # fmt: skip
-            out.append(self._note("S02", "Every message is understood and belongs to a transaction", "One message could not be tied to any transaction, so the recording cannot be called compliant.", e, q))
+            why = f'This message may report {e.warning}: "{" … ".join(e.unexplained)}". It belongs to no transaction, so the recording cannot be called compliant.' if e.warning else "One message could not be tied to any transaction, so the recording cannot be called compliant."
+            out.append(self._note("S02", "Every message is understood and belongs to a transaction", why, e, q))
         return out
 
     def _note(self, rid: str, name: str, why: str, e: Event | None = None, q: c.ReviewQuestion | None = None) -> c.RuleEvaluation:
@@ -229,7 +230,9 @@ class Presenter:
         out = [self.rule(t, f) for t in found for f in t.findings] + self.unexplained(loose)
         if not found:
             out.append(self._note("S03", "At least one transaction is identified", "No gate instruction or confirmation was recognised. A person must listen to the recording."))
-        return sorted(out, key=lambda r: 0 if r.status == "FAIL" else 1 if r.requires_human_review else 2)  # what needs attention comes first
+        alarms = {e.segment_id for e in self.events.values() if e.warning}
+        # What needs attention comes first, and a possible danger before everything else.
+        return sorted(out, key=lambda r: 0 if r.rule_id in ("S02", "S04") and alarms & set(r.evidence_segment_ids) else 1 if r.status == "FAIL" else 2 if r.requires_human_review else 3)
 
     # --- the whole ---------------------------------------------------------------------------------
     def load(self, kind: str) -> tuple[list[Transaction], dict[str, Any]] | None:

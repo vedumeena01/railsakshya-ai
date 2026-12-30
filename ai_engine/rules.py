@@ -23,7 +23,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, model_validator
 
 from .correlate import OPENERS, Draft
-from .schema import HEARD_AS_SHOWN, UNHEARD, UNRELATED, Act, CheckResult, Event, Evidence, Finding, Outcome, Question, Role, Segment, Slot, Transaction
+from .schema import DANGER, HEARD_AS_SHOWN, NO_DANGER, UNHEARD, UNRELATED, Act, CheckResult, Event, Evidence, Finding, Outcome, Question, Role, Segment, Slot, Transaction
 
 R = CheckResult
 # The message in which the other party is expected to say each particular again.
@@ -129,6 +129,7 @@ class Coverage:
     no_speech: dict[str, float] = field(default_factory=dict)  # recording id -> length, when nothing was heard in it
     loose: list[Event] = field(default_factory=list)  # understood, but tied to no opening message
     not_understood: list[Event] = field(default_factory=list)  # heard, transcribed, meaning unknown
+    remarks: set[str] = field(default_factory=set)  # events with words that may report a danger, not yet judged by a person
 
     def absolute(self, seg: Segment) -> float:
         return (self.base.get(seg.recording_id) or 0.0) + seg.start
@@ -235,6 +236,8 @@ def _doubts(ctx: _Ctx, events: Sequence[Event], about: str | None = None) -> lis
             continue  # a person has settled what was said
         if not e.act_certain:
             out.append(("extraction", "the meaning of the message was inferred, not matched to a known phrase"))
+        if e.id in ctx.cover.remarks:
+            out.append(("extraction", "the message has words that a person must hear first"))
         if e.role_basis == "conflict":
             out.append(("speaker", "the voice and the wording point to different people"))
         if about in e.slots and e.slots[about].method == "human":
@@ -539,6 +542,18 @@ def identify_scenario(d: Draft, earlier: Sequence[Draft], reopen_window_s: float
     return "UNIDENTIFIED"
 
 
+def remark(ctx: _Ctx, e: Event) -> Finding:
+    """Numbers and times say nothing about a lorry on the track. Built in, so that no rule pack can switch it off."""
+    words = " … ".join(dict.fromkeys(e.unexplained))
+    base: dict[str, Any] = {"rule_id": "S04", "rule_title": "Everything said is accounted for", "rule_source": "Engine", "result": R.HUMAN_REVIEW_REQUIRED, "evidence": ctx.evidence(e), "error_source": "extraction"}
+    if f"reviewer: {DANGER}" in e.notes:
+        return Finding(**base, explanation="A reviewer heard a sign of danger in this message. Escalate it; the figures of the call do not settle this.")
+    why = f"The message may report {e.warning}: \"{words}\"." if e.warning else f"The message has words the system does not know: \"{words}\"."
+    q = Question(field="remark", event_id=e.id, prompt=f"Listen to the whole message. Does it report anything unsafe or unusual? It was recognised as \"{e.text}\".", options=[NO_DANGER, DANGER],
+                 recording_id=e.recording_id, start=e.start, end=e.end, answers={v: _answer(e.id, "confirm", v) for v in (NO_DANGER, DANGER)})  # fmt: skip
+    return Finding(**base, explanation=why + " The rules cover only numbers, order and times, so a person must hear it.", question=q)
+
+
 def evaluate(d: Draft, scenario: str, pack: RulePack, cover: Coverage, tid: str, earlier: Sequence[Draft] = (), everyone: Sequence[Draft] = ()) -> Transaction:
     ctx = _Ctx(d, pack, cover, earlier, everyone)
     findings: list[Finding] = []
@@ -585,6 +600,9 @@ def evaluate(d: Draft, scenario: str, pack: RulePack, cover: Coverage, tid: str,
                                                   recording_id=guessed[0].recording_id, start=guessed[0].start, end=guessed[0].end,
                                                   answers={"yes": _answer(guessed[0].id, "act", guessed[0].act.value), "no": _answer(guessed[0].id, "act", Act.OTHER.value)})))  # fmt: skip
         severity["S01"] = "review"
+    if said := [e for e in d.events if e.id in cover.remarks]:
+        findings.append(remark(ctx, min(said, key=lambda e: e.warning is None)))
+        severity["S04"] = "review"
     hard = [f for f in findings if f.result in bad and severity[f.rule_id] == "deviation"]
     soft = [f for f in findings if f.result not in fine and severity[f.rule_id] != "info" and f not in hard]
     outcome = Outcome.POTENTIAL_DEVIATION if hard else Outcome.REVIEW_REQUIRED if soft else Outcome.COMPLIANT

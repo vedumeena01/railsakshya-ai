@@ -133,5 +133,23 @@
    "en": 10
   },
   "phrasing": "dev templates only (recognition is what is under test)"
+ },
+ "audio_danger_dev": {
+  "scenarios": 48,
+  "files": 96,
+  "seed": 5001,
+  "snr_db": [
+   30.0,
+   20.0,
+   12.0,
+   6.0
+  ],
+  "minutes": 16.8,
+  "by_language": {
+   "hi": 10,
+   "te": 23,
+   "en": 15
+  },
+  "phrasing": "dev templates only (recognition is what is under test)"
  }
 }

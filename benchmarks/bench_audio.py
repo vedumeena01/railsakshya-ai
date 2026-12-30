@@ -36,11 +36,12 @@ from ai_engine.pipeline import EngineConfig, analyse_segments
 from ai_engine.recordings import ASRConfig, transcribe_recording
 from ai_engine.schema import Analysis, RecordingInfo
 from benchmarks.harness import overall, packs
-from datasets.scenarios import KINDS
+from datasets.generate_dataset import FOLDERS
+from datasets.scenarios import expected
 
 EPOCH = 1_798_000_000.0
 GENERATED = ROOT / "datasets" / "generated"
-FOLDER = {"dev": GENERATED / "audio", "test": GENERATED / "audio_test", "final": GENERATED / "audio_final", "final2": GENERATED / "audio_final2", "final3": GENERATED / "audio_final3"}
+FOLDER = {name: GENERATED / folder for name, folder in FOLDERS.items()}
 RECOGNITION_CODE = ("audio.py", "diarize.py", "recordings.py", "asr/indic_conformer.py", "asr/baselines.py")
 
 
@@ -193,7 +194,7 @@ def main() -> int:
                     near = [e.slots["pn"] for e in a.events if e.recording_id == c["file"][:-4] and "pn" in e.slots and e.start < turn["pn_start"] < e.end]
                     pn_err += [round(s.start - turn["pn_start"], 3) for s in near[:1]]
         rows.append({
-            "id": m["id"], "kind": m["kind"], "language": m["language"], "snr_db": m["snr_db"], "stereo": m["stereo"], "expected": KINDS[m["kind"]][1],
+            "id": m["id"], "kind": m["kind"], "language": m["language"], "snr_db": m["snr_db"], "stereo": m["stereo"], "expected": expected(m),
             **{name: overall(x) for name, x in policies.items()},
             "scenario_ok": [t["scenario"] for t in m["transactions"]] == [t.scenario for t in a.transactions],
             "review_s": round(review_seconds(a), 1) if overall(a) != "COMPLIANT" else 0.0, "audio_s": round(sum(r.quality.duration_s for r in recs if r.quality), 1),
