@@ -1,0 +1,209 @@
+{
+ "_comment": "Every downloadable model used by RailSakshya. 'role' = product models ship in the pipeline; 'datagen' models only synthesise test audio; 'baseline' models are for benchmark comparison only.",
+ "models": [
+  {
+   "id": "indicconformer-te",
+   "role": "product",
+   "licence": "MIT",
+   "source": "ONNX export by OpenVoiceOS of ai4bharat/indicconformer_stt_te_hybrid_ctc_rnnt_large",
+   "files": [
+    {
+     "url": "https://huggingface.co/OpenVoiceOS-Model-Exports/ai4bharat-indicconformer-te-onnx/resolve/main/model.int8.onnx",
+     "as": "model.int8.onnx"
+    },
+    {
+     "url": "https://huggingface.co/OpenVoiceOS-Model-Exports/ai4bharat-indicconformer-te-onnx/resolve/main/vocab.txt",
+     "as": "vocab.txt"
+    },
+    {
+     "url": "https://huggingface.co/OpenVoiceOS-Model-Exports/ai4bharat-indicconformer-te-onnx/resolve/main/config.json",
+     "as": "config.json"
+    }
+   ]
+  },
+  {
+   "id": "indicconformer-hi",
+   "role": "product",
+   "licence": "MIT",
+   "source": "ONNX export by OpenVoiceOS of ai4bharat/indicconformer_stt_hi_hybrid_ctc_rnnt_large",
+   "files": [
+    {
+     "url": "https://huggingface.co/OpenVoiceOS-Model-Exports/ai4bharat-indicconformer-hi-onnx/resolve/main/model.int8.onnx",
+     "as": "model.int8.onnx"
+    },
+    {
+     "url": "https://huggingface.co/OpenVoiceOS-Model-Exports/ai4bharat-indicconformer-hi-onnx/resolve/main/vocab.txt",
+     "as": "vocab.txt"
+    },
+    {
+     "url": "https://huggingface.co/OpenVoiceOS-Model-Exports/ai4bharat-indicconformer-hi-onnx/resolve/main/config.json",
+     "as": "config.json"
+    }
+   ]
+  },
+  {
+   "id": "vosk-small-te",
+   "role": "baseline",
+   "licence": "Apache-2.0",
+   "source": "alphacephei.com",
+   "files": [
+    {
+     "url": "https://alphacephei.com/vosk/models/vosk-model-small-te-0.42.zip",
+     "as": "m.zip",
+     "unpack": true
+    }
+   ]
+  },
+  {
+   "id": "vosk-small-hi",
+   "role": "baseline",
+   "licence": "Apache-2.0",
+   "source": "alphacephei.com",
+   "files": [
+    {
+     "url": "https://alphacephei.com/vosk/models/vosk-model-small-hi-0.22.zip",
+     "as": "m.zip",
+     "unpack": true
+    }
+   ]
+  },
+  {
+   "id": "vosk-small-en-in",
+   "role": "product",
+   "licence": "Apache-2.0",
+   "source": "alphacephei.com",
+   "files": [
+    {
+     "url": "https://alphacephei.com/vosk/models/vosk-model-small-en-in-0.4.zip",
+     "as": "m.zip",
+     "unpack": true
+    }
+   ]
+  },
+  {
+   "id": "silero-vad",
+   "role": "product",
+   "licence": "MIT",
+   "source": "snakers4/silero-vad via k2-fsa/sherpa-onnx releases",
+   "files": [
+    {
+     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+     "as": "model.onnx"
+    }
+   ]
+  },
+  {
+   "id": "speaker-segmentation",
+   "role": "product",
+   "licence": "MIT",
+   "source": "pyannote/segmentation-3.0 ONNX via k2-fsa/sherpa-onnx releases",
+   "files": [
+    {
+     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2",
+     "as": "m.tar.bz2",
+     "unpack": true
+    }
+   ]
+  },
+  {
+   "id": "faster-whisper-small",
+   "role": "product",
+   "licence": "MIT",
+   "source": "Systran CTranslate2 conversion of openai/whisper-small",
+   "files": [
+    {
+     "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/main/model.bin",
+     "as": "model.bin"
+    },
+    {
+     "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/main/config.json",
+     "as": "config.json"
+    },
+    {
+     "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/main/tokenizer.json",
+     "as": "tokenizer.json"
+    },
+    {
+     "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/main/vocabulary.txt",
+     "as": "vocabulary.txt"
+    }
+   ]
+  },
+  {
+   "id": "speaker-embedding",
+   "role": "product",
+   "licence": "Apache-2.0 code / CC-BY-4.0 weights",
+   "source": "WeSpeaker VoxCeleb CAM++ via k2-fsa/sherpa-onnx releases",
+   "files": [
+    {
+     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/wespeaker_en_voxceleb_CAM++.onnx",
+     "as": "model.onnx"
+    }
+   ]
+  },
+  {
+   "id": "piper-te-padmavathi",
+   "role": "datagen",
+   "licence": "CC-BY-4.0 dataset (ai4bharat/indicvoices_r)",
+   "source": "rhasspy/piper-voices",
+   "files": [
+    {
+     "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/te/te_IN/padmavathi/medium/te_IN-padmavathi-medium.onnx",
+     "as": "voice.onnx"
+    },
+    {
+     "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/te/te_IN/padmavathi/medium/te_IN-padmavathi-medium.onnx.json",
+     "as": "voice.onnx.json"
+    }
+   ]
+  },
+  {
+   "id": "piper-te-venkatesh",
+   "role": "datagen",
+   "licence": "CC-BY-4.0 dataset (ai4bharat/indicvoices_r)",
+   "source": "rhasspy/piper-voices",
+   "files": [
+    {
+     "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/te/te_IN/venkatesh/medium/te_IN-venkatesh-medium.onnx",
+     "as": "voice.onnx"
+    },
+    {
+     "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/te/te_IN/venkatesh/medium/te_IN-venkatesh-medium.onnx.json",
+     "as": "voice.onnx.json"
+    }
+   ]
+  },
+  {
+   "id": "piper-hi-rohan",
+   "role": "datagen",
+   "licence": "IIT Madras Indic TTS terms (local test audio only; not redistributed)",
+   "source": "rhasspy/piper-voices",
+   "files": [
+    {
+     "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/rohan/medium/hi_IN-rohan-medium.onnx",
+     "as": "voice.onnx"
+    },
+    {
+     "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/rohan/medium/hi_IN-rohan-medium.onnx.json",
+     "as": "voice.onnx.json"
+    }
+   ]
+  },
+  {
+   "id": "piper-en-libritts",
+   "role": "datagen",
+   "licence": "CC-BY-4.0 dataset (LibriTTS-R)",
+   "source": "rhasspy/piper-voices",
+   "files": [
+    {
+     "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/libritts_r/medium/en_US-libritts_r-medium.onnx",
+     "as": "voice.onnx"
+    },
+    {
+     "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/libritts_r/medium/en_US-libritts_r-medium.onnx.json",
+     "as": "voice.onnx.json"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "filtered @ 12 dB": {
+  "speech_found": 0.958,
+  "false_seconds": 9.3,
+  "speech_seconds": 222.2
+ },
+ "filtered @ 20 dB": {
+  "speech_found": 0.937,
+  "false_seconds": 5.6,
+  "speech_seconds": 317.3
+ },
+ "filtered @ 6 dB": {
+  "speech_found": 0.932,
+  "false_seconds": 16.1,
+  "speech_seconds": 214.4
+ },
+ "unfiltered @ 12 dB": {
+  "speech_found": 0.583,
+  "false_seconds": 5.1,
+  "speech_seconds": 222.2
+ },
+ "unfiltered @ 20 dB": {
+  "speech_found": 0.947,
+  "false_seconds": 12.1,
+  "speech_seconds": 317.3
+ },
+ "unfiltered @ 6 dB": {
+  "speech_found": 0.216,
+  "false_seconds": 0.0,
+  "speech_seconds": 214.4
+ }
+}

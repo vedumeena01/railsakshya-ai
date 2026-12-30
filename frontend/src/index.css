@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #071426;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #132d52;
+  --color-navy-700: #1c3f6e;
+
+  --color-teal-700: #0a6362;
+  --color-teal-600: #0d7c7b;
+  --color-teal-500: #149695;
+  --color-teal-50: #e6f4f4;
+
+  --color-canvas: var(--rs-canvas);
+  --color-surface: var(--rs-surface);
+  --color-surface-subtle: var(--rs-surface-subtle);
+  --color-border-hairline: var(--rs-border);
+  --color-ink: var(--rs-ink);
+  --color-ink-secondary: var(--rs-ink-secondary);
+  --color-ink-muted: var(--rs-ink-muted);
+
+  --color-status-pass-bg: var(--rs-pass-bg);
+  --color-status-pass-text: var(--rs-pass-text);
+  --color-status-pass-border: var(--rs-pass-border);
+
+  --color-status-fail-bg: var(--rs-fail-bg);
+  --color-status-fail-text: var(--rs-fail-text);
+  --color-status-fail-border: var(--rs-fail-border);
+
+  --color-status-warn-bg: var(--rs-warn-bg);
+  --color-status-warn-text: var(--rs-warn-text);
+  --color-status-warn-border: var(--rs-warn-border);
+
+  --color-status-info-bg: var(--rs-info-bg);
+  --color-status-info-text: var(--rs-info-text);
+  --color-status-info-border: var(--rs-info-border);
+}
+
+:root {
+  color-scheme: light;
+  --rs-canvas: #f4f6f9;
+  --rs-surface: #ffffff;
+  --rs-surface-subtle: #eef2f6;
+  --rs-border: #d8e0ea;
+  --rs-ink: #0f172a;
+  --rs-ink-secondary: #3e4e63;
+  --rs-ink-muted: #5b6b80;
+
+  --rs-pass-bg: #e6f5ef;
+  --rs-pass-text: #0f6a4a;
+  --rs-pass-border: #9fd9c1;
+
+  --rs-fail-bg: #fcecef;
+  --rs-fail-text: #a61b29;
+  --rs-fail-border: #f0b3bc;
+
+  --rs-warn-bg: #fff4e0;
+  --rs-warn-text: #8c4800;
+  --rs-warn-border: #f0c474;
+
+  --rs-info-bg: #e3f2f8;
+  --rs-info-text: #0b4f6c;
+  --rs-info-border: #9ccde0;
+}
+
+.dark {
+  color-scheme: dark;
+  --rs-canvas: #08111e;
+  --rs-surface: #0f1b2d;
+  --rs-surface-subtle: #16243b;
+  --rs-border: #24364f;
+  --rs-ink: #f1f5f9;
+  --rs-ink-secondary: #c0cde0;
+  --rs-ink-muted: #93a6bf;
+
+  --rs-pass-bg: #0f2c24;
+  --rs-pass-text: #7ce0b7;
+  --rs-pass-border: #1e5946;
+
+  --rs-fail-bg: #36151c;
+  --rs-fail-text: #f7a2ae;
+  --rs-fail-border: #6e2634;
+
+  --rs-warn-bg: #33240d;
+  --rs-warn-text: #f5ca7a;
+  --rs-warn-border: #6b4b18;
+
+  --rs-info-bg: #102a38;
+  --rs-info-text: #8dd3ec;
+  --rs-info-border: #1e516b;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--rs-canvas);
+  color: var(--rs-ink);
+  font-feature-settings: "tnum" on, "lnum" on;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus visibility for keyboard navigation */
+:focus-visible {
+  outline: 2px solid #0d7c7b;
+  outline-offset: 2px;
+}
+
+/* Clean print layout for compliance reports */
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+    break-inside: avoid;
+  }
+}

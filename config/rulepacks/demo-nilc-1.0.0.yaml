@@ -1,0 +1,67 @@
+# DEMONSTRATION RULE PACK. NOT AN OFFICIAL RAILWAY PROCEDURE.
+# It exists to exercise the software. The scenario names, the 110-130 s window and the outcome
+# classes come from the public problem statement of the BHASHINI x South Coast Railway challenge
+# (read 30 Dec 2026). Which events are mandatory in each scenario is OUR ASSUMPTION, informed by
+# published Southern Railway S.R. 16.03 text, and needs approval by the Railway Safety Department.
+id: demo-nilc
+version: 1.0.0
+status: DEMONSTRATION
+title: Demonstration pack for non-interlocked level crossing calls
+effective_from: 2026-01-01
+effective_to: 2026-11-13
+approved_by: null
+
+# Asymmetric standard of proof. A deviation needs every plausible reading to agree; a clean
+# result needs at least this share of the evidence.
+clear_share: 0.9
+
+sources:
+  PS-C: "Challenge problem statement, requirement C (scenario identification)"
+  PS-D: "Challenge problem statement, requirement D (Master PN, Gate PN and timing validation)"
+  PS-E: "Challenge problem statement, requirement E (multiple trains and gates)"
+  PS-F: "Challenge problem statement, requirement F (compliance and exceptions)"
+  PS-G: "Challenge problem statement, requirement G (departure or passage notification)"
+  SR-1603: "Southern Railway S.R. 16.03(iii)(a)(iii)(2), used as background only; not South Coast Railway text"
+
+rules:
+  R01: {title: Station Master gives a Master PN with the instruction, source: PS-D, check: required, event: INSTRUCT_CLOSE, slot: pn}
+  R02: {title: Gate Keeper confirms closure with a Gate PN, source: PS-D, check: required, event: GATE_CLOSED, slot: pn, due_after: INSTRUCT_CLOSE, due_s: 130}
+  R03: {title: Gate Keeper repeats the train particulars, source: SR-1603, check: required, event: READBACK, severity: review}
+  R04: {title: Train number matches between the parties, source: PS-F, check: agree, slot: train}
+  R05: {title: Direction matches between the parties, source: PS-F, check: agree, slot: direction}
+  R06: {title: Gate number matches between the parties, source: PS-F, check: agree, slot: gate}
+  R07: {title: Master PN is repeated back correctly, source: PS-D, check: pn_readback}
+  # Review, not deviation: two independent two-digit numbers are equal by chance once in 100 calls.
+  R08: {title: Gate PN is the Gate Keeper's own number, source: PS-D, check: pn_distinct, severity: review}
+  R09: {title: Closure is confirmed after the instruction, source: PS-D, check: order, first: INSTRUCT_CLOSE, then: GATE_CLOSED}
+  R10: {title: Time from Master PN to Gate PN is within the window, source: PS-D, check: interval, min_s: 110, max_s: 130}
+  R11: {title: Gate Keeper states the earlier train has not passed, source: PS-C, check: required, event: PREV_NOT_PASSED}
+  R12: {title: Station Master states the movement is cancelled, source: PS-C, check: required, event: CANCELLED}
+  R13: {title: Station Master gives a Master PN when asking for confirmation, source: PS-D, check: required, event: ASK_CLOSED, slot: pn}
+  R14: {title: Gate Keeper confirms the gate is closed with a Gate PN, source: PS-D, check: required, event: GATE_CLOSED, slot: pn, due_after: ASK_CLOSED, due_s: 130}
+  R15: {title: Gate Keeper asks before opening, source: PS-C, check: required, event: REQUEST_OPEN, severity: review}
+  R16: {title: Station Master permits opening with a PN, source: PS-C, check: required, event: PERMIT_OPEN, slot: pn, due_after: REQUEST_OPEN, due_s: 300}
+  R17: {title: Permission follows the request, source: PS-C, check: order, first: REQUEST_OPEN, then: PERMIT_OPEN}
+  R18: {title: Gate Keeper states the train has passed complete before opening, source: PS-C, check: required, event: TRAIN_PASSED, severity: review}
+  R19: {title: Station Master notifies departure or passage of the train, source: PS-G, check: required, event: DEPARTED, severity: info}
+  R20: {title: Message belongs to one clear Gate-Train-Direction transaction, source: PS-E, check: association}
+
+scenarios:
+  NORMAL_CLOSURE:
+    title: Normal closure at a normally-open gate
+    rules: [R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R19, R20]
+  PREVIOUS_TRAIN_NOT_PASSED:
+    title: Previous train not passed
+    rules: [R01, R11, R05, R06, R07, R20]
+  MOVEMENT_CANCELLED:
+    title: Train movement cancelled
+    rules: [R01, R12, R04, R06, R20]
+  CLOSURE_CONFIRMATION:
+    title: Closure confirmation at a normally-closed gate
+    rules: [R13, R14, R04, R05, R06, R08, R20]
+  RECLOSURE_AFTER_OPENING:
+    title: Re-closure after permitted opening
+    rules: [R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R19, R20]
+  PERMISSION_TO_OPEN:
+    title: Permission to open the gate
+    rules: [R15, R18, R16, R17, R06, R20]

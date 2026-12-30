@@ -1,0 +1,1354 @@
+{
+ "set": "final3",
+ "synthetic": true,
+ "reviewer": "simulated, perfect hearing",
+ "all": {
+  "scenarios": 57,
+  "settled_by_machine": 13,
+  "sent_to_review": 44,
+  "settled_after_answers": 43,
+  "settled_correctly_after_answers": 43,
+  "correct_95ci": [
+   0.918,
+   1.0
+  ],
+  "answers_median": 3,
+  "answers_max": 14,
+  "audio_heard_share": 0.723,
+  "audio_heard_median_s": 17.3,
+  "answers_by_type": {
+   "value typed": 51,
+   "chosen": 59,
+   "typed": 76
+  }
+ },
+ "by_snr_db": {
+  "6.0": {
+   "scenarios": 16,
+   "settled_by_machine": 0,
+   "sent_to_review": 16,
+   "settled_after_answers": 15,
+   "settled_correctly_after_answers": 15,
+   "correct_95ci": [
+    0.796,
+    1.0
+   ],
+   "answers_median": 4,
+   "answers_max": 10,
+   "audio_heard_share": 0.848,
+   "audio_heard_median_s": 20.5,
+   "answers_by_type": {
+    "typed": 37,
+    "chosen": 21,
+    "value typed": 12
+   }
+  },
+  "12.0": {
+   "scenarios": 14,
+   "settled_by_machine": 0,
+   "sent_to_review": 14,
+   "settled_after_answers": 14,
+   "settled_correctly_after_answers": 14,
+   "correct_95ci": [
+    0.785,
+    1.0
+   ],
+   "answers_median": 3.0,
+   "answers_max": 14,
+   "audio_heard_share": 0.73,
+   "audio_heard_median_s": 15.6,
+   "answers_by_type": {
+    "chosen": 23,
+    "value typed": 19,
+    "typed": 22
+   }
+  },
+  "20.0": {
+   "scenarios": 13,
+   "settled_by_machine": 6,
+   "sent_to_review": 7,
+   "settled_after_answers": 7,
+   "settled_correctly_after_answers": 7,
+   "correct_95ci": [
+    0.646,
+    1.0
+   ],
+   "answers_median": 4,
+   "answers_max": 10,
+   "audio_heard_share": 0.652,
+   "audio_heard_median_s": 16.8,
+   "answers_by_type": {
+    "value typed": 12,
+    "chosen": 8,
+    "typed": 9
+   }
+  },
+  "30.0": {
+   "scenarios": 14,
+   "settled_by_machine": 7,
+   "sent_to_review": 7,
+   "settled_after_answers": 7,
+   "settled_correctly_after_answers": 7,
+   "correct_95ci": [
+    0.646,
+    1.0
+   ],
+   "answers_median": 3,
+   "answers_max": 6,
+   "audio_heard_share": 0.498,
+   "audio_heard_median_s": 14.1,
+   "answers_by_type": {
+    "value typed": 8,
+    "typed": 8,
+    "chosen": 7
+   }
+  }
+ },
+ "by_language": {
+  "en": {
+   "scenarios": 8,
+   "settled_by_machine": 1,
+   "sent_to_review": 7,
+   "settled_after_answers": 7,
+   "settled_correctly_after_answers": 7,
+   "correct_95ci": [
+    0.646,
+    1.0
+   ],
+   "answers_median": 3,
+   "answers_max": 5,
+   "audio_heard_share": 0.542,
+   "audio_heard_median_s": 10.7,
+   "answers_by_type": {
+    "typed": 12,
+    "chosen": 8
+   }
+  },
+  "hi": {
+   "scenarios": 11,
+   "settled_by_machine": 0,
+   "sent_to_review": 11,
+   "settled_after_answers": 11,
+   "settled_correctly_after_answers": 11,
+   "correct_95ci": [
+    0.741,
+    1.0
+   ],
+   "answers_median": 6,
+   "answers_max": 14,
+   "audio_heard_share": 0.795,
+   "audio_heard_median_s": 26.0,
+   "answers_by_type": {
+    "typed": 29,
+    "value typed": 28,
+    "chosen": 9
+   }
+  },
+  "te": {
+   "scenarios": 38,
+   "settled_by_machine": 12,
+   "sent_to_review": 26,
+   "settled_after_answers": 25,
+   "settled_correctly_after_answers": 25,
+   "correct_95ci": [
+    0.867,
+    1.0
+   ],
+   "answers_median": 3,
+   "answers_max": 10,
+   "audio_heard_share": 0.72,
+   "audio_heard_median_s": 16.5,
+   "answers_by_type": {
+    "value typed": 23,
+    "chosen": 42,
+    "typed": 35
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "S4701-00000",
+   "kind": "normal",
+   "language": "te",
+   "snr_db": 30.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 2,
+   "how": {
+    "value typed": 2
+   },
+   "listened_s": 9.7,
+   "audio_s": 26.6,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00001",
+   "kind": "previous_train",
+   "language": "te",
+   "snr_db": 20.0,
+   "expected": "COMPLIANT",
+   "machine": "COMPLIANT",
+   "after_review": "COMPLIANT",
+   "answers": 0,
+   "how": {},
+   "listened_s": 0.0,
+   "audio_s": 16.2,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00002",
+   "kind": "cancelled",
+   "language": "te",
+   "snr_db": 12.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 2,
+   "how": {
+    "chosen": 2
+   },
+   "listened_s": 9.8,
+   "audio_s": 19.2,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00003",
+   "kind": "confirmation",
+   "language": "hi",
+   "snr_db": 6.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 2,
+   "how": {
+    "typed": 2
+   },
+   "listened_s": 18.2,
+   "audio_s": 18.9,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00004",
+   "kind": "reclosure",
+   "language": "te",
+   "snr_db": 30.0,
+   "expected": "COMPLIANT",
+   "machine": "COMPLIANT",
+   "after_review": "COMPLIANT",
+   "answers": 0,
+   "how": {},
+   "listened_s": 0.0,
+   "audio_s": 37.8,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00005",
+   "kind": "permission",
+   "language": "te",
+   "snr_db": 20.0,
+   "expected": "COMPLIANT",
+   "machine": "COMPLIANT",
+   "after_review": "COMPLIANT",
+   "answers": 0,
+   "how": {},
+   "listened_s": 0.0,
+   "audio_s": 13.9,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00006",
+   "kind": "two_trains",
+   "language": "hi",
+   "snr_db": 12.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 14,
+   "how": {
+    "value typed": 7,
+    "typed": 3,
+    "chosen": 4
+   },
+   "listened_s": 52.6,
+   "audio_s": 55.4,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00007",
+   "kind": "two_gates",
+   "language": "te",
+   "snr_db": 6.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 5,
+   "how": {
+    "typed": 4,
+    "chosen": 1
+   },
+   "listened_s": 52.7,
+   "audio_s": 54.6,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00008",
+   "kind": "self_correction",
+   "language": "te",
+   "snr_db": 30.0,
+   "expected": "COMPLIANT",
+   "machine": "COMPLIANT",
+   "after_review": "COMPLIANT",
+   "answers": 0,
+   "how": {},
+   "listened_s": 0.0,
+   "audio_s": 27.7,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00009",
+   "kind": "early_pn",
+   "language": "te",
+   "snr_db": 20.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 4,
+   "how": {
+    "value typed": 2,
+    "chosen": 2
+   },
+   "listened_s": 16.8,
+   "audio_s": 22.8,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00010",
+   "kind": "late_pn",
+   "language": "te",
+   "snr_db": 12.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 2,
+   "how": {
+    "typed": 1,
+    "chosen": 1
+   },
+   "listened_s": 14.7,
+   "audio_s": 26.3,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00011",
+   "kind": "no_gate_pn",
+   "language": "te",
+   "snr_db": 6.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 5,
+   "how": {
+    "typed": 3,
+    "chosen": 2
+   },
+   "listened_s": 20.9,
+   "audio_s": 23.1,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00012",
+   "kind": "no_master_pn",
+   "language": "te",
+   "snr_db": 30.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 1,
+   "how": {
+    "typed": 1
+   },
+   "listened_s": 9.9,
+   "audio_s": 19.5,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00013",
+   "kind": "wrong_train_readback",
+   "language": "te",
+   "snr_db": 20.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "POTENTIAL_DEVIATION",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 0,
+   "how": {},
+   "listened_s": 0.0,
+   "audio_s": 25.5,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00014",
+   "kind": "wrong_direction_readback",
+   "language": "en",
+   "snr_db": 12.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 1,
+   "how": {
+    "typed": 1
+   },
+   "listened_s": 10.7,
+   "audio_s": 17.3,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00015",
+   "kind": "wrong_gate_confirmed",
+   "language": "te",
+   "snr_db": 6.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 3,
+   "how": {
+    "typed": 2,
+    "chosen": 1
+   },
+   "listened_s": 20.3,
+   "audio_s": 21.7,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00016",
+   "kind": "wrong_pn_readback",
+   "language": "hi",
+   "snr_db": 30.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 6,
+   "how": {
+    "value typed": 4,
+    "typed": 1,
+    "chosen": 1
+   },
+   "listened_s": 18.6,
+   "audio_s": 22.5,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00017",
+   "kind": "echoed_pn",
+   "language": "te",
+   "snr_db": 20.0,
+   "expected": "REVIEW_REQUIRED",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 2,
+   "how": {
+    "value typed": 1,
+    "chosen": 1
+   },
+   "listened_s": 6.2,
+   "audio_s": 24.4,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00018",
+   "kind": "unlabelled_reply",
+   "language": "hi",
+   "snr_db": 12.0,
+   "expected": "REVIEW_REQUIRED",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "REVIEW_REQUIRED",
+   "answers": 20,
+   "how": {
+    "value typed": 9,
+    "typed": 7,
+    "chosen": 4
+   },
+   "listened_s": 46.3,
+   "audio_s": 49.2,
+   "stuck": "same question again: Which movement does this message answer?"
+  },
+  {
+   "id": "S4701-00019",
+   "kind": "unclear_reply",
+   "language": "te",
+   "snr_db": 6.0,
+   "expected": "REVIEW_REQUIRED",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 3,
+   "how": {
+    "chosen": 1,
+    "typed": 2
+   },
+   "listened_s": 20.5,
+   "audio_s": 21.3,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00020",
+   "kind": "recording_ends",
+   "language": "hi",
+   "snr_db": 30.0,
+   "expected": "REVIEW_REQUIRED",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "REVIEW_REQUIRED",
+   "answers": 4,
+   "how": {
+    "value typed": 2,
+    "typed": 2
+   },
+   "listened_s": 14.9,
+   "audio_s": 16.6,
+   "stuck": "no question offered"
+  },
+  {
+   "id": "S4701-00021",
+   "kind": "borderline_time",
+   "language": "te",
+   "snr_db": 20.0,
+   "expected": "REVIEW_REQUIRED",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 1,
+   "how": {
+    "chosen": 1
+   },
+   "listened_s": 6.1,
+   "audio_s": 25.4,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00022",
+   "kind": "partial_pn",
+   "language": "en",
+   "snr_db": 12.0,
+   "expected": "REVIEW_REQUIRED",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 1,
+   "how": {
+    "value typed": 1
+   },
+   "listened_s": 2.5,
+   "audio_s": 15.9,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00023",
+   "kind": "normal",
+   "language": "te",
+   "snr_db": 6.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 5,
+   "how": {
+    "typed": 4,
+    "chosen": 1
+   },
+   "listened_s": 22.0,
+   "audio_s": 24.7,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00024",
+   "kind": "previous_train",
+   "language": "en",
+   "snr_db": 30.0,
+   "expected": "COMPLIANT",
+   "machine": "COMPLIANT",
+   "after_review": "COMPLIANT",
+   "answers": 0,
+   "how": {},
+   "listened_s": 0.0,
+   "audio_s": 11.4,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00025",
+   "kind": "cancelled",
+   "language": "hi",
+   "snr_db": 20.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 4,
+   "how": {
+    "value typed": 3,
+    "chosen": 1
+   },
+   "listened_s": 21.2,
+   "audio_s": 29.4,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00026",
+   "kind": "confirmation",
+   "language": "hi",
+   "snr_db": 12.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 3,
+   "how": {
+    "value typed": 1,
+    "typed": 2
+   },
+   "listened_s": 17.4,
+   "audio_s": 18.8,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00027",
+   "kind": "reclosure",
+   "language": "en",
+   "snr_db": 6.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 5,
+   "how": {
+    "typed": 4,
+    "chosen": 1
+   },
+   "listened_s": 20.4,
+   "audio_s": 30.0,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00028",
+   "kind": "permission",
+   "language": "te",
+   "snr_db": 30.0,
+   "expected": "COMPLIANT",
+   "machine": "COMPLIANT",
+   "after_review": "COMPLIANT",
+   "answers": 0,
+   "how": {},
+   "listened_s": 0.0,
+   "audio_s": 16.0,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00029",
+   "kind": "two_trains",
+   "language": "hi",
+   "snr_db": 20.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 10,
+   "how": {
+    "value typed": 7,
+    "typed": 2,
+    "chosen": 1
+   },
+   "listened_s": 35.4,
+   "audio_s": 55.6,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00030",
+   "kind": "two_gates",
+   "language": "en",
+   "snr_db": 12.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 3,
+   "how": {
+    "typed": 3
+   },
+   "listened_s": 14.6,
+   "audio_s": 34.1,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00031",
+   "kind": "self_correction",
+   "language": "te",
+   "snr_db": 6.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 3,
+   "how": {
+    "typed": 3
+   },
+   "listened_s": 23.1,
+   "audio_s": 24.6,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00032",
+   "kind": "early_pn",
+   "language": "te",
+   "snr_db": 30.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "POTENTIAL_DEVIATION",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 0,
+   "how": {},
+   "listened_s": 0.0,
+   "audio_s": 21.5,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00033",
+   "kind": "late_pn",
+   "language": "en",
+   "snr_db": 20.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 2,
+   "how": {
+    "chosen": 2
+   },
+   "listened_s": 10.1,
+   "audio_s": 18.6,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00034",
+   "kind": "no_gate_pn",
+   "language": "te",
+   "snr_db": 12.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 3,
+   "how": {
+    "chosen": 2,
+    "typed": 1
+   },
+   "listened_s": 12.6,
+   "audio_s": 19.3,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00035",
+   "kind": "no_master_pn",
+   "language": "te",
+   "snr_db": 6.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 3,
+   "how": {
+    "chosen": 1,
+    "value typed": 1,
+    "typed": 1
+   },
+   "listened_s": 5.4,
+   "audio_s": 18.1,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00036",
+   "kind": "wrong_train_readback",
+   "language": "te",
+   "snr_db": 30.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 2,
+   "how": {
+    "chosen": 1,
+    "typed": 1
+   },
+   "listened_s": 15.7,
+   "audio_s": 21.9,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00037",
+   "kind": "wrong_direction_readback",
+   "language": "te",
+   "snr_db": 20.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 2,
+   "how": {
+    "typed": 1,
+    "chosen": 1
+   },
+   "listened_s": 16.2,
+   "audio_s": 24.6,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00038",
+   "kind": "wrong_gate_confirmed",
+   "language": "te",
+   "snr_db": 12.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 6,
+   "how": {
+    "value typed": 2,
+    "chosen": 4
+   },
+   "listened_s": 16.5,
+   "audio_s": 21.6,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00039",
+   "kind": "wrong_pn_readback",
+   "language": "te",
+   "snr_db": 6.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 2,
+   "how": {
+    "chosen": 1,
+    "typed": 1
+   },
+   "listened_s": 16.5,
+   "audio_s": 23.4,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00040",
+   "kind": "echoed_pn",
+   "language": "te",
+   "snr_db": 30.0,
+   "expected": "REVIEW_REQUIRED",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 2,
+   "how": {
+    "value typed": 1,
+    "chosen": 1
+   },
+   "listened_s": 14.4,
+   "audio_s": 24.8,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00041",
+   "kind": "unlabelled_reply",
+   "language": "hi",
+   "snr_db": 20.0,
+   "expected": "REVIEW_REQUIRED",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "REVIEW_REQUIRED",
+   "answers": 7,
+   "how": {
+    "chosen": 1,
+    "value typed": 4,
+    "typed": 2
+   },
+   "listened_s": 17.5,
+   "audio_s": 46.0,
+   "stuck": "same question again: Which movement does this message answer?"
+  },
+  {
+   "id": "S4701-00042",
+   "kind": "unclear_reply",
+   "language": "te",
+   "snr_db": 12.0,
+   "expected": "REVIEW_REQUIRED",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 6,
+   "how": {
+    "typed": 1,
+    "value typed": 4,
+    "chosen": 1
+   },
+   "listened_s": 17.7,
+   "audio_s": 21.4,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00043",
+   "kind": "recording_ends",
+   "language": "te",
+   "snr_db": 6.0,
+   "expected": "REVIEW_REQUIRED",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "REVIEW_REQUIRED",
+   "answers": 6,
+   "how": {
+    "value typed": 5,
+    "chosen": 1
+   },
+   "listened_s": 16.2,
+   "audio_s": 16.9,
+   "stuck": "no question offered"
+  },
+  {
+   "id": "S4701-00044",
+   "kind": "borderline_time",
+   "language": "te",
+   "snr_db": 30.0,
+   "expected": "REVIEW_REQUIRED",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 1,
+   "how": {
+    "chosen": 1
+   },
+   "listened_s": 3.5,
+   "audio_s": 23.2,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00045",
+   "kind": "partial_pn",
+   "language": "te",
+   "snr_db": 20.0,
+   "expected": "REVIEW_REQUIRED",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 3,
+   "how": {
+    "value typed": 3
+   },
+   "listened_s": 8.0,
+   "audio_s": 22.3,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00046",
+   "kind": "normal",
+   "language": "te",
+   "snr_db": 12.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 4,
+   "how": {
+    "chosen": 2,
+    "typed": 2
+   },
+   "listened_s": 20.7,
+   "audio_s": 21.4,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00047",
+   "kind": "two_gates",
+   "language": "hi",
+   "snr_db": 6.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 5,
+   "how": {
+    "typed": 4,
+    "value typed": 1
+   },
+   "listened_s": 46.0,
+   "audio_s": 50.0,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00048",
+   "kind": "normal",
+   "language": "te",
+   "snr_db": 30.0,
+   "expected": "COMPLIANT",
+   "machine": "COMPLIANT",
+   "after_review": "COMPLIANT",
+   "answers": 0,
+   "how": {},
+   "listened_s": 0.0,
+   "audio_s": 22.8,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00049",
+   "kind": "wrong_gate_confirmed",
+   "language": "hi",
+   "snr_db": 20.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 3,
+   "how": {
+    "typed": 3
+   },
+   "listened_s": 17.3,
+   "audio_s": 19.1,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00050",
+   "kind": "two_gates",
+   "language": "hi",
+   "snr_db": 12.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 7,
+   "how": {
+    "value typed": 2,
+    "chosen": 1,
+    "typed": 4
+   },
+   "listened_s": 37.4,
+   "audio_s": 40.4,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00051",
+   "kind": "reclosure",
+   "language": "te",
+   "snr_db": 6.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 10,
+   "how": {
+    "typed": 2,
+    "value typed": 5,
+    "chosen": 3
+   },
+   "listened_s": 35.2,
+   "audio_s": 36.5,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00052",
+   "kind": "no_master_pn",
+   "language": "te",
+   "snr_db": 30.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "POTENTIAL_DEVIATION",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 0,
+   "how": {},
+   "listened_s": 0.0,
+   "audio_s": 18.8,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00053",
+   "kind": "cancelled",
+   "language": "te",
+   "snr_db": 20.0,
+   "expected": "COMPLIANT",
+   "machine": "COMPLIANT",
+   "after_review": "COMPLIANT",
+   "answers": 0,
+   "how": {},
+   "listened_s": 0.0,
+   "audio_s": 23.1,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00054",
+   "kind": "no_master_pn",
+   "language": "te",
+   "snr_db": 12.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 2,
+   "how": {
+    "chosen": 1,
+    "typed": 1
+   },
+   "listened_s": 7.7,
+   "audio_s": 17.9,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00055",
+   "kind": "reclosure",
+   "language": "te",
+   "snr_db": 6.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 8,
+   "how": {
+    "chosen": 3,
+    "typed": 2,
+    "value typed": 3
+   },
+   "listened_s": 39.3,
+   "audio_s": 40.4,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00056",
+   "kind": "two_trains",
+   "language": "te",
+   "snr_db": 30.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 3,
+   "how": {
+    "chosen": 2,
+    "value typed": 1
+   },
+   "listened_s": 7.2,
+   "audio_s": 48.1,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00057",
+   "kind": "wrong_gate_confirmed",
+   "language": "te",
+   "snr_db": 20.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "POTENTIAL_DEVIATION",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 0,
+   "how": {},
+   "listened_s": 0.0,
+   "audio_s": 24.6,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00058",
+   "kind": "two_gates",
+   "language": "hi",
+   "snr_db": 12.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 6,
+   "how": {
+    "typed": 3,
+    "chosen": 1,
+    "value typed": 2
+   },
+   "listened_s": 26.0,
+   "audio_s": 42.8,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00059",
+   "kind": "late_pn",
+   "language": "en",
+   "snr_db": 6.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 2,
+   "how": {
+    "typed": 1,
+    "chosen": 1
+   },
+   "listened_s": 10.5,
+   "audio_s": 17.3,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00060",
+   "kind": "echoed_pn",
+   "language": "hi",
+   "snr_db": 30.0,
+   "expected": "REVIEW_REQUIRED",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "REVIEW_REQUIRED",
+   "answers": 6,
+   "how": {
+    "value typed": 3,
+    "typed": 2,
+    "chosen": 1
+   },
+   "listened_s": 14.7,
+   "audio_s": 22.3,
+   "stuck": "same question again: Both private numbers are the same. Is this number really on the Gate Keeper's own sheet? If not, escalate it."
+  },
+  {
+   "id": "S4701-00061",
+   "kind": "cancelled",
+   "language": "en",
+   "snr_db": 20.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 4,
+   "how": {
+    "chosen": 1,
+    "typed": 3
+   },
+   "listened_s": 4.2,
+   "audio_s": 15.8,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00062",
+   "kind": "wrong_direction_readback",
+   "language": "en",
+   "snr_db": 12.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 3,
+   "how": {
+    "chosen": 3
+   },
+   "listened_s": 11.1,
+   "audio_s": 17.5,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00063",
+   "kind": "normal",
+   "language": "te",
+   "snr_db": 6.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 4,
+   "how": {
+    "chosen": 3,
+    "typed": 1
+   },
+   "listened_s": 20.5,
+   "audio_s": 26.9,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00064",
+   "kind": "early_pn",
+   "language": "te",
+   "snr_db": 30.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 3,
+   "how": {
+    "chosen": 3
+   },
+   "listened_s": 14.1,
+   "audio_s": 21.4,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00065",
+   "kind": "normal",
+   "language": "te",
+   "snr_db": 20.0,
+   "expected": "COMPLIANT",
+   "machine": "COMPLIANT",
+   "after_review": "COMPLIANT",
+   "answers": 0,
+   "how": {},
+   "listened_s": 0.0,
+   "audio_s": 22.5,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00066",
+   "kind": "normal",
+   "language": "te",
+   "snr_db": 12.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 8,
+   "how": {
+    "value typed": 5,
+    "chosen": 2,
+    "typed": 1
+   },
+   "listened_s": 20.4,
+   "audio_s": 20.7,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00067",
+   "kind": "normal",
+   "language": "te",
+   "snr_db": 6.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "REVIEW_REQUIRED",
+   "answers": 5,
+   "how": {
+    "value typed": 2,
+    "typed": 2,
+    "chosen": 1
+   },
+   "listened_s": 21.7,
+   "audio_s": 22.7,
+   "stuck": "same question again: Is this message the departure notice?"
+  },
+  {
+   "id": "S4701-00068",
+   "kind": "two_gates",
+   "language": "hi",
+   "snr_db": 30.0,
+   "expected": "COMPLIANT",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 6,
+   "how": {
+    "typed": 5,
+    "value typed": 1
+   },
+   "listened_s": 28.0,
+   "audio_s": 47.2,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00069",
+   "kind": "borderline_time",
+   "language": "te",
+   "snr_db": 20.0,
+   "expected": "REVIEW_REQUIRED",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 4,
+   "how": {
+    "value typed": 1,
+    "chosen": 3
+   },
+   "listened_s": 23.3,
+   "audio_s": 25.4,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00070",
+   "kind": "unclear_reply",
+   "language": "en",
+   "snr_db": 12.0,
+   "expected": "REVIEW_REQUIRED",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "COMPLIANT",
+   "answers": 3,
+   "how": {
+    "typed": 1,
+    "value typed": 2
+   },
+   "listened_s": 14.3,
+   "audio_s": 15.9,
+   "stuck": ""
+  },
+  {
+   "id": "S4701-00071",
+   "kind": "no_master_pn",
+   "language": "te",
+   "snr_db": 6.0,
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_review": "POTENTIAL_DEVIATION",
+   "answers": 3,
+   "how": {
+    "chosen": 2,
+    "typed": 1
+   },
+   "listened_s": 10.7,
+   "audio_s": 19.2,
+   "stuck": ""
+  }
+ ]
+}

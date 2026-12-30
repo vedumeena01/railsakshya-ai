@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "JOB_NOT_FOUND",
+    "message": "There is no job with this id.",
+    "retryable": false,
+    "details": {},
+    "request_id": "req-b74904bff0bb43f7"
+  }
+}

@@ -1,0 +1,26 @@
+{
+ "filtered @ 12 dB": {
+  "cer": 0.205,
+  "characters": 994
+ },
+ "filtered @ 20 dB": {
+  "cer": 0.391,
+  "characters": 814
+ },
+ "filtered @ 6 dB": {
+  "cer": 0.282,
+  "characters": 621
+ },
+ "unfiltered @ 12 dB": {
+  "cer": 0.184,
+  "characters": 994
+ },
+ "unfiltered @ 20 dB": {
+  "cer": 0.077,
+  "characters": 814
+ },
+ "unfiltered @ 6 dB": {
+  "cer": 0.261,
+  "characters": 621
+ }
+}

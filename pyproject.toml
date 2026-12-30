@@ -1,0 +1,55 @@
+[project]
+name = "railsakshya-ai"
+version = "1.0.0"
+description = "Offline evidence review of level crossing voice recordings (challenge prototype)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --strict-markers"
+markers = ["models: needs the downloaded speech models", "slow: takes more than a few seconds"]
+
+[tool.coverage.run]
+source = ["ai_engine", "backend"]
+branch = true
+
+[tool.coverage.report]
+skip_covered = false
+exclude_also = ["if __name__ == .__main__.:", "\\.\\.\\.$"]
+
+[tool.ruff]
+line-length = 210
+target-version = "py312"
+extend-exclude = ["frontend", "node_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C4", "SIM", "RUF"]
+ignore = [
+  "E501",  # ruff format decides line breaks
+  "E741", "S101", "S311", "RUF001", "RUF002", "RUF003", "SIM108", "SIM105", "B008", "RUF012",
+  "S608",  # table and column names in store.py come from the code, never from a request
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B"]
+"ai_engine/diarize.py" = ["I001"]
+"scripts/*" = ["S603", "S607", "E402", "S310", "S202"]  # downloads come from fixed https addresses and are checked by hash
+"benchmarks/*" = ["E402", "S301"]  # reads only the cache it wrote itself
+"datasets/*" = ["E402"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["ai_engine", "backend"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["av.*", "vosk.*", "sherpa_onnx.*", "sklearn.*", "scipy.*", "joblib.*", "onnxruntime.*", "faster_whisper.*", "yaml.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["ai_engine.audio", "ai_engine.diarize", "ai_engine.recordings", "ai_engine.asr.indic_conformer", "ai_engine.asr.baselines"]
+warn_unused_ignores = false
+warn_return_any = false  # numpy and the speech libraries return untyped values
+disable_error_code = ["attr-defined"]

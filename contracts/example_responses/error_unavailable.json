@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "BACKEND_UNAVAILABLE",
+    "message": "Unable to reach RailSakshya AI backend at http://localhost:8000/api/v1. Demo fallback is disabled in LIVE_API_MODE.",
+    "retryable": true,
+    "details": { "endpoint": "/api/v1/system/status" },
+    "request_id": "req_demo_error_001"
+  }
+}

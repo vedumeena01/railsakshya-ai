@@ -1,0 +1,24 @@
+{
+ "synthetic": true,
+ "sets": {
+  "test": {
+   "product": {
+    "right": 39,
+    "of": 45,
+    "interval_95": [
+     0.738,
+     0.937
+    ]
+   },
+   "confidence_only": {
+    "right": 36,
+    "of": 45,
+    "interval_95": [
+     0.662,
+     0.891
+    ]
+   },
+   "used_for_tuning": false
+  }
+ }
+}

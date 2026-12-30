@@ -1,0 +1,82 @@
+{
+ "cases": 4000,
+ "seed": 9100,
+ "synthetic": true,
+ "level": "transcripts, one recogniser, 2 to 50 percent of number words swapped",
+ "machine": {
+  "settled": 1391,
+  "right": 1390,
+  "correct_calls": 2149,
+  "false_accusations": 0,
+  "false_accusation_95ci": [
+   0.0,
+   0.00178
+  ],
+  "faulty_calls": 1851,
+  "missed": 1,
+  "missed_95ci": [
+   0.0001,
+   0.00305
+  ],
+  "missed_kinds": {
+   "wrong_gate_confirmed": 1
+  }
+ },
+ "after_truthful_answers": {
+  "settled": 3948,
+  "right": 3944,
+  "correct_calls": 2149,
+  "false_accusations": 0,
+  "false_accusation_95ci": [
+   0.0,
+   0.00178
+  ],
+  "faulty_calls": 1851,
+  "missed": 4,
+  "missed_95ci": [
+   0.00084,
+   0.00554
+  ],
+  "missed_kinds": {
+   "wrong_gate_confirmed": 4
+  }
+ },
+ "wrong_after_answers": [
+  {
+   "seed": 91000485,
+   "kind": "wrong_gate_confirmed",
+   "language": "te",
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_answers": "COMPLIANT",
+   "answers": 2
+  },
+  {
+   "seed": 91001272,
+   "kind": "wrong_gate_confirmed",
+   "language": "en",
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_answers": "COMPLIANT",
+   "answers": 1
+  },
+  {
+   "seed": 91001609,
+   "kind": "wrong_gate_confirmed",
+   "language": "en",
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "COMPLIANT",
+   "after_answers": "COMPLIANT",
+   "answers": 0
+  },
+  {
+   "seed": 91003399,
+   "kind": "wrong_gate_confirmed",
+   "language": "en",
+   "expected": "POTENTIAL_DEVIATION",
+   "machine": "REVIEW_REQUIRED",
+   "after_answers": "COMPLIANT",
+   "answers": 2
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+  "backend_reachable": true,
+  "api_version": "1.0.0",
+  "mode": "LIVE_API_MODE",
+  "rule_pack_version": "demo-nilc-1.1.0",
+  "services": [
+    {
+      "name": "Analysis worker",
+      "status": "HEALTHY",
+      "detail": "running",
+      "latency_ms": null
+    },
+    {
+      "name": "Telugu and Hindi speech recognition (offline)",
+      "status": "HEALTHY",
+      "detail": "languages: te, hi",
+      "latency_ms": null
+    },
+    {
+      "name": "English speech recognition (offline)",
+      "status": "HEALTHY",
+      "detail": "ready",
+      "latency_ms": null
+    },
+    {
+      "name": "BHASHINI speech recognition",
+      "status": "NOT_CONFIGURED",
+      "detail": "cloud ASR is off; set RAILSAKSHYA_ALLOW_CLOUD_ASR=true to permit sending audio to BHASHINI",
+      "latency_ms": null
+    },
+    {
+      "name": "Speech and speaker detection",
+      "status": "HEALTHY",
+      "detail": "voice activity, speaker segmentation and speaker embedding models present",
+      "latency_ms": null
+    },
+    {
+      "name": "Rule engine",
+      "status": "HEALTHY",
+      "detail": "2 demonstration rule pack(s) loaded; none approved by a railway authority",
+      "latency_ms": null
+    },
+    {
+      "name": "Audit log",
+      "status": "HEALTHY",
+      "detail": "58 entries, chain intact",
+      "latency_ms": null
+    }
+  ],
+  "models": [
+    {
+      "role": "ASR te, hi",
+      "provider": "indicconformer-local",
+      "model_id": "ai4bharat/indicconformer_stt_{lang}_hybrid_ctc_rnnt_large (CTC, ONNX int8)",
+      "loaded": true,
+      "license": "MIT"
+    },
+    {
+      "role": "ASR en",
+      "provider": "whisper-local",
+      "model_id": "faster-whisper-small int8",
+      "loaded": true,
+      "license": "MIT"
+    }
+  ],
+  "recent_errors": [],
+  "checked_at": "2026-12-29T21:50:38Z"
+}

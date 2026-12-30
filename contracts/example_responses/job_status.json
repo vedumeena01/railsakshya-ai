@@ -1,0 +1,60 @@
+{
+  "job_id": "JOB-cdb513f9d6ad43e6",
+  "recording_id": "REC-b55e039cdbd64984",
+  "status": "completed",
+  "progress_pct": 100,
+  "stages": [
+    {
+      "stage": "AUDIO_PREPROCESS",
+      "status": "completed",
+      "progress_pct": 100,
+      "message": null,
+      "latency_ms": 9
+    },
+    {
+      "stage": "DIARIZATION",
+      "status": "completed",
+      "progress_pct": 100,
+      "message": null,
+      "latency_ms": 1673
+    },
+    {
+      "stage": "ASR_TRANSCRIPTION",
+      "status": "completed",
+      "progress_pct": 100,
+      "message": null,
+      "latency_ms": 933
+    },
+    {
+      "stage": "EVENT_EXTRACTION",
+      "status": "completed",
+      "progress_pct": 100,
+      "message": null,
+      "latency_ms": 130
+    },
+    {
+      "stage": "TRANSACTION_CORRELATION",
+      "status": "completed",
+      "progress_pct": 100,
+      "message": null,
+      "latency_ms": 2
+    },
+    {
+      "stage": "RULE_VALIDATION",
+      "status": "completed",
+      "progress_pct": 100,
+      "message": null,
+      "latency_ms": 19
+    },
+    {
+      "stage": "CONFIDENCE_ROUTING",
+      "status": "completed",
+      "progress_pct": 100,
+      "message": null,
+      "latency_ms": 0
+    }
+  ],
+  "error": null,
+  "created_at": "2026-12-29T21:48:41Z",
+  "updated_at": "2026-12-29T21:50:00Z"
+}

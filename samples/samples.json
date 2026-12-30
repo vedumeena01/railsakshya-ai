@@ -1,0 +1,373 @@
+{
+ "synthetic": true,
+ "notice": "Fictional calls spoken by synthetic voices. Not railway recordings. Picked to show different outcomes, so they are not a performance sample.",
+ "voices": "Piper te_IN-padmavathi and te_IN-venkatesh, trained on ai4bharat/indicvoices_r (CC-BY-4.0)",
+ "scenarios": [
+  {
+   "id": "S4101-00064",
+   "about": "Normal closure. Both calls in order.",
+   "language": "te",
+   "snr_db": 30.0,
+   "designed_outcome": "COMPLIANT",
+   "benchmark_outcome": "COMPLIANT",
+   "starts_at": "2026-12-29T09:00:00+05:30",
+   "calls": [
+    {
+     "file": "S4101-00064-c0.wav",
+     "offset_s": 0.2,
+     "spoken": [
+      {
+       "at_s": 0.6,
+       "role": "SM",
+       "text": "గేట్ ఐదు రెండు వినండి ట్రైన్ నంబర్ టూ ఫైవ్ టూ సెవెన్ నైన్ డౌన్ లైన్ గేట్ క్లోజ్ చేయండి ప్రైవేట్ నంబర్ ఆరు ఆరు",
+       "truth": {
+        "gate": "52",
+        "train": "25279",
+        "direction": "DN",
+        "pn": "66"
+       }
+      },
+      {
+       "at_s": 10.95,
+       "role": "GK",
+       "text": "ట్రైన్ నంబర్ టూ ఫైవ్ టూ సెవెన్ నైన్ డౌన్ అర్థమైంది మీ ప్రైవేట్ నంబర్ ఆరు ఆరు",
+       "truth": {
+        "train": "25279",
+        "direction": "DN",
+        "pn": "66"
+       }
+      },
+      {
+       "at_s": 16.13,
+       "role": "SM",
+       "text": "ట్రైన్ నంబర్ టూ ఫైవ్ టూ సెవెన్ నైన్ స్టేషన్ నుంచి బయలుదేరింది",
+       "truth": {
+        "train": "25279"
+       }
+      }
+     ]
+    },
+    {
+     "file": "S4101-00064-c1.wav",
+     "offset_s": 128.453,
+     "spoken": [
+      {
+       "at_s": 0.6,
+       "role": "GK",
+       "text": "గేట్ ఐదు రెండు క్లోజ్ చేశాను ప్రైవేట్ నంబర్ ఒకటి ఏడు",
+       "truth": {
+        "gate": "52",
+        "pn": "17"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S4101-00016",
+   "about": "The Gate Keeper repeats a different Master PN.",
+   "language": "te",
+   "snr_db": 30.0,
+   "designed_outcome": "POTENTIAL_DEVIATION",
+   "benchmark_outcome": "POTENTIAL_DEVIATION",
+   "starts_at": "2026-12-29T10:00:00+05:30",
+   "calls": [
+    {
+     "file": "S4101-00016-c0.wav",
+     "offset_s": 0.2,
+     "spoken": [
+      {
+       "at_s": 0.6,
+       "role": "SM",
+       "text": "హలో గేట్ నంబర్ నలభై ఒకటి ట్రైన్ నంబర్ మూడు మూడు సున్నా ఐదు తొమ్మిది డౌన్ వస్తోంది గేట్ మూసివేయండి నా ప్రైవేట్ నంబర్ అరవై మూడు",
+       "truth": {
+        "gate": "41",
+        "train": "33059",
+        "direction": "DN",
+        "pn": "63"
+       }
+      },
+      {
+       "at_s": 9.8,
+       "role": "GK",
+       "text": "ట్రైన్ నంబర్ మూడు మూడు సున్నా ఐదు తొమ్మిది డౌన్ అర్థమైంది మీ ప్రైవేట్ నంబర్ ముప్పై మూడు",
+       "truth": {
+        "train": "33059",
+        "direction": "DN",
+        "pn": "33"
+       }
+      }
+     ]
+    },
+    {
+     "file": "S4101-00016-c1.wav",
+     "offset_s": 125.636,
+     "spoken": [
+      {
+       "at_s": 0.6,
+       "role": "GK",
+       "text": "గేట్ నలభై ఒకటి క్లోజ్ చేశాను ప్రైవేట్ నంబర్ డెబ్బై ఎనిమిది",
+       "truth": {
+        "gate": "41",
+        "pn": "78"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S4101-00021",
+   "about": "The Gate PN comes at the edge of the 110-130 s window.",
+   "language": "te",
+   "snr_db": 20.0,
+   "designed_outcome": "REVIEW_REQUIRED",
+   "benchmark_outcome": "REVIEW_REQUIRED",
+   "starts_at": "2026-12-29T11:00:00+05:30",
+   "calls": [
+    {
+     "file": "S4101-00021-c0.wav",
+     "offset_s": 0.2,
+     "spoken": [
+      {
+       "at_s": 0.6,
+       "role": "SM",
+       "text": "హలో గేట్ నంబర్ నాలుగు ఆరు ట్రైన్ నంబర్ ఫైవ్ సెవెన్ జీరో జీరో ఫోర్ అప్ వస్తోంది గేట్ మూసివేయండి నా ప్రైవేట్ నంబర్ ఎనిమిది ఆరు",
+       "truth": {
+        "gate": "46",
+        "train": "57004",
+        "direction": "UP",
+        "pn": "86"
+       }
+      },
+      {
+       "at_s": 13.32,
+       "role": "GK",
+       "text": "సరే సార్ ట్రైన్ నంబర్ ఫైవ్ సెవెన్ జీరో జీరో ఫోర్ అప్ మీ ప్రైవేట్ నంబర్ ఎనిమిది ఆరు రాసుకున్నాను",
+       "truth": {
+        "train": "57004",
+        "direction": "UP",
+        "pn": "86"
+       }
+      }
+     ]
+    },
+    {
+     "file": "S4101-00021-c1.wav",
+     "offset_s": 139.651,
+     "spoken": [
+      {
+       "at_s": 0.6,
+       "role": "GK",
+       "text": "గేట్ నాలుగు ఆరు క్లోజ్ చేశాను ప్రైవేట్ నంబర్ నాలుగు ఒకటి",
+       "truth": {
+        "gate": "46",
+        "pn": "41"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S4101-00029",
+   "about": "Two trains for one gate, three calls.",
+   "language": "te",
+   "snr_db": 20.0,
+   "designed_outcome": "COMPLIANT",
+   "benchmark_outcome": "COMPLIANT",
+   "starts_at": "2026-12-29T12:00:00+05:30",
+   "calls": [
+    {
+     "file": "S4101-00029-c0.wav",
+     "offset_s": 0.2,
+     "spoken": [
+      {
+       "at_s": 0.6,
+       "role": "SM",
+       "text": "గేట్ ముప్పై తొమ్మిది వినండి ట్రైన్ నంబర్ ఒకటి మూడు ఎనిమిది ఒకటి నాలుగు అప్ లైన్ గేట్ క్లోజ్ చేయండి ప్రైవేట్ నంబర్ పదమూడు",
+       "truth": {
+        "gate": "39",
+        "train": "13814",
+        "direction": "UP",
+        "pn": "13"
+       }
+      },
+      {
+       "at_s": 9.0,
+       "role": "GK",
+       "text": "సరే సార్ ట్రైన్ నంబర్ ఒకటి మూడు ఎనిమిది ఒకటి నాలుగు అప్ మీ ప్రైవేట్ నంబర్ పదమూడు రాసుకున్నాను",
+       "truth": {
+        "train": "13814",
+        "direction": "UP",
+        "pn": "13"
+       }
+      },
+      {
+       "at_s": 18.83,
+       "role": "SM",
+       "text": "గేట్ ముప్పై తొమ్మిది వినండి ట్రైన్ నంబర్ నాలుగు నాలుగు ఆరు సున్నా ఎనిమిది డౌన్ లైన్ గేట్ క్లోజ్ చేయండి ప్రైవేట్ నంబర్ పద్నాలుగు",
+       "truth": {
+        "gate": "39",
+        "train": "44608",
+        "direction": "DN",
+        "pn": "14"
+       }
+      },
+      {
+       "at_s": 27.33,
+       "role": "GK",
+       "text": "సరే సార్ ట్రైన్ నంబర్ నాలుగు నాలుగు ఆరు సున్నా ఎనిమిది డౌన్ మీ ప్రైవేట్ నంబర్ పద్నాలుగు రాసుకున్నాను",
+       "truth": {
+        "train": "44608",
+        "direction": "DN",
+        "pn": "14"
+       }
+      }
+     ]
+    },
+    {
+     "file": "S4101-00029-c1.wav",
+     "offset_s": 122.536,
+     "spoken": [
+      {
+       "at_s": 0.6,
+       "role": "GK",
+       "text": "ట్రైన్ నంబర్ ఒకటి మూడు ఎనిమిది ఒకటి నాలుగు అప్ కోసం గేట్ ముప్పై తొమ్మిది క్లోజ్ చేశాను ప్రైవేట్ నంబర్ పదిహేడు",
+       "truth": {
+        "gate": "39",
+        "pn": "17",
+        "train": "13814",
+        "direction": "UP"
+       }
+      }
+     ]
+    },
+    {
+     "file": "S4101-00029-c2.wav",
+     "offset_s": 140.247,
+     "spoken": [
+      {
+       "at_s": 0.6,
+       "role": "GK",
+       "text": "ట్రైన్ నంబర్ నాలుగు నాలుగు ఆరు సున్నా ఎనిమిది డౌన్ కోసం గేట్ ముప్పై తొమ్మిది క్లోజ్ చేశాను ప్రైవేట్ నంబర్ పదిహేను",
+       "truth": {
+        "gate": "39",
+        "pn": "15",
+        "train": "44608",
+        "direction": "DN"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S4101-00010",
+   "about": "A late Gate PN on a noisy line (12 dB).",
+   "language": "te",
+   "snr_db": 12.0,
+   "designed_outcome": "POTENTIAL_DEVIATION",
+   "benchmark_outcome": "REVIEW_REQUIRED",
+   "starts_at": "2026-12-29T13:00:00+05:30",
+   "calls": [
+    {
+     "file": "S4101-00010-c0.wav",
+     "offset_s": 0.2,
+     "spoken": [
+      {
+       "at_s": 0.6,
+       "role": "SM",
+       "text": "గేట్ అరవై ఆరు వినండి ట్రైన్ నంబర్ రెండు సున్నా మూడు సున్నా ఏడు అప్ లైన్ గేట్ క్లోజ్ చేయండి ప్రైవేట్ నంబర్ పద్దెనిమిది",
+       "truth": {
+        "gate": "66",
+        "train": "20307",
+        "direction": "UP",
+        "pn": "18"
+       }
+      },
+      {
+       "at_s": 8.45,
+       "role": "GK",
+       "text": "ట్రైన్ నంబర్ రెండు సున్నా మూడు సున్నా ఏడు అప్ అర్థమైంది మీ ప్రైవేట్ నంబర్ పద్దెనిమిది",
+       "truth": {
+        "train": "20307",
+        "direction": "UP",
+        "pn": "18"
+       }
+      }
+     ]
+    },
+    {
+     "file": "S4101-00010-c1.wav",
+     "offset_s": 167.789,
+     "spoken": [
+      {
+       "at_s": 0.6,
+       "role": "GK",
+       "text": "సార్ గేట్ నంబర్ అరవై ఆరు మూసేశాను నా ప్రైవేట్ నంబర్ తొంభై ఏడు",
+       "truth": {
+        "gate": "66",
+        "pn": "97"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S4101-00037",
+   "about": "Hindi. The Gate Keeper repeats the wrong direction.",
+   "language": "hi",
+   "snr_db": 20.0,
+   "designed_outcome": "POTENTIAL_DEVIATION",
+   "benchmark_outcome": "REVIEW_REQUIRED",
+   "starts_at": "2026-12-29T14:00:00+05:30",
+   "calls": [
+    {
+     "file": "S4101-00037-c0.wav",
+     "offset_s": 0.2,
+     "spoken": [
+      {
+       "at_s": 0.6,
+       "role": "SM",
+       "text": "गेट फोर्टी एट सुनिए ट्रेन नंबर फाइव नाइन सिक्स एट नाइन डाउन लाइन गेट बंद करो प्राइवेट नंबर एटी वन",
+       "truth": {
+        "gate": "48",
+        "train": "59689",
+        "direction": "DN",
+        "pn": "81"
+       }
+      },
+      {
+       "at_s": 10.91,
+       "role": "GK",
+       "text": "गाड़ी नंबर फाइव नाइन सिक्स एट नाइन अप समझ गया आपका प्राइवेट नंबर एटी वन",
+       "truth": {
+        "train": "59689",
+        "direction": "UP",
+        "pn": "81"
+       }
+      }
+     ]
+    },
+    {
+     "file": "S4101-00037-c1.wav",
+     "offset_s": 129.97,
+     "spoken": [
+      {
+       "at_s": 0.6,
+       "role": "GK",
+       "text": "गेट फोर्टी एट बंद हो गया है प्राइवेट नंबर नाइंटी फाइव",
+       "truth": {
+        "gate": "48",
+        "pn": "95"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

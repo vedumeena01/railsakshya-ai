@@ -1,0 +1,289 @@
+{
+ "date": "2026-12-30",
+ "machine": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+ "synthetic": true,
+ "audio": "unseen synthetic test set (seed 4100), telephone band, SNR 30/20/12/6 dB",
+ "note": "Synthetic voices are easier than real calls. BHASHINI was not measured: no credentials.",
+ "results": [
+  {
+   "provider": "indic-conformer",
+   "model": "ai4bharat/indicconformer_stt_{lang}_hybrid_ctc_rnnt_large (CTC, ONNX int8)",
+   "language": "hi",
+   "turns": 30,
+   "real_time_factor": 0.265,
+   "threads": 3,
+   "by_noise": {
+    "all": {
+     "wer": 0.44,
+     "cer": 0.274,
+     "numbers": "26/64"
+    },
+    "30 dB": {
+     "wer": 0.389,
+     "cer": 0.203,
+     "numbers": "15/24"
+    },
+    "20 dB": {
+     "wer": 0.543,
+     "cer": 0.374,
+     "numbers": "0/12"
+    },
+    "6 dB": {
+     "wer": 0.508,
+     "cer": 0.354,
+     "numbers": "6/18"
+    },
+    "12 dB": {
+     "wer": 0.319,
+     "cer": 0.173,
+     "numbers": "5/10"
+    }
+   }
+  },
+  {
+   "provider": "indic-conformer",
+   "model": "ai4bharat/indicconformer_stt_{lang}_hybrid_ctc_rnnt_large (CTC, ONNX int8)",
+   "language": "te",
+   "turns": 30,
+   "real_time_factor": 0.251,
+   "threads": 3,
+   "by_noise": {
+    "all": {
+     "wer": 0.381,
+     "cer": 0.181,
+     "numbers": "43/71"
+    },
+    "20 dB": {
+     "wer": 0.197,
+     "cer": 0.065,
+     "numbers": "22/25"
+    },
+    "12 dB": {
+     "wer": 0.451,
+     "cer": 0.182,
+     "numbers": "13/27"
+    },
+    "30 dB": {
+     "wer": 0.159,
+     "cer": 0.029,
+     "numbers": "7/9"
+    },
+    "6 dB": {
+     "wer": 0.784,
+     "cer": 0.559,
+     "numbers": "1/10"
+    }
+   }
+  },
+  {
+   "provider": "vosk",
+   "model": "vosk-model-small",
+   "language": "en",
+   "turns": 30,
+   "real_time_factor": 0.309,
+   "threads": 3,
+   "by_noise": {
+    "all": {
+     "wer": 0.519,
+     "cer": 0.42,
+     "numbers": "30/73"
+    },
+    "6 dB": {
+     "wer": 0.852,
+     "cer": 0.751,
+     "numbers": "3/30"
+    },
+    "30 dB": {
+     "wer": 0.242,
+     "cer": 0.166,
+     "numbers": "21/29"
+    },
+    "20 dB": {
+     "wer": 0.383,
+     "cer": 0.254,
+     "numbers": "5/7"
+    },
+    "12 dB": {
+     "wer": 0.612,
+     "cer": 0.42,
+     "numbers": "1/7"
+    }
+   }
+  },
+  {
+   "provider": "vosk",
+   "model": "vosk-model-small",
+   "language": "hi",
+   "turns": 30,
+   "real_time_factor": 0.453,
+   "threads": 3,
+   "by_noise": {
+    "all": {
+     "wer": 0.62,
+     "cer": 0.429,
+     "numbers": "11/64"
+    },
+    "30 dB": {
+     "wer": 0.432,
+     "cer": 0.233,
+     "numbers": "11/24"
+    },
+    "20 dB": {
+     "wer": 0.827,
+     "cer": 0.47,
+     "numbers": "0/12"
+    },
+    "6 dB": {
+     "wer": 0.754,
+     "cer": 0.694,
+     "numbers": "0/18"
+    },
+    "12 dB": {
+     "wer": 0.569,
+     "cer": 0.343,
+     "numbers": "0/10"
+    }
+   }
+  },
+  {
+   "provider": "vosk",
+   "model": "vosk-model-small",
+   "language": "te",
+   "turns": 30,
+   "real_time_factor": 0.156,
+   "threads": 3,
+   "by_noise": {
+    "all": {
+     "wer": 0.983,
+     "cer": 0.968,
+     "numbers": "2/71"
+    },
+    "20 dB": {
+     "wer": 0.98,
+     "cer": 0.962,
+     "numbers": "0/25"
+    },
+    "12 dB": {
+     "wer": 1.0,
+     "cer": 0.987,
+     "numbers": "0/27"
+    },
+    "30 dB": {
+     "wer": 0.921,
+     "cer": 0.894,
+     "numbers": "2/9"
+    },
+    "6 dB": {
+     "wer": 1.0,
+     "cer": 1.0,
+     "numbers": "0/10"
+    }
+   }
+  },
+  {
+   "provider": "whisper-small",
+   "model": "faster-whisper-small int8",
+   "language": "en",
+   "turns": 30,
+   "real_time_factor": 0.383,
+   "threads": 3,
+   "by_noise": {
+    "all": {
+     "wer": 0.534,
+     "cer": 0.411,
+     "numbers": "67/73"
+    },
+    "6 dB": {
+     "wer": 0.604,
+     "cer": 0.447,
+     "numbers": "27/30"
+    },
+    "30 dB": {
+     "wer": 0.479,
+     "cer": 0.386,
+     "numbers": "28/29"
+    },
+    "20 dB": {
+     "wer": 0.553,
+     "cer": 0.42,
+     "numbers": "7/7"
+    },
+    "12 dB": {
+     "wer": 0.49,
+     "cer": 0.374,
+     "numbers": "5/7"
+    }
+   }
+  },
+  {
+   "provider": "whisper-small",
+   "model": "faster-whisper-small int8",
+   "language": "hi",
+   "turns": 30,
+   "real_time_factor": 1.26,
+   "threads": 3,
+   "by_noise": {
+    "all": {
+     "wer": 1.258,
+     "cer": 1.085,
+     "numbers": "6/64"
+    },
+    "30 dB": {
+     "wer": 1.105,
+     "cer": 0.887,
+     "numbers": "4/24"
+    },
+    "20 dB": {
+     "wer": 1.173,
+     "cer": 0.844,
+     "numbers": "0/12"
+    },
+    "6 dB": {
+     "wer": 1.692,
+     "cer": 1.73,
+     "numbers": "0/18"
+    },
+    "12 dB": {
+     "wer": 0.917,
+     "cer": 0.657,
+     "numbers": "2/10"
+    }
+   }
+  },
+  {
+   "provider": "whisper-small",
+   "model": "faster-whisper-small int8",
+   "language": "te",
+   "turns": 30,
+   "real_time_factor": 2.078,
+   "threads": 3,
+   "by_noise": {
+    "all": {
+     "wer": 1.0,
+     "cer": 1.707,
+     "numbers": "0/71"
+    },
+    "20 dB": {
+     "wer": 1.0,
+     "cer": 1.661,
+     "numbers": "0/25"
+    },
+    "12 dB": {
+     "wer": 1.0,
+     "cer": 1.528,
+     "numbers": "0/27"
+    },
+    "30 dB": {
+     "wer": 1.0,
+     "cer": 1.987,
+     "numbers": "0/9"
+    },
+    "6 dB": {
+     "wer": 1.0,
+     "cer": 1.997,
+     "numbers": "0/10"
+    }
+   }
+  }
+ ]
+}

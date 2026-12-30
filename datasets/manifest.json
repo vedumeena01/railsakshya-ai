@@ -1,0 +1,137 @@
+{
+ "synthetic": true,
+ "transcripts": {
+  "count": 6000,
+  "seed": 2027,
+  "held_share": 0.3,
+  "sha256": "1cc268ded742b7ca1d646f68f38ae069f6deb111c37346331963a6b21469f426",
+  "by_kind": {
+   "borderline_time": 106,
+   "cancelled": 340,
+   "confirmation": 316,
+   "early_pn": 330,
+   "echoed_pn": 189,
+   "late_pn": 264,
+   "no_gate_pn": 278,
+   "no_master_pn": 230,
+   "normal": 916,
+   "partial_pn": 122,
+   "permission": 349,
+   "previous_train": 344,
+   "reclosure": 318,
+   "recording_ends": 152,
+   "self_correction": 160,
+   "two_gates": 275,
+   "two_trains": 249,
+   "unclear_reply": 146,
+   "unlabelled_reply": 179,
+   "wrong_direction_readback": 147,
+   "wrong_gate_confirmed": 140,
+   "wrong_pn_readback": 212,
+   "wrong_train_readback": 238
+  },
+  "by_language": {
+   "te": 2759,
+   "hi": 2077,
+   "en": 1164
+  },
+  "by_split": {
+   "dev": 4225,
+   "held": 1775
+  },
+  "by_expected_outcome": {
+   "COMPLIANT": 3267,
+   "POTENTIAL_DEVIATION": 1839,
+   "REVIEW_REQUIRED": 894
+  }
+ },
+ "audio": {
+  "scenarios": 69,
+  "files": 135,
+  "seed": 2028,
+  "snr_db": [
+   20.0,
+   12.0,
+   6.0
+  ],
+  "minutes": 23.9,
+  "by_language": {
+   "te": 38,
+   "hi": 21,
+   "en": 10
+  },
+  "phrasing": "dev templates only (recognition is what is under test)"
+ },
+ "audio_test": {
+  "scenarios": 72,
+  "files": 143,
+  "seed": 4101,
+  "snr_db": [
+   30.0,
+   20.0,
+   12.0,
+   6.0
+  ],
+  "minutes": 25.7,
+  "by_language": {
+   "hi": 18,
+   "te": 44,
+   "en": 10
+  },
+  "phrasing": "dev templates only (recognition is what is under test)"
+ },
+ "audio_final": {
+  "scenarios": 72,
+  "files": 147,
+  "seed": 4301,
+  "snr_db": [
+   30.0,
+   20.0,
+   12.0,
+   6.0
+  ],
+  "minutes": 26.6,
+  "by_language": {
+   "hi": 7,
+   "en": 9,
+   "te": 56
+  },
+  "phrasing": "dev templates only (recognition is what is under test)"
+ },
+ "audio_final2": {
+  "scenarios": 72,
+  "files": 150,
+  "seed": 4501,
+  "snr_db": [
+   30.0,
+   20.0,
+   12.0,
+   6.0
+  ],
+  "minutes": 26.4,
+  "by_language": {
+   "hi": 24,
+   "te": 34,
+   "en": 14
+  },
+  "phrasing": "dev templates only (recognition is what is under test)"
+ },
+ "audio_final3": {
+  "scenarios": 72,
+  "files": 151,
+  "seed": 4701,
+  "snr_db": [
+   30.0,
+   20.0,
+   12.0,
+   6.0
+  ],
+  "minutes": 26.9,
+  "by_language": {
+   "te": 47,
+   "hi": 15,
+   "en": 10
+  },
+  "phrasing": "dev templates only (recognition is what is under test)"
+ }
+}

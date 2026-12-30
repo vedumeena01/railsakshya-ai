@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.wav binary
+*.png binary
+*.npz binary
+webapp/** linguist-generated
+contracts/openapi*.yaml linguist-generated
+frontend/package-lock.json linguist-generated
+benchmarks/results/** linguist-generated

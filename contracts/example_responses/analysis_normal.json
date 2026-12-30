@@ -1,0 +1,621 @@
+{
+  "job_id": "JOB-eae4cf16b47c4724",
+  "recording": {
+    "recording_id": "REC-674686bc351d4a54",
+    "filename": "S4101-00029-c2.wav",
+    "content_type": "audio/wav",
+    "size_bytes": 364672,
+    "duration_sec": 11.395,
+    "sample_rate_hz": 8000,
+    "channels": 2,
+    "sha256": "27445d1bc8da124cd35be927053528bc5a66553556824cb56fa1849675dc4cc3",
+    "duplicate_of": null,
+    "station_code": "DEMO",
+    "gate_id_hint": null,
+    "language_hint": "auto",
+    "recorded_at": "2026-12-29T06:32:20Z",
+    "data_origin": "SYNTHETIC_DEMO",
+    "uploaded_at": "2026-12-29T21:48:41Z"
+  },
+  "rule_pack_version": "demo-nilc-1.1.0",
+  "audio_metrics": {
+    "snr_db": 12.8,
+    "noise_level": "MODERATE",
+    "overlap_ratio": 0.0,
+    "truncated_tail_detected": false,
+    "duplicate_warning": null,
+    "problems": []
+  },
+  "overall_verdict": "COMPLIANT",
+  "overall_confidence": null,
+  "confidence_level": "HIGH",
+  "model_provenance": {
+    "asr_provider": "indicconformer-local",
+    "asr_model": "ai4bharat/indicconformer_stt_te_hybrid_ctc_rnnt_large (CTC, ONNX int8)",
+    "diarization_model": "speakers separated by channels",
+    "rule_engine": "ai_engine 1.0.0",
+    "analyzed_at": "2026-12-29T21:49:37Z",
+    "fallback_used": false,
+    "fallback_reason": null
+  },
+  "transcript_segments": [
+    {
+      "segment_id": "REC-674686bc351d4a54.s0",
+      "start_sec": 0.514,
+      "end_sec": 11.032,
+      "speaker_label": "S2",
+      "speaker_role": "GATE_KEEPER",
+      "role_confidence": null,
+      "text_original": "ట్రైన్ నంబర్ నాలుగు నాలుగు ఆరు సున్నా ఎనిమిది డౌన్ కోసం గేట్ ముప్పై తొమ్మిది క్లోజ్ చేశాను ప్రైవేట్ నంబర్ పదిహేను",
+      "text_english_gloss": null,
+      "language": "te",
+      "asr_confidence": 0.9307060091733872,
+      "asr_confidence_kind": "mean CTC token posterior (uncalibrated)",
+      "asr_provider": "indicconformer-local",
+      "audio_quality_flag": "CLEAN",
+      "extracted_spans": [
+        {
+          "field": "TRAIN_NUMBER",
+          "raw_text": "నాలుగు నాలుగు ఆరు సున్నా ఎనిమిది",
+          "normalized_value": "44608",
+          "start_char": 13,
+          "end_char": 45,
+          "confidence": null,
+          "alternatives": []
+        },
+        {
+          "field": "DIRECTION",
+          "raw_text": "డౌన్",
+          "normalized_value": "DN",
+          "start_char": 46,
+          "end_char": 50,
+          "confidence": null,
+          "alternatives": []
+        },
+        {
+          "field": "GATE_ID",
+          "raw_text": "ముప్పై తొమ్మిది",
+          "normalized_value": "39",
+          "start_char": 61,
+          "end_char": 76,
+          "confidence": null,
+          "alternatives": []
+        },
+        {
+          "field": "GATE_PN",
+          "raw_text": "పదిహేను",
+          "normalized_value": "15",
+          "start_char": 106,
+          "end_char": 113,
+          "confidence": null,
+          "alternatives": []
+        }
+      ],
+      "action": "GATE_CLOSED",
+      "notes": [
+        "speakers separated by channels"
+      ]
+    }
+  ],
+  "transactions": [
+    {
+      "transaction_id": "T-REC-2b53a26443ab43d8.s3.e1",
+      "gate_id": "39",
+      "train_number": "44608",
+      "direction": "DN",
+      "gate_normal_position": "NORMALLY_OPEN",
+      "scenario": "NORMALLY_OPEN_CLOSURE",
+      "communication_type": "SINGLE_GATE",
+      "association_status": "CORRELATED",
+      "verdict": "COMPLIANT",
+      "master_pn": "14",
+      "gate_pn": "15",
+      "instruction_time_sec": -113.461,
+      "confirmation_time_sec": 10.154,
+      "departure_notice_time_sec": null,
+      "observed_interval_sec": 123.6,
+      "interval_uncertainty_sec": 2.6,
+      "expected_interval_sec": {
+        "target": 120.0,
+        "min": 110.0,
+        "max": 130.0
+      },
+      "fields": [
+        {
+          "field_name": "gate_id",
+          "value": "39",
+          "raw_text": "ముప్పై తొమ్మిది",
+          "confidence": null,
+          "status": "CONFIRMED",
+          "alternatives": [],
+          "evidence_segment_ids": [
+            "REC-2b53a26443ab43d8.s3",
+            "REC-674686bc351d4a54.s0"
+          ],
+          "timestamp_range": {
+            "start_sec": -120.821,
+            "end_sec": -120.221
+          }
+        },
+        {
+          "field_name": "train_number",
+          "value": "44608",
+          "raw_text": "నాలుగు నాలుగు ఆరు సున్నా ఎనిమిది",
+          "confidence": null,
+          "status": "CONFIRMED",
+          "alternatives": [],
+          "evidence_segment_ids": [
+            "REC-2b53a26443ab43d8.s3",
+            "REC-2b53a26443ab43d8.s4",
+            "REC-674686bc351d4a54.s0"
+          ],
+          "timestamp_range": {
+            "start_sec": -118.781,
+            "end_sec": -116.741
+          }
+        },
+        {
+          "field_name": "direction",
+          "value": "DN",
+          "raw_text": "డౌన్ లైన్",
+          "confidence": null,
+          "status": "CONFIRMED",
+          "alternatives": [],
+          "evidence_segment_ids": [
+            "REC-2b53a26443ab43d8.s3",
+            "REC-2b53a26443ab43d8.s4",
+            "REC-674686bc351d4a54.s0"
+          ],
+          "timestamp_range": {
+            "start_sec": -116.541,
+            "end_sec": -115.941
+          }
+        },
+        {
+          "field_name": "master_pn",
+          "value": "14",
+          "raw_text": "పద్నాలుగు",
+          "confidence": null,
+          "status": "CONFIRMED",
+          "alternatives": [],
+          "evidence_segment_ids": [
+            "REC-2b53a26443ab43d8.s3"
+          ],
+          "timestamp_range": {
+            "start_sec": -113.901,
+            "end_sec": -113.461
+          }
+        },
+        {
+          "field_name": "gate_pn",
+          "value": "15",
+          "raw_text": "పదిహేను",
+          "confidence": null,
+          "status": "CONFIRMED",
+          "alternatives": [],
+          "evidence_segment_ids": [
+            "REC-674686bc351d4a54.s0"
+          ],
+          "timestamp_range": {
+            "start_sec": 10.154,
+            "end_sec": 10.674
+          }
+        }
+      ],
+      "evidence_segment_ids": [
+        "REC-2b53a26443ab43d8.s3",
+        "REC-2b53a26443ab43d8.s4",
+        "REC-674686bc351d4a54.s0"
+      ],
+      "linked_recordings": [
+        {
+          "recording_id": "REC-2b53a26443ab43d8",
+          "job_id": "JOB-ec823d6380a445d8",
+          "filename": "S4101-00029-c0.wav",
+          "offset_sec": -140.04699993133545
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "rule_evaluations": [
+    {
+      "rule_id": "R01",
+      "rule_name": "Station Master gives a Master PN with the instruction",
+      "category": "PN_CORRELATION",
+      "status": "PASS",
+      "severity": "INFO",
+      "confidence": null,
+      "confidence_level": "HIGH",
+      "explanation": "Heard: 14.",
+      "observed_value": null,
+      "expected_value": null,
+      "transaction_id": "T-REC-2b53a26443ab43d8.s3.e1",
+      "evidence_segment_ids": [
+        "REC-2b53a26443ab43d8.s3"
+      ],
+      "timestamp_range": {
+        "start_sec": -121.261,
+        "end_sec": -113.143
+      },
+      "requires_human_review": false,
+      "configurable_rule_ref": "demo-nilc-1.1.0#R01",
+      "engine_result": "PASS",
+      "rule_source": "Challenge problem statement, requirement D (Master PN, Gate PN and timing validation)",
+      "readings_tested": 1,
+      "readings_failing": 0,
+      "error_source": null,
+      "question": null
+    },
+    {
+      "rule_id": "R02",
+      "rule_name": "Gate Keeper confirms closure with a Gate PN",
+      "category": "PN_CORRELATION",
+      "status": "PASS",
+      "severity": "INFO",
+      "confidence": null,
+      "confidence_level": "HIGH",
+      "explanation": "Heard: 15.",
+      "observed_value": null,
+      "expected_value": null,
+      "transaction_id": "T-REC-2b53a26443ab43d8.s3.e1",
+      "evidence_segment_ids": [
+        "REC-674686bc351d4a54.s0"
+      ],
+      "timestamp_range": {
+        "start_sec": 0.514,
+        "end_sec": 11.032
+      },
+      "requires_human_review": false,
+      "configurable_rule_ref": "demo-nilc-1.1.0#R02",
+      "engine_result": "PASS",
+      "rule_source": "Challenge problem statement, requirement D (Master PN, Gate PN and timing validation)",
+      "readings_tested": 1,
+      "readings_failing": 0,
+      "error_source": null,
+      "question": null
+    },
+    {
+      "rule_id": "R03",
+      "rule_name": "Gate Keeper repeats the train particulars",
+      "category": "PN_CORRELATION",
+      "status": "PASS",
+      "severity": "INFO",
+      "confidence": null,
+      "confidence_level": "HIGH",
+      "explanation": "Heard.",
+      "observed_value": null,
+      "expected_value": null,
+      "transaction_id": "T-REC-2b53a26443ab43d8.s3.e1",
+      "evidence_segment_ids": [
+        "REC-2b53a26443ab43d8.s4"
+      ],
+      "timestamp_range": {
+        "start_sec": -112.813,
+        "end_sec": -104.023
+      },
+      "requires_human_review": false,
+      "configurable_rule_ref": "demo-nilc-1.1.0#R03",
+      "engine_result": "PASS",
+      "rule_source": "Southern Railway S.R. 16.03(iii)(a)(iii)(2), used as background only; not South Coast Railway text",
+      "readings_tested": 1,
+      "readings_failing": 0,
+      "error_source": null,
+      "question": null
+    },
+    {
+      "rule_id": "R04",
+      "rule_name": "Train number matches between the parties",
+      "category": "IDENTITY",
+      "status": "PASS",
+      "severity": "INFO",
+      "confidence": null,
+      "confidence_level": "HIGH",
+      "explanation": "Both parties said 44608.",
+      "observed_value": null,
+      "expected_value": null,
+      "transaction_id": "T-REC-2b53a26443ab43d8.s3.e1",
+      "evidence_segment_ids": [
+        "REC-2b53a26443ab43d8.s3",
+        "REC-2b53a26443ab43d8.s4",
+        "REC-674686bc351d4a54.s0"
+      ],
+      "timestamp_range": {
+        "start_sec": -121.261,
+        "end_sec": -113.143
+      },
+      "requires_human_review": false,
+      "configurable_rule_ref": "demo-nilc-1.1.0#R04",
+      "engine_result": "PASS",
+      "rule_source": "Challenge problem statement, requirement F (compliance and exceptions)",
+      "readings_tested": 1,
+      "readings_failing": 0,
+      "error_source": null,
+      "question": null
+    },
+    {
+      "rule_id": "R05",
+      "rule_name": "Direction matches between the parties",
+      "category": "IDENTITY",
+      "status": "PASS",
+      "severity": "INFO",
+      "confidence": null,
+      "confidence_level": "HIGH",
+      "explanation": "Both parties said DN.",
+      "observed_value": null,
+      "expected_value": null,
+      "transaction_id": "T-REC-2b53a26443ab43d8.s3.e1",
+      "evidence_segment_ids": [
+        "REC-2b53a26443ab43d8.s3",
+        "REC-2b53a26443ab43d8.s4",
+        "REC-674686bc351d4a54.s0"
+      ],
+      "timestamp_range": {
+        "start_sec": -121.261,
+        "end_sec": -113.143
+      },
+      "requires_human_review": false,
+      "configurable_rule_ref": "demo-nilc-1.1.0#R05",
+      "engine_result": "PASS",
+      "rule_source": "Challenge problem statement, requirement F (compliance and exceptions)",
+      "readings_tested": 1,
+      "readings_failing": 0,
+      "error_source": null,
+      "question": null
+    },
+    {
+      "rule_id": "R06",
+      "rule_name": "Gate number matches between the parties",
+      "category": "IDENTITY",
+      "status": "PASS",
+      "severity": "INFO",
+      "confidence": null,
+      "confidence_level": "HIGH",
+      "explanation": "Both parties said 39.",
+      "observed_value": null,
+      "expected_value": null,
+      "transaction_id": "T-REC-2b53a26443ab43d8.s3.e1",
+      "evidence_segment_ids": [
+        "REC-2b53a26443ab43d8.s3",
+        "REC-674686bc351d4a54.s0"
+      ],
+      "timestamp_range": {
+        "start_sec": -121.261,
+        "end_sec": -113.143
+      },
+      "requires_human_review": false,
+      "configurable_rule_ref": "demo-nilc-1.1.0#R06",
+      "engine_result": "PASS",
+      "rule_source": "Challenge problem statement, requirement F (compliance and exceptions)",
+      "readings_tested": 1,
+      "readings_failing": 0,
+      "error_source": null,
+      "question": null
+    },
+    {
+      "rule_id": "R07",
+      "rule_name": "Master PN is repeated back correctly",
+      "category": "PN_CORRELATION",
+      "status": "PASS",
+      "severity": "INFO",
+      "confidence": null,
+      "confidence_level": "HIGH",
+      "explanation": "Master PN 14 repeated correctly.",
+      "observed_value": null,
+      "expected_value": null,
+      "transaction_id": "T-REC-2b53a26443ab43d8.s3.e1",
+      "evidence_segment_ids": [
+        "REC-2b53a26443ab43d8.s3",
+        "REC-2b53a26443ab43d8.s4"
+      ],
+      "timestamp_range": {
+        "start_sec": -121.261,
+        "end_sec": -113.143
+      },
+      "requires_human_review": false,
+      "configurable_rule_ref": "demo-nilc-1.1.0#R07",
+      "engine_result": "PASS",
+      "rule_source": "Challenge problem statement, requirement D (Master PN, Gate PN and timing validation)",
+      "readings_tested": 1,
+      "readings_failing": 0,
+      "error_source": null,
+      "question": null
+    },
+    {
+      "rule_id": "R08",
+      "rule_name": "Gate PN is the Gate Keeper's own number",
+      "category": "PN_CORRELATION",
+      "status": "PASS",
+      "severity": "INFO",
+      "confidence": null,
+      "confidence_level": "HIGH",
+      "explanation": "Separate numbers: Master PN 14, Gate PN 15.",
+      "observed_value": null,
+      "expected_value": null,
+      "transaction_id": "T-REC-2b53a26443ab43d8.s3.e1",
+      "evidence_segment_ids": [
+        "REC-2b53a26443ab43d8.s3",
+        "REC-674686bc351d4a54.s0"
+      ],
+      "timestamp_range": {
+        "start_sec": -121.261,
+        "end_sec": -113.143
+      },
+      "requires_human_review": false,
+      "configurable_rule_ref": "demo-nilc-1.1.0#R08",
+      "engine_result": "PASS",
+      "rule_source": "Challenge problem statement, requirement D (Master PN, Gate PN and timing validation)",
+      "readings_tested": 1,
+      "readings_failing": 0,
+      "error_source": null,
+      "question": null
+    },
+    {
+      "rule_id": "R09",
+      "rule_name": "Closure is confirmed after the instruction",
+      "category": "SEQUENCE",
+      "status": "PASS",
+      "severity": "INFO",
+      "confidence": null,
+      "confidence_level": "HIGH",
+      "explanation": "In order.",
+      "observed_value": null,
+      "expected_value": null,
+      "transaction_id": "T-REC-2b53a26443ab43d8.s3.e1",
+      "evidence_segment_ids": [
+        "REC-2b53a26443ab43d8.s3",
+        "REC-674686bc351d4a54.s0"
+      ],
+      "timestamp_range": {
+        "start_sec": -121.261,
+        "end_sec": -113.143
+      },
+      "requires_human_review": false,
+      "configurable_rule_ref": "demo-nilc-1.1.0#R09",
+      "engine_result": "PASS",
+      "rule_source": "Challenge problem statement, requirement D (Master PN, Gate PN and timing validation)",
+      "readings_tested": 1,
+      "readings_failing": 0,
+      "error_source": null,
+      "question": null
+    },
+    {
+      "rule_id": "R10",
+      "rule_name": "Time from Master PN to Gate PN is within the window",
+      "category": "TIMING",
+      "status": "PASS",
+      "severity": "INFO",
+      "confidence": null,
+      "confidence_level": "HIGH",
+      "explanation": "124 s (±2.6 s); expected 110 to 130 s.",
+      "observed_value": "123.6 s (+/- 2.6)",
+      "expected_value": "110-130 s",
+      "transaction_id": "T-REC-2b53a26443ab43d8.s3.e1",
+      "evidence_segment_ids": [
+        "REC-2b53a26443ab43d8.s3",
+        "REC-674686bc351d4a54.s0"
+      ],
+      "timestamp_range": {
+        "start_sec": -121.261,
+        "end_sec": -113.143
+      },
+      "requires_human_review": false,
+      "configurable_rule_ref": "demo-nilc-1.1.0#R10",
+      "engine_result": "PASS",
+      "rule_source": "Challenge problem statement, requirement D (Master PN, Gate PN and timing validation)",
+      "readings_tested": 1,
+      "readings_failing": 0,
+      "error_source": null,
+      "question": null
+    },
+    {
+      "rule_id": "R19",
+      "rule_name": "Station Master notifies departure or passage of the train",
+      "category": "DEPARTURE_ASSURANCE",
+      "status": "REVIEW_REQUIRED",
+      "severity": "INFO",
+      "confidence": null,
+      "confidence_level": "LOW",
+      "explanation": "No departure notice was recognised, but 1 message(s) used wording the system does not know.",
+      "observed_value": null,
+      "expected_value": null,
+      "transaction_id": "T-REC-2b53a26443ab43d8.s3.e1",
+      "evidence_segment_ids": [
+        "REC-2b53a26443ab43d8.s3",
+        "REC-2b53a26443ab43d8.s1"
+      ],
+      "timestamp_range": {
+        "start_sec": -121.261,
+        "end_sec": -113.143
+      },
+      "requires_human_review": false,
+      "configurable_rule_ref": "demo-nilc-1.1.0#R19",
+      "engine_result": "HUMAN_REVIEW_REQUIRED",
+      "rule_source": "Challenge problem statement, requirement G (departure or passage notification)",
+      "readings_tested": 1,
+      "readings_failing": 0,
+      "error_source": "extraction",
+      "question": {
+        "prompt": "Is this message the departure notice?",
+        "field": "act",
+        "options": [
+          "yes",
+          "no"
+        ],
+        "recording_id": "REC-2b53a26443ab43d8",
+        "start_sec": 8.994,
+        "end_sec": 14.36,
+        "answers": {
+          "yes": {
+            "target_id": "REC-2b53a26443ab43d8.s1.e1",
+            "field": "act",
+            "value": "DEPARTED"
+          },
+          "no": {
+            "target_id": "REC-2b53a26443ab43d8.s1.e1",
+            "field": "confirm",
+            "value": "not DEPARTED"
+          }
+        },
+        "accepts_value": false,
+        "event_id": "REC-2b53a26443ab43d8.s1.e1",
+        "passage_id": "REC-2b53a26443ab43d8.s1"
+      }
+    },
+    {
+      "rule_id": "R20",
+      "rule_name": "Message belongs to one clear Gate-Train-Direction transaction",
+      "category": "IDENTITY",
+      "status": "PASS",
+      "severity": "INFO",
+      "confidence": null,
+      "confidence_level": "HIGH",
+      "explanation": "Every message is tied to this movement.",
+      "observed_value": null,
+      "expected_value": null,
+      "transaction_id": "T-REC-2b53a26443ab43d8.s3.e1",
+      "evidence_segment_ids": [],
+      "timestamp_range": null,
+      "requires_human_review": false,
+      "configurable_rule_ref": "demo-nilc-1.1.0#R20",
+      "engine_result": "PASS",
+      "rule_source": "Challenge problem statement, requirement E (multiple trains and gates)",
+      "readings_tested": 1,
+      "readings_failing": 0,
+      "error_source": null,
+      "question": null
+    }
+  ],
+  "evidence_timeline": [
+    {
+      "node_id": "N-T-REC-2b53a26443ab43d8.s3.e1-R19",
+      "stage": "RULE",
+      "label": "R19 Station Master notifies departure or passage of the train",
+      "detail": "No departure notice was recognised, but 1 message(s) used wording the system does not know.",
+      "start_sec": -121.261,
+      "end_sec": -113.143,
+      "status": "UNCERTAIN",
+      "linked_ids": [
+        "REC-2b53a26443ab43d8.s3",
+        "REC-2b53a26443ab43d8.s1"
+      ]
+    },
+    {
+      "node_id": "N-REC-674686bc351d4a54.s0.e1",
+      "stage": "EVENT",
+      "label": "Gate Closed",
+      "detail": "train 44608, direction DN, gate 39, pn 15",
+      "start_sec": 0.514,
+      "end_sec": 11.032,
+      "status": "NORMAL",
+      "linked_ids": [
+        "REC-674686bc351d4a54.s0"
+      ]
+    }
+  ],
+  "review_status": "NOT_REQUIRED",
+  "review_history": [],
+  "data_origin": "SYNTHETIC_DEMO",
+  "disclaimer": "Decision support for authorised reviewers. Not a safety clearance and not an instruction to move a train or operate a gate. Judged against a DEMONSTRATION rule pack that no railway authority has approved.",
+  "reviewed": null
+}

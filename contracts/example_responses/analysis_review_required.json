@@ -1,0 +1,186 @@
+{
+  "job_id": "JOB-cdb513f9d6ad43e6",
+  "recording": {
+    "recording_id": "REC-b55e039cdbd64984",
+    "filename": "S4101-00037-c1.wav",
+    "content_type": "audio/wav",
+    "size_bytes": 87880,
+    "duration_sec": 5.49,
+    "sample_rate_hz": 8000,
+    "channels": 1,
+    "sha256": "35eb6eee32b6e6e2b0481de60d93d44e39e12be923d3960ee8b592277370a590",
+    "duplicate_of": null,
+    "station_code": "DEMO",
+    "gate_id_hint": null,
+    "language_hint": "auto",
+    "recorded_at": "2026-12-29T08:32:09Z",
+    "data_origin": "SYNTHETIC_DEMO",
+    "uploaded_at": "2026-12-29T21:48:41Z"
+  },
+  "rule_pack_version": "demo-nilc-1.1.0",
+  "audio_metrics": {
+    "snr_db": 16.0,
+    "noise_level": "MODERATE",
+    "overlap_ratio": 0.0,
+    "truncated_tail_detected": false,
+    "duplicate_warning": null,
+    "problems": []
+  },
+  "overall_verdict": "REVIEW_REQUIRED",
+  "overall_confidence": null,
+  "confidence_level": "LOW",
+  "model_provenance": {
+    "asr_provider": "indicconformer-local",
+    "asr_model": "ai4bharat/indicconformer_stt_te_hybrid_ctc_rnnt_large (CTC, ONNX int8)",
+    "diarization_model": "speakers separated by embeddings",
+    "rule_engine": "ai_engine 1.0.0",
+    "analyzed_at": "2026-12-29T21:50:00Z",
+    "fallback_used": false,
+    "fallback_reason": null
+  },
+  "transcript_segments": [
+    {
+      "segment_id": "REC-b55e039cdbd64984.s0",
+      "start_sec": 0.455,
+      "end_sec": 5.058,
+      "speaker_label": "S2",
+      "speaker_role": "UNKNOWN",
+      "role_confidence": null,
+      "text_original": "ట్ ఫోర్టీ ఎట్ వన్ ఫోర్ బియా ప్రైవేట్ నంబర్ నైన్టీ ఫైవ్",
+      "text_english_gloss": null,
+      "language": "te",
+      "asr_confidence": 0.7530311922303873,
+      "asr_confidence_kind": "mean CTC token posterior (uncalibrated)",
+      "asr_provider": "indicconformer-local",
+      "audio_quality_flag": "CLEAN",
+      "extracted_spans": [
+        {
+          "field": "TRAIN_NUMBER",
+          "raw_text": "ఫోర్టీ ఎట్ వన్ ఫోర్",
+          "normalized_value": "41814",
+          "start_char": 3,
+          "end_char": 22,
+          "confidence": null,
+          "alternatives": [
+            "40814",
+            "42814"
+          ]
+        }
+      ],
+      "action": null,
+      "notes": [
+        "speakers separated by embeddings"
+      ]
+    }
+  ],
+  "transactions": [],
+  "rule_evaluations": [
+    {
+      "rule_id": "S02",
+      "rule_name": "Every message is understood and belongs to a transaction",
+      "category": "EVIDENCE_QUALITY",
+      "status": "REVIEW_REQUIRED",
+      "severity": "WARNING",
+      "confidence": null,
+      "confidence_level": "LOW",
+      "explanation": "One message could not be tied to any transaction, so the recording cannot be called compliant.",
+      "observed_value": null,
+      "expected_value": null,
+      "transaction_id": "UNLINKED",
+      "evidence_segment_ids": [
+        "REC-b55e039cdbd64984.s0"
+      ],
+      "timestamp_range": {
+        "start_sec": 0.455,
+        "end_sec": 5.058
+      },
+      "requires_human_review": true,
+      "configurable_rule_ref": null,
+      "engine_result": "HUMAN_REVIEW_REQUIRED",
+      "rule_source": "built-in safeguard",
+      "readings_tested": 1,
+      "readings_failing": 0,
+      "error_source": "extraction",
+      "question": {
+        "prompt": "What does this message say? It was recognised as \"ట్ ఫోర్టీ ఎట్ వన్ ఫోర్ బియా ప్రైవేట్ నంబర్ నైన్టీ ఫైవ్\".",
+        "field": "act",
+        "options": [
+          "nothing new",
+          "train cancelled",
+          "earlier train not passed",
+          "departure notice"
+        ],
+        "recording_id": "REC-b55e039cdbd64984",
+        "start_sec": 0.455,
+        "end_sec": 5.058,
+        "answers": {
+          "nothing new": {
+            "target_id": "REC-b55e039cdbd64984.s0.e1",
+            "field": "confirm",
+            "value": "nothing new"
+          },
+          "train cancelled": {
+            "target_id": "REC-b55e039cdbd64984.s0.e1",
+            "field": "act",
+            "value": "CANCELLED"
+          },
+          "earlier train not passed": {
+            "target_id": "REC-b55e039cdbd64984.s0.e1",
+            "field": "act",
+            "value": "PREV_NOT_PASSED"
+          },
+          "departure notice": {
+            "target_id": "REC-b55e039cdbd64984.s0.e1",
+            "field": "act",
+            "value": "DEPARTED"
+          }
+        },
+        "accepts_value": false,
+        "event_id": "REC-b55e039cdbd64984.s0.e1",
+        "passage_id": "REC-b55e039cdbd64984.s0"
+      }
+    },
+    {
+      "rule_id": "S03",
+      "rule_name": "At least one transaction is identified",
+      "category": "EVIDENCE_QUALITY",
+      "status": "REVIEW_REQUIRED",
+      "severity": "WARNING",
+      "confidence": null,
+      "confidence_level": "LOW",
+      "explanation": "No gate instruction or confirmation was recognised. A person must listen to the recording.",
+      "observed_value": null,
+      "expected_value": null,
+      "transaction_id": "UNLINKED",
+      "evidence_segment_ids": [],
+      "timestamp_range": null,
+      "requires_human_review": true,
+      "configurable_rule_ref": null,
+      "engine_result": "HUMAN_REVIEW_REQUIRED",
+      "rule_source": "built-in safeguard",
+      "readings_tested": 1,
+      "readings_failing": 0,
+      "error_source": "extraction",
+      "question": null
+    }
+  ],
+  "evidence_timeline": [
+    {
+      "node_id": "N-REC-b55e039cdbd64984.s0.e1",
+      "stage": "TRANSCRIPT",
+      "label": "Other",
+      "detail": "train 41814, pn 95",
+      "start_sec": 0.455,
+      "end_sec": 5.058,
+      "status": "UNCERTAIN",
+      "linked_ids": [
+        "REC-b55e039cdbd64984.s0"
+      ]
+    }
+  ],
+  "review_status": "PENDING",
+  "review_history": [],
+  "data_origin": "SYNTHETIC_DEMO",
+  "disclaimer": "Decision support for authorised reviewers. Not a safety clearance and not an instruction to move a train or operate a gate. Judged against a DEMONSTRATION rule pack that no railway authority has approved.",
+  "reviewed": null
+}

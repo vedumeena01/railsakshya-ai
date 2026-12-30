@@ -1,0 +1,837 @@
+openapi: 3.1.0
+info:
+  title: RailSakshya AI API
+  version: 1.0.0-proposed
+  description: |
+    PROPOSED versioned API contract for RailSakshya AI — offline decision-support
+    and retrospective compliance review platform for the BHASHINI x South Coast
+    Railway Safety Innovation Challenge.
+
+    STATUS: the original proposal. The API as built is in openapi.yaml.
+
+    SAFETY GUARDRAIL: This API never issues operational railway commands, never
+    connects to live railway signalling equipment, and never treats low-confidence
+    AI outputs as automatic violations.
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local development backend
+
+tags:
+  - name: System
+  - name: Dashboard
+  - name: Recordings
+  - name: Jobs
+  - name: Reviews
+  - name: Reports
+  - name: Configuration
+
+paths:
+  /health:
+    get:
+      tags: [System]
+      summary: Liveness check
+      operationId: getHealth
+      responses:
+        "200":
+          description: Service is reachable
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, api_version, timestamp]
+                properties:
+                  status: { type: string, enum: [ok, degraded] }
+                  api_version: { type: string, example: "1.0.0-proposed" }
+                  timestamp: { type: string, format: date-time }
+
+  /system/status:
+    get:
+      tags: [System]
+      summary: Detailed backend, BHASHINI, model, and service status
+      operationId: getSystemStatus
+      responses:
+        "200":
+          description: Component health and active model metadata (real values only)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SystemStatus"
+
+  /rule-packs:
+    get:
+      tags: [Configuration]
+      summary: List available configurable Railway protocol rule packs
+      operationId: listRulePacks
+      responses:
+        "200":
+          description: Configurable timing thresholds and scenario rule packs
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [active_version, rule_packs]
+                properties:
+                  active_version: { type: string }
+                  rule_packs:
+                    type: array
+                    items: { $ref: "#/components/schemas/RulePack" }
+
+  /dashboard/summary:
+    get:
+      tags: [Dashboard]
+      summary: Aggregated overview metrics and gate-wise compliance breakdown
+      operationId: getDashboardSummary
+      parameters:
+        - name: date_from
+          in: query
+          schema: { type: string, format: date }
+        - name: date_to
+          in: query
+          schema: { type: string, format: date }
+        - name: gate_id
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Derived metrics computed strictly from stored analysis jobs
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /recordings:
+    post:
+      tags: [Recordings]
+      summary: Upload a voice logger audio recording for offline analysis
+      operationId: uploadRecording
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Audio file (wav, mp3, flac, ogg, m4a). Max 50 MB proposed.
+                station_code:
+                  type: string
+                  example: VSKP
+                gate_id_hint:
+                  type: string
+                  example: LC-14
+                language_hint:
+                  type: string
+                  enum: [auto, te, hi, en, mixed]
+                  default: auto
+                recorded_at:
+                  type: string
+                  format: date-time
+      responses:
+        "201":
+          description: Recording accepted and stored locally
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Recording"
+        "400":
+          $ref: "#/components/responses/ErrorResponse"
+        "409":
+          description: Duplicate recording detected via SHA-256 checksum
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "413":
+          $ref: "#/components/responses/ErrorResponse"
+        "415":
+          $ref: "#/components/responses/ErrorResponse"
+
+  /recordings/{recording_id}/audio:
+    get:
+      tags: [Recordings]
+      summary: Stream audio bytes with HTTP Range support for waveform seeking
+      operationId: streamRecordingAudio
+      parameters:
+        - name: recording_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Full audio stream
+          content:
+            audio/*:
+              schema: { type: string, format: binary }
+        "206":
+          description: Partial audio content (byte-range request)
+          content:
+            audio/*:
+              schema: { type: string, format: binary }
+        "404":
+          $ref: "#/components/responses/ErrorResponse"
+
+  /jobs:
+    get:
+      tags: [Jobs]
+      summary: List analysis jobs with optional filters
+      operationId: listJobs
+      parameters:
+        - name: status
+          in: query
+          schema: { $ref: "#/components/schemas/JobStatus" }
+        - name: verdict
+          in: query
+          schema: { $ref: "#/components/schemas/Verdict" }
+        - name: gate_id
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+        - name: offset
+          in: query
+          schema: { type: integer, minimum: 0, default: 0 }
+      responses:
+        "200":
+          description: Paginated list of analysis jobs
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total, limit, offset]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/AnalysisJobSummary" }
+                  total: { type: integer }
+                  limit: { type: integer }
+                  offset: { type: integer }
+
+    post:
+      tags: [Jobs]
+      summary: Create an offline analysis job for an uploaded recording
+      operationId: createJob
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [recording_id]
+              properties:
+                recording_id: { type: string }
+                rule_pack_version: { type: string, example: "scor-default-0.1.0-draft" }
+                language_hint:
+                  type: string
+                  enum: [auto, te, hi, en, mixed]
+                  default: auto
+                enable_offline_fallback:
+                  type: boolean
+                  default: true
+      responses:
+        "202":
+          description: Job queued for processing
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisJobStatus"
+        "404":
+          $ref: "#/components/responses/ErrorResponse"
+        "422":
+          $ref: "#/components/responses/ErrorResponse"
+
+  /jobs/{job_id}:
+    get:
+      tags: [Jobs]
+      summary: Poll job processing status and stage progress
+      operationId: getJobStatus
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Current job state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisJobStatus"
+        "404":
+          $ref: "#/components/responses/ErrorResponse"
+
+  /jobs/{job_id}/retry:
+    post:
+      tags: [Jobs]
+      summary: Retry a failed analysis job
+      operationId: retryJob
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "202":
+          description: Job re-queued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisJobStatus"
+        "404":
+          $ref: "#/components/responses/ErrorResponse"
+        "409":
+          $ref: "#/components/responses/ErrorResponse"
+
+  /jobs/{job_id}/analysis:
+    get:
+      tags: [Jobs]
+      summary: Retrieve complete analysis bundle (transcript, speakers, events, rules, evidence)
+      operationId: getJobAnalysis
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Full structured analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisResult"
+        "404":
+          $ref: "#/components/responses/ErrorResponse"
+        "409":
+          description: Job has not yet completed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+
+  /jobs/{job_id}/reviews:
+    get:
+      tags: [Reviews]
+      summary: Retrieve immutable append-only human review history for a job
+      operationId: listJobReviews
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Ordered list of review events
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [job_id, entries]
+                properties:
+                  job_id: { type: string }
+                  entries:
+                    type: array
+                    items: { $ref: "#/components/schemas/ReviewEntry" }
+    post:
+      tags: [Reviews]
+      summary: Submit human review decision or field correction (never mutates original AI output)
+      operationId: createJobReview
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReviewCreateRequest"
+      responses:
+        "201":
+          description: Review entry appended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReviewEntry"
+        "400":
+          $ref: "#/components/responses/ErrorResponse"
+        "404":
+          $ref: "#/components/responses/ErrorResponse"
+
+  /jobs/{job_id}/report:
+    get:
+      tags: [Reports]
+      summary: Export evidence-backed compliance report
+      operationId: exportJobReport
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema: { type: string }
+        - name: format
+          in: query
+          required: false
+          schema: { type: string, enum: [json, csv], default: json }
+      responses:
+        "200":
+          description: Exported report payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportExport"
+            text/csv:
+              schema: { type: string }
+        "404":
+          $ref: "#/components/responses/ErrorResponse"
+
+components:
+  responses:
+    ErrorResponse:
+      description: Standardized error response
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+
+  schemas:
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, retryable]
+          properties:
+            code: { type: string, example: "UNSUPPORTED_MEDIA_TYPE" }
+            message: { type: string }
+            retryable: { type: boolean }
+            details: { type: object, additionalProperties: true }
+            request_id: { type: string }
+
+    JobStatus:
+      type: string
+      enum: [queued, processing, completed, failed]
+
+    Verdict:
+      type: string
+      enum: [COMPLIANT, POTENTIAL_DEVIATION, REVIEW_REQUIRED, PROCESSING_FAILED]
+
+    ScenarioType:
+      type: string
+      enum:
+        - NORMALLY_OPEN_CLOSURE
+        - PREVIOUS_TRAIN_NOT_PASSED
+        - TRAIN_MOVEMENT_CANCELLED
+        - NORMALLY_CLOSED_CONFIRMATION
+        - RECLOSURE_AFTER_OPENING
+        - PERMISSION_TO_OPEN
+        - UNKNOWN
+
+    SpeakerRole:
+      type: string
+      enum: [STATION_MASTER, GATE_KEEPER, UNKNOWN, OVERLAPPING]
+
+    RuleStatus:
+      type: string
+      enum: [PASS, FAIL, INSUFFICIENT_EVIDENCE, REVIEW_REQUIRED, NOT_APPLICABLE]
+
+    ConfidenceLevel:
+      type: string
+      enum: [HIGH, MEDIUM, LOW]
+
+    DataOrigin:
+      type: string
+      enum: [SYNTHETIC_DEMO, AUTHORIZED_REAL, LOCAL_TEST]
+
+    Recording:
+      type: object
+      required: [recording_id, filename, content_type, size_bytes, duration_sec, sha256, duplicate_of, data_origin, uploaded_at]
+      properties:
+        recording_id: { type: string }
+        filename: { type: string }
+        content_type: { type: string }
+        size_bytes: { type: integer }
+        duration_sec: { type: number, nullable: true }
+        sample_rate_hz: { type: integer, nullable: true }
+        channels: { type: integer, nullable: true }
+        sha256: { type: string }
+        duplicate_of: { type: string, nullable: true }
+        station_code: { type: string, nullable: true }
+        gate_id_hint: { type: string, nullable: true }
+        language_hint: { type: string }
+        recorded_at: { type: string, format: date-time, nullable: true }
+        data_origin: { $ref: "#/components/schemas/DataOrigin" }
+        uploaded_at: { type: string, format: date-time }
+
+    PipelineStageProgress:
+      type: object
+      required: [stage, status, progress_pct]
+      properties:
+        stage:
+          type: string
+          enum: [AUDIO_PREPROCESS, DIARIZATION, ASR_TRANSCRIPTION, EVENT_EXTRACTION, TRANSACTION_CORRELATION, RULE_VALIDATION, CONFIDENCE_ROUTING]
+        status: { type: string, enum: [pending, running, completed, failed, skipped] }
+        progress_pct: { type: integer, minimum: 0, maximum: 100 }
+        message: { type: string, nullable: true }
+        latency_ms: { type: integer, nullable: true }
+
+    AnalysisJobStatus:
+      type: object
+      required: [job_id, recording_id, status, progress_pct, stages, created_at, updated_at]
+      properties:
+        job_id: { type: string }
+        recording_id: { type: string }
+        status: { $ref: "#/components/schemas/JobStatus" }
+        progress_pct: { type: integer, minimum: 0, maximum: 100 }
+        stages:
+          type: array
+          items: { $ref: "#/components/schemas/PipelineStageProgress" }
+        error:
+          type: object
+          nullable: true
+          properties:
+            code: { type: string }
+            message: { type: string }
+            retryable: { type: boolean }
+            failed_stage: { type: string }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+
+    AnalysisJobSummary:
+      type: object
+      required: [job_id, recording_id, filename, status, overall_verdict, review_status, data_origin, created_at]
+      properties:
+        job_id: { type: string }
+        recording_id: { type: string }
+        filename: { type: string }
+        station_code: { type: string, nullable: true }
+        gate_ids: { type: array, items: { type: string } }
+        train_numbers: { type: array, items: { type: string } }
+        scenario: { $ref: "#/components/schemas/ScenarioType" }
+        status: { $ref: "#/components/schemas/JobStatus" }
+        overall_verdict: { $ref: "#/components/schemas/Verdict" }
+        overall_confidence: { type: number, minimum: 0, maximum: 1, nullable: true }
+        review_status: { type: string, enum: [PENDING, ACCEPTED, CORRECTED, ESCALATED, NOT_REQUIRED] }
+        exception_count: { type: integer, minimum: 0 }
+        uncertain_count: { type: integer, minimum: 0 }
+        duration_sec: { type: number, nullable: true }
+        languages_detected: { type: array, items: { type: string } }
+        data_origin: { $ref: "#/components/schemas/DataOrigin" }
+        created_at: { type: string, format: date-time }
+
+    TranscriptSegment:
+      type: object
+      required: [segment_id, start_sec, end_sec, speaker_label, speaker_role, role_confidence, text_original, language, asr_confidence, audio_quality_flag]
+      properties:
+        segment_id: { type: string }
+        start_sec: { type: number }
+        end_sec: { type: number }
+        speaker_label: { type: string, example: "SPEAKER_00" }
+        speaker_role: { $ref: "#/components/schemas/SpeakerRole" }
+        role_confidence: { type: number, minimum: 0, maximum: 1 }
+        text_original: { type: string }
+        text_english_gloss: { type: string, nullable: true }
+        language: { type: string, example: "te-en" }
+        asr_confidence: { type: number, minimum: 0, maximum: 1 }
+        asr_provider: { type: string, example: "bhashini_dhruva_asr" }
+        audio_quality_flag: { type: string, enum: [CLEAN, NOISY, OVERLAPPING, CLIPPED, TRUNCATED, LOW_SIGNAL] }
+        extracted_spans:
+          type: array
+          items:
+            type: object
+            required: [field, raw_text, normalized_value, start_char, end_char, confidence]
+            properties:
+              field: { type: string, enum: [GATE_ID, TRAIN_NUMBER, DIRECTION, MASTER_PN, GATE_PN, ACTION, DEPARTURE_NOTICE] }
+              raw_text: { type: string }
+              normalized_value: { type: string }
+              start_char: { type: integer }
+              end_char: { type: integer }
+              confidence: { type: number, minimum: 0, maximum: 1 }
+              alternatives: { type: array, items: { type: string } }
+
+    ExtractedFieldValue:
+      type: object
+      required: [field_name, value, confidence, status, evidence_segment_ids]
+      properties:
+        field_name: { type: string }
+        value: { type: string, nullable: true }
+        raw_text: { type: string, nullable: true }
+        confidence: { type: number, minimum: 0, maximum: 1, nullable: true }
+        status: { type: string, enum: [CONFIRMED, UNCERTAIN, MISSING, CONFLICTING] }
+        alternatives: { type: array, items: { type: string } }
+        evidence_segment_ids: { type: array, items: { type: string } }
+        timestamp_range:
+          type: object
+          nullable: true
+          properties:
+            start_sec: { type: number }
+            end_sec: { type: number }
+
+    GateTrainTransaction:
+      type: object
+      required: [transaction_id, scenario, association_status, verdict, fields, observed_interval_sec, expected_interval_sec]
+      properties:
+        transaction_id: { type: string }
+        gate_id: { type: string, nullable: true }
+        train_number: { type: string, nullable: true }
+        direction: { type: string, enum: [UP, DN, UNKNOWN] }
+        gate_normal_position: { type: string, enum: [NORMALLY_OPEN, NORMALLY_CLOSED, UNKNOWN] }
+        scenario: { $ref: "#/components/schemas/ScenarioType" }
+        communication_type: { type: string, enum: [SINGLE_GATE, MULTI_TRAIN_SINGLE_CALL, MULTI_GATE_GROUP, DEPARTURE_NOTIFICATION, UNKNOWN] }
+        association_status: { type: string, enum: [CORRELATED, AMBIGUOUS_COLLISION, INCOMPLETE, UNATTRIBUTED] }
+        verdict: { $ref: "#/components/schemas/Verdict" }
+        master_pn: { type: string, nullable: true }
+        gate_pn: { type: string, nullable: true }
+        instruction_time_sec: { type: number, nullable: true }
+        confirmation_time_sec: { type: number, nullable: true }
+        departure_notice_time_sec: { type: number, nullable: true }
+        observed_interval_sec: { type: number, nullable: true }
+        expected_interval_sec:
+          type: object
+          nullable: true
+          required: [target, min, max]
+          properties:
+            target: { type: number, example: 120 }
+            min: { type: number, example: 110 }
+            max: { type: number, example: 130 }
+        fields:
+          type: array
+          items: { $ref: "#/components/schemas/ExtractedFieldValue" }
+        evidence_segment_ids: { type: array, items: { type: string } }
+
+    RuleEvaluation:
+      type: object
+      required: [rule_id, rule_name, category, status, confidence, explanation, transaction_id, evidence_segment_ids, requires_human_review]
+      properties:
+        rule_id: { type: string, example: "RL-PN-TIMING-001" }
+        rule_name: { type: string }
+        category: { type: string, enum: [IDENTITY, SEQUENCE, PN_CORRELATION, TIMING, SPEAKER_ROLE, DEPARTURE_ASSURANCE, EVIDENCE_QUALITY, DUPLICATE] }
+        status: { $ref: "#/components/schemas/RuleStatus" }
+        severity: { type: string, enum: [INFO, WARNING, CRITICAL] }
+        confidence: { type: number, minimum: 0, maximum: 1 }
+        confidence_level: { $ref: "#/components/schemas/ConfidenceLevel" }
+        explanation: { type: string }
+        observed_value: { type: string, nullable: true }
+        expected_value: { type: string, nullable: true }
+        transaction_id: { type: string }
+        evidence_segment_ids: { type: array, items: { type: string } }
+        timestamp_range:
+          type: object
+          nullable: true
+          properties:
+            start_sec: { type: number }
+            end_sec: { type: number }
+        requires_human_review: { type: boolean }
+        configurable_rule_ref: { type: string, nullable: true }
+
+    EvidenceTimelineNode:
+      type: object
+      required: [node_id, stage, label, detail, start_sec, end_sec, linked_ids, status]
+      properties:
+        node_id: { type: string }
+        stage: { type: string, enum: [AUDIO, TRANSCRIPT, EVENT, RULE, EVIDENCE] }
+        label: { type: string }
+        detail: { type: string }
+        start_sec: { type: number }
+        end_sec: { type: number }
+        status: { type: string, enum: [NORMAL, PASS, WARNING, DEVIATION, UNCERTAIN] }
+        linked_ids: { type: array, items: { type: string } }
+
+    AnalysisResult:
+      type: object
+      required: [job_id, recording, rule_pack_version, overall_verdict, overall_confidence, transcript_segments, transactions, rule_evaluations, evidence_timeline, review_status, review_history, data_origin, disclaimer]
+      properties:
+        job_id: { type: string }
+        recording: { $ref: "#/components/schemas/Recording" }
+        rule_pack_version: { type: string }
+        audio_metrics:
+          type: object
+          properties:
+            snr_db: { type: number, nullable: true }
+            noise_level: { type: string, enum: [LOW, MODERATE, HIGH, SEVERE] }
+            overlap_ratio: { type: number, minimum: 0, maximum: 1, nullable: true }
+            truncated_tail_detected: { type: boolean }
+            duplicate_warning: { type: string, nullable: true }
+        overall_verdict: { $ref: "#/components/schemas/Verdict" }
+        overall_confidence: { type: number, minimum: 0, maximum: 1 }
+        confidence_level: { $ref: "#/components/schemas/ConfidenceLevel" }
+        model_provenance:
+          type: object
+          properties:
+            asr_provider: { type: string }
+            asr_model: { type: string }
+            diarization_model: { type: string }
+            rule_engine: { type: string }
+            analyzed_at: { type: string, format: date-time }
+        transcript_segments:
+          type: array
+          items: { $ref: "#/components/schemas/TranscriptSegment" }
+        transactions:
+          type: array
+          items: { $ref: "#/components/schemas/GateTrainTransaction" }
+        rule_evaluations:
+          type: array
+          items: { $ref: "#/components/schemas/RuleEvaluation" }
+        evidence_timeline:
+          type: array
+          items: { $ref: "#/components/schemas/EvidenceTimelineNode" }
+        review_status: { type: string, enum: [PENDING, ACCEPTED, CORRECTED, ESCALATED, NOT_REQUIRED] }
+        review_history:
+          type: array
+          items: { $ref: "#/components/schemas/ReviewEntry" }
+        data_origin: { $ref: "#/components/schemas/DataOrigin" }
+        disclaimer: { type: string }
+
+    ReviewCreateRequest:
+      type: object
+      required: [decision, reviewer_name, comment]
+      properties:
+        decision: { type: string, enum: [ACCEPT_AI, CORRECT_FIELDS, MARK_UNCERTAIN, ESCALATE_SAFETY] }
+        reviewer_name: { type: string, minLength: 2 }
+        reviewer_role: { type: string, example: "Safety Inspector (Offline Audit)" }
+        comment: { type: string, minLength: 3 }
+        field_corrections:
+          type: array
+          items:
+            type: object
+            required: [transaction_id, field_name, original_value, corrected_value]
+            properties:
+              transaction_id: { type: string }
+              field_name: { type: string }
+              original_value: { type: string, nullable: true }
+              corrected_value: { type: string }
+              reason: { type: string }
+
+    ReviewEntry:
+      type: object
+      required: [review_id, job_id, decision, reviewer_name, comment, created_at, machine_verdict_snapshot]
+      properties:
+        review_id: { type: string }
+        job_id: { type: string }
+        decision: { type: string, enum: [ACCEPT_AI, CORRECT_FIELDS, MARK_UNCERTAIN, ESCALATE_SAFETY] }
+        reviewer_name: { type: string }
+        reviewer_role: { type: string, nullable: true }
+        comment: { type: string }
+        machine_verdict_snapshot: { $ref: "#/components/schemas/Verdict" }
+        field_corrections:
+          type: array
+          items:
+            type: object
+            properties:
+              transaction_id: { type: string }
+              field_name: { type: string }
+              original_value: { type: string, nullable: true }
+              corrected_value: { type: string }
+              reason: { type: string }
+        created_at: { type: string, format: date-time }
+
+    DashboardSummary:
+      type: object
+      required: [totals, gate_breakdown, scenario_breakdown, verdict_distribution, data_origin]
+      properties:
+        totals:
+          type: object
+          required: [total_recordings, compliant, potential_deviations, review_required, pending_reviews, failed_jobs, timing_deviations, pn_deviations, sequence_deviations, gates_monitored]
+          properties:
+            total_recordings: { type: integer }
+            compliant: { type: integer }
+            potential_deviations: { type: integer }
+            review_required: { type: integer }
+            pending_reviews: { type: integer }
+            failed_jobs: { type: integer }
+            timing_deviations: { type: integer }
+            pn_deviations: { type: integer }
+            sequence_deviations: { type: integer }
+            gates_monitored: { type: integer }
+        gate_breakdown:
+          type: array
+          items:
+            type: object
+            properties:
+              gate_id: { type: string }
+              total: { type: integer }
+              compliant: { type: integer }
+              potential_deviations: { type: integer }
+              review_required: { type: integer }
+        scenario_breakdown:
+          type: array
+          items:
+            type: object
+            properties:
+              scenario: { $ref: "#/components/schemas/ScenarioType" }
+              count: { type: integer }
+        verdict_distribution:
+          type: array
+          items:
+            type: object
+            properties:
+              verdict: { $ref: "#/components/schemas/Verdict" }
+              count: { type: integer }
+        data_origin: { $ref: "#/components/schemas/DataOrigin" }
+
+    RulePack:
+      type: object
+      required: [version, label, approval_status, pn_interval_target_sec, pn_interval_tolerance_sec, departure_notice_mode, enabled_scenarios]
+      properties:
+        version: { type: string }
+        label: { type: string }
+        approval_status: { type: string, enum: [DRAFT_PENDING_RAILWAY_APPROVAL, RAILWAY_APPROVED] }
+        pn_interval_target_sec: { type: number, example: 120 }
+        pn_interval_tolerance_sec: { type: number, example: 10 }
+        departure_notice_mode: { type: string, enum: [ASSURANCE_ONLY_NO_AUTO_VIOLATION, MANDATORY_WHEN_APPLICABLE] }
+        enabled_scenarios:
+          type: array
+          items: { $ref: "#/components/schemas/ScenarioType" }
+
+    SystemStatus:
+      type: object
+      required: [backend_reachable, api_version, mode, services, models, rule_pack_version, recent_errors, checked_at]
+      properties:
+        backend_reachable: { type: boolean }
+        api_version: { type: string }
+        mode: { type: string, enum: [LIVE_API_MODE] }
+        rule_pack_version: { type: string }
+        services:
+          type: array
+          items:
+            type: object
+            required: [name, status, detail]
+            properties:
+              name: { type: string }
+              status: { type: string, enum: [HEALTHY, DEGRADED, UNAVAILABLE, NOT_CONFIGURED] }
+              detail: { type: string }
+              latency_ms: { type: integer, nullable: true }
+        models:
+          type: array
+          items:
+            type: object
+            required: [role, provider, model_id, loaded]
+            properties:
+              role: { type: string }
+              provider: { type: string }
+              model_id: { type: string }
+              loaded: { type: boolean }
+              license: { type: string, nullable: true }
+        recent_errors:
+          type: array
+          items:
+            type: object
+            properties:
+              timestamp: { type: string, format: date-time }
+              component: { type: string }
+              message: { type: string }
+              recovery_hint: { type: string }
+        checked_at: { type: string, format: date-time }
+
+    ReportExport:
+      type: object
+      required: [report_id, generated_at, data_origin, disclaimer, analysis]
+      properties:
+        report_id: { type: string }
+        generated_at: { type: string, format: date-time }
+        data_origin: { $ref: "#/components/schemas/DataOrigin" }
+        disclaimer: { type: string }
+        analysis: { $ref: "#/components/schemas/AnalysisResult" }

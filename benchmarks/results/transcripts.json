@@ -1,0 +1,298 @@
+{
+ "date": "2026-12-30",
+ "engine": "1.0.0",
+ "seed": 5300,
+ "synthetic": true,
+ "machine": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+ "note": "'dev' wording was visible while the grammar was written; 'held' wording was not. Digit errors are simulated.",
+ "conditions": {
+  "clean text": {
+   "outcome_right": {
+    "count": 599,
+    "of": 600,
+    "share": 0.998,
+    "interval_95": [
+     0.991,
+     1.0
+    ]
+   },
+   "settled_without_a_person": {
+    "count": 513,
+    "of": 600,
+    "share": 0.855,
+    "interval_95": [
+     0.825,
+     0.881
+    ]
+   },
+   "settled_correctly": {
+    "count": 513,
+    "of": 513,
+    "share": 1.0,
+    "interval_95": [
+     0.993,
+     1.0
+    ]
+   },
+   "false_accusations": {
+    "count": 0,
+    "of": 418,
+    "share": 0.0,
+    "interval_95": [
+     0.0,
+     0.009
+    ]
+   },
+   "deviations_called_compliant": {
+    "count": 0,
+    "of": 182,
+    "share": 0.0,
+    "interval_95": [
+     0.0,
+     0.021
+    ]
+   },
+   "scenario_type_right": {
+    "count": 600,
+    "of": 600,
+    "share": 1.0,
+    "interval_95": [
+     0.994,
+     1.0
+    ]
+   },
+   "wrong_kinds": {}
+  },
+  "clean text, no word times (as BHASHINI documents)": {
+   "outcome_right": {
+    "count": 584,
+    "of": 600,
+    "share": 0.973,
+    "interval_95": [
+     0.957,
+     0.984
+    ]
+   },
+   "settled_without_a_person": {
+    "count": 498,
+    "of": 600,
+    "share": 0.83,
+    "interval_95": [
+     0.798,
+     0.858
+    ]
+   },
+   "settled_correctly": {
+    "count": 498,
+    "of": 498,
+    "share": 1.0,
+    "interval_95": [
+     0.992,
+     1.0
+    ]
+   },
+   "false_accusations": {
+    "count": 0,
+    "of": 418,
+    "share": 0.0,
+    "interval_95": [
+     0.0,
+     0.009
+    ]
+   },
+   "deviations_called_compliant": {
+    "count": 0,
+    "of": 182,
+    "share": 0.0,
+    "interval_95": [
+     0.0,
+     0.021
+    ]
+   },
+   "scenario_type_right": {
+    "count": 600,
+    "of": 600,
+    "share": 1.0,
+    "interval_95": [
+     0.994,
+     1.0
+    ]
+   },
+   "wrong_kinds": {}
+  },
+  "6% of digits misheard, one transcript": {
+   "outcome_right": {
+    "count": 379,
+    "of": 600,
+    "share": 0.632,
+    "interval_95": [
+     0.592,
+     0.669
+    ]
+   },
+   "settled_without_a_person": {
+    "count": 293,
+    "of": 600,
+    "share": 0.488,
+    "interval_95": [
+     0.449,
+     0.528
+    ]
+   },
+   "settled_correctly": {
+    "count": 293,
+    "of": 293,
+    "share": 1.0,
+    "interval_95": [
+     0.987,
+     1.0
+    ]
+   },
+   "false_accusations": {
+    "count": 0,
+    "of": 418,
+    "share": 0.0,
+    "interval_95": [
+     0.0,
+     0.009
+    ]
+   },
+   "deviations_called_compliant": {
+    "count": 0,
+    "of": 182,
+    "share": 0.0,
+    "interval_95": [
+     0.0,
+     0.021
+    ]
+   },
+   "scenario_type_right": {
+    "count": 579,
+    "of": 600,
+    "share": 0.965,
+    "interval_95": [
+     0.947,
+     0.977
+    ]
+   },
+   "wrong_kinds": {}
+  },
+  "6% of digits misheard, two recognisers": {
+   "outcome_right": {
+    "count": 374,
+    "of": 600,
+    "share": 0.623,
+    "interval_95": [
+     0.584,
+     0.661
+    ]
+   },
+   "settled_without_a_person": {
+    "count": 290,
+    "of": 600,
+    "share": 0.483,
+    "interval_95": [
+     0.444,
+     0.523
+    ]
+   },
+   "settled_correctly": {
+    "count": 288,
+    "of": 290,
+    "share": 0.993,
+    "interval_95": [
+     0.975,
+     0.998
+    ]
+   },
+   "false_accusations": {
+    "count": 2,
+    "of": 418,
+    "share": 0.005,
+    "interval_95": [
+     0.001,
+     0.017
+    ]
+   },
+   "deviations_called_compliant": {
+    "count": 0,
+    "of": 182,
+    "share": 0.0,
+    "interval_95": [
+     0.0,
+     0.021
+    ]
+   },
+   "scenario_type_right": {
+    "count": 594,
+    "of": 600,
+    "share": 0.99,
+    "interval_95": [
+     0.978,
+     0.995
+    ]
+   },
+   "wrong_kinds": {
+    "two_trains": 1,
+    "reclosure": 1
+   }
+  },
+  "wording never seen by the grammar": {
+   "outcome_right": {
+    "count": 95,
+    "of": 600,
+    "share": 0.158,
+    "interval_95": [
+     0.131,
+     0.19
+    ]
+   },
+   "settled_without_a_person": {
+    "count": 0,
+    "of": 600,
+    "share": 0.0,
+    "interval_95": [
+     0.0,
+     0.006
+    ]
+   },
+   "settled_correctly": {
+    "count": 0,
+    "of": 0,
+    "share": null,
+    "interval_95": [
+     0.0,
+     1.0
+    ]
+   },
+   "false_accusations": {
+    "count": 0,
+    "of": 430,
+    "share": 0.0,
+    "interval_95": [
+     0.0,
+     0.009
+    ]
+   },
+   "deviations_called_compliant": {
+    "count": 0,
+    "of": 170,
+    "share": 0.0,
+    "interval_95": [
+     0.0,
+     0.022
+    ]
+   },
+   "scenario_type_right": {
+    "count": 128,
+    "of": 600,
+    "share": 0.213,
+    "interval_95": [
+     0.182,
+     0.248
+    ]
+   },
+   "wrong_kinds": {}
+  }
+ }
+}

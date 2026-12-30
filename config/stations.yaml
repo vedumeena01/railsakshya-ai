@@ -1,0 +1,10 @@
+# DEMONSTRATION. Fictional stations and gates; replace with the real list of an installation.
+# Telling the system which gates exist stops "eighty five" that lost its first half from
+# being accepted as gate 5. A station that is not listed here still works, with more reviews.
+#
+# STN:
+#   gates: ["14", "22", "31"]
+#   line_gate: null        # set only when this logger channel is wired to exactly one gate
+stations:
+  DEMO:
+    gates: ["27", "39", "41", "46", "48", "52", "58", "66", "71", "80", "86", "88", "91"]

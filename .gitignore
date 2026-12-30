@@ -1,0 +1,75 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+.pnp/
+.pnp.js
+
+# Builds & caches
+dist/
+build/
+frontend/dist/
+build-check/
+frontend/.vite/
+.cache/
+*.tsbuildinfo
+playwright-report/
+test-results/
+coverage/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+*.egg-info/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+credentials*.json
+secrets*.json
+!*.env.example
+
+# Audio / Authorized Railway Recordings (NEVER commit real audio)
+datasets/raw/
+datasets/authorized/
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+*.opus
+*.aac
+!frontend/public/demo-audio-manifest.json
+# Synthetic samples made by datasets/generate_dataset.py with redistributable voices
+!samples/*.wav
+datasets/generated/
+
+# Model weights & checkpoints
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.ckpt
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+
+# Archives
+*.zip

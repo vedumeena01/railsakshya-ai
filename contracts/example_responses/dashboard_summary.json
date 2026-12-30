@@ -1,0 +1,77 @@
+{
+  "totals": {
+    "total_recordings": 13,
+    "compliant": 4,
+    "potential_deviations": 2,
+    "review_required": 7,
+    "pending_reviews": 9,
+    "failed_jobs": 0,
+    "timing_deviations": 0,
+    "pn_deviations": 2,
+    "sequence_deviations": 0,
+    "gates_monitored": 5
+  },
+  "gate_breakdown": [
+    {
+      "gate_id": "39",
+      "total": 4,
+      "compliant": 4,
+      "potential_deviations": 0,
+      "review_required": 0
+    },
+    {
+      "gate_id": "41",
+      "total": 2,
+      "compliant": 0,
+      "potential_deviations": 2,
+      "review_required": 0
+    },
+    {
+      "gate_id": "46",
+      "total": 2,
+      "compliant": 0,
+      "potential_deviations": 0,
+      "review_required": 2
+    },
+    {
+      "gate_id": "52",
+      "total": 2,
+      "compliant": 2,
+      "potential_deviations": 0,
+      "review_required": 0
+    },
+    {
+      "gate_id": "66",
+      "total": 2,
+      "compliant": 0,
+      "potential_deviations": 0,
+      "review_required": 2
+    }
+  ],
+  "scenario_breakdown": [
+    {
+      "scenario": "NORMALLY_OPEN_CLOSURE",
+      "count": 12
+    },
+    {
+      "scenario": "PERMISSION_TO_OPEN",
+      "count": 1
+    }
+  ],
+  "verdict_distribution": [
+    {
+      "verdict": "COMPLIANT",
+      "count": 4
+    },
+    {
+      "verdict": "POTENTIAL_DEVIATION",
+      "count": 2
+    },
+    {
+      "verdict": "REVIEW_REQUIRED",
+      "count": 7
+    }
+  ],
+  "data_origin": "SYNTHETIC_DEMO",
+  "counted_per": "recording; gate rows count transactions"
+}
