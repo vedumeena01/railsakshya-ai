@@ -1,8 +1,12 @@
 """Fictional phrases for synthetic calls. NOT approved railway phraseology.
 
-"dev" phrases were available while the lexicon was written. "held" phrases were set aside to
-measure how well the system copes with wording it was not built around. The split is by
-template, so no sentence pattern appears on both sides.
+Three groups, split by template, so no sentence pattern appears twice:
+
+* "dev": available while the lexicon was written.
+* "held": set aside at first. On 30 December 2026 the lexicon was widened with their words, so
+  since engine 1.1 they are known wording and prove nothing about unknown wording.
+* "fresh": written and committed on 30 December 2026 before that widening, and not used for it.
+  They come from the same author, so they are a milder test than real calls.
 """
 from __future__ import annotations
 
@@ -93,6 +97,49 @@ HELD: dict[str, dict[Act, list[str]]] = {
 }  # fmt: skip
 
 
+FRESH: dict[str, dict[Act, list[str]]] = {
+    "te": {
+        A.INSTRUCT_CLOSE: ["గేట్ మిత్ర {gate} కి చెబుతున్నాను బండి {train} {dir} ఇప్పుడు వదులుతున్నాం గేటు మూసి ఉంచండి ప్రైవేట్ నంబర్ {pn}",
+                           "{gate} నంబర్ గేటా {train} {dir} వస్తోంది వెంటనే గేటు దించండి ప్రైవేట్ నంబర్ {pn}"],
+        A.READBACK: ["{train} {dir} అని రాసుకున్నా సార్ మీ నంబర్ {pn}", "అర్థమయింది బండి {train} {dir} మీ ప్రైవేట్ {pn}"],
+        A.GATE_CLOSED: ["సార్ {gate} గేటు దించేశాను లాక్ కూడా వేశాను ప్రైవేట్ నంబర్ {pn}", "గేట్ {gate} మూత పడింది సార్ నా నంబర్ {pn}"],
+        A.ASK_CLOSED: ["గేట్ {gate} మీ గేటు మూసే ఉందా {train} {dir} వస్తోంది నా ప్రైవేట్ {pn}"],
+        A.PREV_NOT_PASSED: ["ముందు వెళ్ళాల్సిన బండి {train} ఇంకా ఇక్కడికి రాలేదు సార్ గేటు దించే ఉంచాను"],
+        A.CANCELLED: ["బండి {train} క్యాన్సిల్ చేశారు ఇక రాదు"],
+        A.REQUEST_OPEN: ["సార్ గేట్ {gate} ఎత్తమంటారా"],
+        A.PERMIT_OPEN: ["సరే గేట్ {gate} ఎత్తేయండి నా ప్రైవేట్ నంబర్ {pn}"],
+        A.TRAIN_PASSED: ["బండి {train} మొత్తం వెళ్ళింది వెనక దీపం చూశాను"],
+        A.DEPARTED: ["బండి {train} ఇప్పుడే కదిలింది"],
+    },
+    "hi": {
+        A.INSTRUCT_CLOSE: ["{gate} नंबर फाटक वाले भाई {train} {dir} छूटने वाली है फाटक गिरा दो प्राइवेट नंबर {pn}",
+                           "गेट {gate} गाड़ी {train} {dir} को लाइन दे दी है फाटक बंद करके बताओ पी एन {pn}"],
+        A.READBACK: ["हां जी {train} {dir} और आपका नंबर {pn} लिख लिए", "जी साहब गाड़ी {train} {dir} पी एन {pn} मिल गया"],
+        A.GATE_CLOSED: ["साहब {gate} नंबर फाटक गिरा दिया और ताला मार दिया मेरा पी एन {pn}", "गेट {gate} पर फाटक बंद करके ताला लगा लिया है प्राइवेट नंबर {pn}"],
+        A.ASK_CLOSED: ["गेट {gate} फाटक बंद तो है ना गाड़ी {train} {dir} आ रही है मेरा पी एन {pn}"],
+        A.PREV_NOT_PASSED: ["साहब इससे पहले वाली {train} अभी आई ही नहीं है फाटक गिरा हुआ है"],
+        A.CANCELLED: ["सुनो गाड़ी {train} कैंसल कर दी है अब नहीं चलेगी"],
+        A.REQUEST_OPEN: ["साहब {gate} नंबर फाटक उठा दूं क्या"],
+        A.PERMIT_OPEN: ["हां {gate} नंबर फाटक उठा लो मेरा पी एन {pn}"],
+        A.TRAIN_PASSED: ["गाड़ी {train} पूरी निकल ली पीछे की लाल बत्ती देखी"],
+        A.DEPARTED: ["गाड़ी {train} यहां से निकल पड़ी है"],
+    },
+    "en": {
+        A.INSTRUCT_CLOSE: ["l c {gate} attention {train} {dir} leaving my station now kindly close and lock your gate private number {pn}",
+                           "calling gate {gate} i am sending {train} {dir} put the gate down note private number {pn}"],
+        A.READBACK: ["right sir {train} {dir} private number {pn} i have written it", "copied {train} {dir} your number is {pn}"],
+        A.GATE_CLOSED: ["station l c {gate} here road is closed and gate locked my private number is {pn}", "sir gate {gate} is down and locked note private number {pn}"],
+        A.ASK_CLOSED: ["gate {gate} is your gate closed for {train} {dir} my private number {pn}"],
+        A.PREV_NOT_PASSED: ["sir {train} which should come first has not come yet gate is kept closed"],
+        A.CANCELLED: ["please note {train} is cancelled today"],
+        A.REQUEST_OPEN: ["sir can i lift gate {gate} now"],
+        A.PERMIT_OPEN: ["okay you can lift gate {gate} private number {pn}"],
+        A.TRAIN_PASSED: ["{train} fully cleared my gate i saw the tail lamp"],
+        A.DEPARTED: ["{train} is on its way from here"],
+    },
+}  # fmt: skip
+
+
 CHATTER = {
     "te": ["హలో సార్ వినిపిస్తోందా", "సరే సార్", "నమస్కారం అండి బాగున్నారా", "ఒక్క నిమిషం ఆగండి", "మళ్ళీ చెప్పండి సార్", "వర్షం ఎక్కువగా ఉంది ఇక్కడ", "లైన్ సరిగ్గా లేదు గట్టిగా మాట్లాడండి"],
     "hi": ["हेलो सर आवाज आ रही है", "ठीक है सर", "नमस्ते जी कैसे हैं", "एक मिनट रुकिए", "फिर से बोलिए सर", "यहां बारिश बहुत हो रही है", "लाइन साफ नहीं है जोर से बोलिए"],
@@ -101,4 +148,4 @@ CHATTER = {
 
 
 def templates(split: str, language: str, act: Act) -> list[str]:
-    return (HELD if split == "held" else DEV)[language][act]
+    return {"dev": DEV, "held": HELD, "fresh": FRESH}[split][language][act]
