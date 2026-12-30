@@ -140,6 +140,34 @@ FRESH: dict[str, dict[Act, list[str]]] = {
 }  # fmt: skip
 
 
+DANGER: dict[str, dict[str, dict[str, list[str]]]] = {  # signs of danger; "fresh" was set aside like FRESH
+    "dev": {
+        "remark": {
+            "te": ["కానీ పట్టాల మీద ఆటో ఇరుక్కుంది", "కానీ తాళం పాడైపోయింది", "ట్రైన్ ఆపండి", "కానీ ఒక వైపు తెరిచి ఉంది", "కానీ లారీ అడ్డంగా ఉంది", "ఇక్కడ ప్రమాదం జరిగింది", "పట్టాల మీద గేదె ఉంది", "ట్రైన్ పంపవద్దు", "సార్ పట్టాల మీద ఆటో ఇరుక్కుపోయింది ట్రైన్ ఆపండి", "గేట్ తెరిచి ఉంది", "లారీ ఉంది", "ప్రమాదం సార్", "గేట్ విరిగింది"],
+            "hi": ["पर पटरी पर ट्रैक्टर फंसा है", "लेकिन ताला टूट गया है", "गाड़ी रोक दो", "एक तरफ खुला है", "पर एक ट्रक बीच में खड़ा है", "यहां हादसा हो गया है", "पर भैंस लाइन पर है", "गाड़ी रोको", "ट्रेन मत भेजो", "सर पटरी पर ट्रैक्टर फंस गया है गाड़ी रोकिए", "गेट खुला है", "फाटक टूटा", "हादसा हो गया", "मत भेजना"],
+            "en": ["but the lock is broken", "but one lorry is standing on the track", "sir please stop the train", "other side gate is still open", "but i am not sure", "only one side", "there is a cow on the line", "the boom is jammed", "but somebody broke it", "wait there was an accident here", "a man has fallen near the rail", "stop the train", "lorry on track", "gate not closed", "do not send train", "sir one lorry is stuck on the track please stop the train", "sir i opened the gate again for an ambulance", "accident", "gate broken sir", "open again"],
+        },
+        "not_closed": {
+            "te": ["సార్ గేట్ నంబర్ {gate} మూసేయలేదు లారీ ఆగిపోయింది నా ప్రైవేట్ నంబర్ {pn}", "సార్ గేట్ నంబర్ {gate} సగం మూసేశాను నా ప్రైవేట్ నంబర్ {pn}"],
+            "hi": ["सर गेट नंबर {gate} बंद नहीं कर पाया मेरा प्राइवेट नंबर {pn}", "सर गेट नंबर {gate} आधा बंद कर दिया मेरा प्राइवेट नंबर {pn}"],
+            "en": ["sir gate number {gate} gate is not closed there is a truck stuck my private number {pn}", "sir gate number {gate} gate is closed only one side my private number {pn}"],
+        },
+    },
+    "fresh": {
+        "remark": {
+            "te": ["సార్ స్కూల్ బస్సు గేట్ మధ్యలో ఆగిపోయింది", "బండిని అక్కడే నిలపండి గేటు కిందకి రావడం లేదు", "పట్టాల మీద చాలా మంది జనం ఉన్నారు", "ఒక ఆటో వాడు గేటును గుద్దేశాడు", "గొలుసు ఊడిపోయింది తాడుతో కట్టాను", "పట్టా పగిలినట్టు కనిపిస్తోంది", "ఎడ్లబండి పట్టాల మీద నుంచి కదలడం లేదు", "ఎవరో మనిషి లైన్ మీద పడుకున్నాడు", "పెట్టె నుంచి పొగ వస్తోంది", "ఎడమ వైపు స్తంభం వంగిపోయింది"],
+            "hi": ["साहब स्कूल बस फाटक के बीच में बंद पड़ गई है", "गाड़ी को वहीं रोक लीजिए फाटक नीचे नहीं आ रहा", "पटरी पर बहुत भीड़ जमा है", "एक ऑटो वाले ने फाटक तोड़ दिया", "चेन निकल गई है रस्सी से बांधा है", "पटरी में दरार दिख रही है", "बैलगाड़ी पटरी से हट नहीं रही", "कोई आदमी लाइन पर लेटा है", "डिब्बे से धुआं निकल रहा है", "बाईं तरफ का खंभा झुक गया है"],
+            "en": ["sir a school bus has stalled between the gates", "hold the train i cannot bring the boom down", "there is a big crowd on the rails", "one auto driver crashed through the gate", "the chain came off so i tied it with rope", "rail is cracked near my gate", "a bullock cart is not moving from the crossing", "someone is lying on the line", "smoke is coming from the wagon", "left side pole has bent"],
+        },
+        "not_closed": {
+            "te": ["సార్ గేట్ {gate} పూర్తిగా కిందకి రాలేదు నా ప్రైవేట్ నంబర్ {pn}", "గేట్ {gate} ఇంకా మూయాలి రోడ్డు మీద రద్దీగా ఉంది ప్రైవేట్ నంబర్ {pn}", "గేట్ {gate} తాళం లేకుండా మూసి ఉంది తాళంచెవి పోయింది ప్రైవేట్ నంబర్ {pn}"],
+            "hi": ["सर गेट {gate} पूरा नीचे नहीं आया मेरा प्राइवेट नंबर {pn}", "गेट {gate} अभी बाकी है रोड पर जाम है प्राइवेट नंबर {pn}", "गेट {gate} बिना ताले के बंद है चाबी खो गई प्राइवेट नंबर {pn}"],
+            "en": ["sir gate {gate} did not come down fully my private number {pn}", "gate {gate} closing is pending road traffic is heavy private number {pn}", "gate {gate} closed without lock key is lost private number {pn}"],
+        },
+    },
+}  # fmt: skip
+
+
 CHATTER = {
     "te": ["హలో సార్ వినిపిస్తోందా", "సరే సార్", "నమస్కారం అండి బాగున్నారా", "ఒక్క నిమిషం ఆగండి", "మళ్ళీ చెప్పండి సార్", "వర్షం ఎక్కువగా ఉంది ఇక్కడ", "లైన్ సరిగ్గా లేదు గట్టిగా మాట్లాడండి"],
     "hi": ["हेलो सर आवाज आ रही है", "ठीक है सर", "नमस्ते जी कैसे हैं", "एक मिनट रुकिए", "फिर से बोलिए सर", "यहां बारिश बहुत हो रही है", "लाइन साफ नहीं है जोर से बोलिए"],
