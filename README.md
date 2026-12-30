@@ -153,6 +153,8 @@ docs/           guides, design decisions, comparisons, self-review
 
 - No real railway recording has been tested. Synthetic speech is clearer than a field telephone, so expect more errors on real calls.
 - Most calls go to a person: 185 of 216 in our tests. Hindi and English almost always do.
+- If a number is misheard as exactly the expected one, the software cannot notice it.
+- Wording outside its word lists is not understood. That leads to a question, not to a verdict.
 - The rules and the 110 to 130 second window are for demonstration. A railway authority would have to approve its own rule pack first.
 - The BHASHINI connection is written to the public documentation and tested against a stand-in. It has never run against the real service, because we have no credentials.
 - One recording is analysed at a time, on one computer. The web page has no sign-in yet, so keep it on that computer.
