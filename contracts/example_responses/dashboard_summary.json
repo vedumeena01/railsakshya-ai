@@ -1,19 +1,28 @@
 {
   "totals": {
-    "total_recordings": 13,
+    "total_recordings": 17,
     "compliant": 4,
     "potential_deviations": 2,
-    "review_required": 7,
-    "pending_reviews": 9,
+    "review_required": 11,
+    "pending_reviews": 13,
     "failed_jobs": 0,
     "timing_deviations": 0,
     "pn_deviations": 2,
     "sequence_deviations": 0,
-    "gates_monitored": 5
+    "gates_monitored": 7
   },
   "gate_breakdown": [
     {
+      "gate_id": "33",
+      "station_code": "DEMO",
+      "total": 2,
+      "compliant": 0,
+      "potential_deviations": 0,
+      "review_required": 2
+    },
+    {
       "gate_id": "39",
+      "station_code": "DEMO",
       "total": 4,
       "compliant": 4,
       "potential_deviations": 0,
@@ -21,6 +30,7 @@
     },
     {
       "gate_id": "41",
+      "station_code": "DEMO",
       "total": 2,
       "compliant": 0,
       "potential_deviations": 2,
@@ -28,6 +38,7 @@
     },
     {
       "gate_id": "46",
+      "station_code": "DEMO",
       "total": 2,
       "compliant": 0,
       "potential_deviations": 0,
@@ -35,6 +46,7 @@
     },
     {
       "gate_id": "52",
+      "station_code": "DEMO",
       "total": 2,
       "compliant": 2,
       "potential_deviations": 0,
@@ -42,6 +54,15 @@
     },
     {
       "gate_id": "66",
+      "station_code": "DEMO",
+      "total": 2,
+      "compliant": 0,
+      "potential_deviations": 0,
+      "review_required": 2
+    },
+    {
+      "gate_id": "93",
+      "station_code": "DEMO",
       "total": 2,
       "compliant": 0,
       "potential_deviations": 0,
@@ -51,7 +72,7 @@
   "scenario_breakdown": [
     {
       "scenario": "NORMALLY_OPEN_CLOSURE",
-      "count": 12
+      "count": 16
     },
     {
       "scenario": "PERMISSION_TO_OPEN",
@@ -69,7 +90,7 @@
     },
     {
       "verdict": "REVIEW_REQUIRED",
-      "count": 7
+      "count": 11
     }
   ],
   "data_origin": "SYNTHETIC_DEMO",

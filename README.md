@@ -6,7 +6,7 @@
 <a href="#results"><img src=".github/assets/btn-results.svg" width="160" alt="Results"></a>
 <a href="#limitations"><img src=".github/assets/btn-limits.svg" width="160" alt="Limitations"></a>
 
-RailSakshya AI listens to recorded calls between a Station Master and a Gate Keeper and checks them against written rules. It works offline in Telugu, Hindi and English. When a number could be heard two ways, it does not guess: it asks a reviewer one question and plays the clip.
+RailSakshya AI listens to recorded calls between a Station Master and a Gate Keeper and checks them against written rules. It works offline in Telugu, Hindi and English. When a number could be heard two ways, it does not guess: it asks a reviewer and plays the clip.
 
 <a href="https://github.com/vedumeena01/railsakshya-ai/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/vedumeena01/railsakshya-ai/ci.yml?branch=main&style=flat-square&label=CI&labelColor=161F2D" height="24" alt="CI status"></a> <img src="https://img.shields.io/badge/Python%203.13-161F2D?style=flat-square&logo=python&logoColor=DCE9F7" height="24" alt="Python 3.13"> <img src="https://img.shields.io/badge/ONNX%20Runtime-161F2D?style=flat-square&logo=onnx&logoColor=DCE9F7" height="24" alt="ONNX Runtime"> <img src="https://img.shields.io/badge/FastAPI-161F2D?style=flat-square&logo=fastapi&logoColor=DCE9F7" height="24" alt="FastAPI"> <img src="https://img.shields.io/badge/SQLite-161F2D?style=flat-square&logo=sqlite&logoColor=DCE9F7" height="24" alt="SQLite"> <img src="https://img.shields.io/badge/React-161F2D?style=flat-square&logo=react&logoColor=DCE9F7" height="24" alt="React"> <img src="https://img.shields.io/badge/TypeScript-161F2D?style=flat-square&logo=typescript&logoColor=DCE9F7" height="24" alt="TypeScript">
 
@@ -14,7 +14,7 @@ RailSakshya AI listens to recorded calls between a Station Master and a Gate Kee
 
 <div align="center">
 
-<img src=".github/assets/numbers-1.svg" width="410" alt="219 automated tests pass. 30 of 31 automatic results were right on new synthetic audio"> <img src=".github/assets/numbers-2.svg" width="410" alt="31 of 216 call sets settled without a person. 1 of 145 calls without a proven fault wrongly flagged">
+<img src=".github/assets/numbers-1.svg" width="410" alt="343 automated tests pass. 0 of 60 synthetic calls with a danger in them were passed as compliant"> <img src=".github/assets/numbers-2.svg" width="410" alt="7 of 72 new call sets settled without a person. 1 of 53 calls without a proven fault wrongly flagged">
 
 </div>
 
@@ -34,8 +34,8 @@ RailSakshya AI listens to recorded calls between a Station Master and a Gate Kee
 | **Recording** | Stores the original untouched with its SHA-256, finds the speech and tells the two speakers apart. |
 | **Transcribe** | IndicConformer for Telugu and Hindi, Whisper small for English. Both run on the CPU, without internet. |
 | **Extract** | Finds the gate, train, direction and Private Numbers, and keeps the other ways each one could be heard. |
-| **Judge** | Runs a dated rule pack on every plausible reading. It reports a deviation only if all of them fail. No language model decides. |
-| **Review** | Picks the one question that would settle the case and plays its clip. The answer is stored beside the machine's result, never over it. |
+| **Judge** | Runs a dated rule pack on every plausible reading. It reports a deviation only if all of them fail. Words the protocol does not explain, such as "stop the train", go to a person first. No language model decides. |
+| **Review** | Asks the questions that would settle the case and plays the clip for each. The answer is stored beside the machine's result, never over it. |
 
 The rules cover the Private Numbers of both sides, the read-back of gate, train and direction, the order of the messages, and the 110 to 130 second window between the two numbers. They are plain data in [`config/rulepacks/`](config/rulepacks), so a changed rule needs no change in the code.
 
@@ -54,11 +54,11 @@ This opens `http://127.0.0.1:8010` and analyses the 17 synthetic calls in [`samp
 
 <div align="center">
 
-<img src=".github/assets/terminal.svg" width="760" alt="Terminal recording of the demo: one case compliant, one potential deviation, and four that go to a person in whole or in part">
+<img src=".github/assets/terminal.svg" width="760" alt="Terminal recording of the demo: one case compliant, one potential deviation, and six that go to a person in whole or in part">
 
 </div>
 
-Two of the six cases were built with a fault that the software does not claim by itself. It asks a person instead.
+Three of the eight cases were built with a fault that the software does not claim by itself. It asks a person instead, and the program prints a note about each (left out of the picture).
 
 <details>
 <summary><b>Screenshots</b></summary>
@@ -66,7 +66,7 @@ Two of the six cases were built with a fault that the software does not claim by
 
 **The questions a reviewer gets, each with its clip**
 
-<img src="docs/images/review.png" width="100%" alt="Review page with three questions, each with a play button and possible answers">
+<img src="docs/images/review.png" width="100%" alt="Review page of a call with a warning in it: two questions, each with a play button and possible answers">
 
 **Overview of the analysed calls**
 
@@ -84,25 +84,28 @@ Two of the six cases were built with a fault that the software does not claim by
 
 ## Results
 
-Measured on 216 synthetic call sets in three batches. These are the first runs, before anyone looked at the errors.
+Measured on new synthetic telephone audio. Each set was scored once, with a fixed version of the engine, before anyone looked at the errors.
 
-| Question | Result |
+| | Sentence patterns it knows | Patterns it has never seen | A danger reported in the call |
+| :-- | :-- | :-- | :-- |
+| Call sets | 72 | 72 | 60 |
+| Settled without a person | 7, and 6 of them were right | 0 | 1, wrongly |
+| Reported as a deviation without a proven fault | 1 of 53 | 0 of 46 | 1 of 60 |
+| Passed as compliant with a fault or a danger in it | 0 of 19 | 0 of 26 | 0 of 60 |
+| Right after review, with a simulated reviewer who hears perfectly | 47 of 49, none left open | 9 of 11, and 48 of 59 left open | not measured |
+
+A reviewed case with known patterns took 4 answers and 16 seconds of audio (median). A minute of audio takes about 26 seconds on a laptop CPU.
+
+**It still asks too often.** The first version settled 31 of 216 call sets, 30 of them right. Since then the engine has become stricter, and the share did not rise.
+
+**Why it asks at all.** We also forced the same recogniser and rules to answer only right or wrong. That version accused 64 of 69 fully correct calls. With the third answer, "ask a person", it accused none of them.
+
+| Settled without a person, known patterns | |
 | :-- | :-- |
-| Settled without a person | 31 of 216, and 30 of those 31 were right |
-| Calls without a proven fault reported as a deviation | 1 of 145 |
-| Faulty calls passed as compliant | 0 of 71 |
-| Right after review, with a simulated reviewer who hears perfectly | 131 of 135 settled cases; 4 of 139 stayed open |
-| Work per reviewed case | 3 answers and 17 seconds of audio (median) |
-| Speed on a laptop CPU | about 26 seconds per minute of audio |
+| By language | Telugu 5 of 39, Hindi 0 of 17, English 2 of 16 |
+| By noise (signal over noise) | 30 dB: 5 of 18, 20 dB: 2 of 18, 12 and 6 dB: none |
 
-**Why it asks so often.** We also forced the same recogniser and rules to answer only right or wrong. That version accused 90 of 98 fully correct calls. With the third answer, "ask a person", it accused none of them.
-
-| Settled without a person | |
-| :-- | :-- |
-| By language | Telugu 30 of 137, Hindi 0 of 46, English 1 of 33 |
-| By noise (signal over noise) | 30 dB: 16 of 54, 20 dB: 11 of 54, 12 dB: 4 of 54, 6 dB: 0 of 54 |
-
-Every result file is in [`benchmarks/results/`](benchmarks/results), and the [dataset card](datasets/DATASET_CARD.md) describes the audio. After each batch the errors were studied and corrected, and the last correction has not been measured on new audio.
+Every result file is in [`benchmarks/results/`](benchmarks/results), and the [dataset card](datasets/DATASET_CARD.md) describes the audio. The faults these runs showed are corrected in version 1.1.1 and covered by tests. The corrected version has not been measured on new audio. The [self-review](docs/reports/SELF_REVIEW.md) lists each fault.
 
 ## API
 
@@ -126,7 +129,7 @@ $py = "$env:USERPROFILE\.railsakshya\venv\Scripts\python.exe"
 cd frontend; npm ci; npm test
 ```
 
-There are 204 Python tests and 15 for the web page. Two of the Python tests need the speech models, so CI leaves them out.
+There are 324 Python tests and 19 for the web page. Two of the Python tests need the speech models, so CI leaves them out.
 
 <details>
 <summary><b>Project layout</b></summary>
@@ -152,12 +155,14 @@ docs/           guides, design decisions, comparisons, self-review
 ## Limitations
 
 - No real railway recording has been tested. Synthetic speech is clearer than a field telephone, so expect more errors on real calls.
-- Most calls go to a person: 185 of 216 in our tests. Hindi and English almost always do.
+- Most calls go to a person: 65 of 72 with sentence patterns it knows, and all 72 with patterns it does not.
+- It has accused wrongly: twice in the 204 newest call sets. The causes are corrected, but new audio has not tested that yet.
+- It can overlook a warning that uses only everyday words, or that the recogniser did not write down.
 - If a number is misheard as exactly the expected one, the software cannot notice it.
 - Wording outside its word lists is not understood. That leads to a question, not to a verdict.
 - The rules and the 110 to 130 second window are for demonstration. A railway authority would have to approve its own rule pack first.
 - The BHASHINI connection is written to the public documentation and tested against a stand-in. It has never run against the real service, because we have no credentials.
-- One recording is analysed at a time, on one computer. The web page has no sign-in yet, so keep it on that computer.
+- One recording is analysed at a time, on one computer. Access tokens can be set for several people, but there are no user accounts and stored files are not encrypted, so keep it on that computer.
 
 ## Documents
 

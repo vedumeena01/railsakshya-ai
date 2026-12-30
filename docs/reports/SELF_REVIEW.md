@@ -1,5 +1,7 @@
 # Self-review, 30 December 2026
 
+**Two rounds were made on this day.** Sections 1 to 5 describe the first round, on engine 1.0. Section 6 describes the second, which led to engine 1.1.1. The figures in sections 1 to 5 are those of the first round.
+
 Five passes over the finished system. Each lists what was wrong, what changed and how it was checked. The reviewer was the same AI agent (Claude Code) that built most of it, so an independent check is still worth having.
 
 **State after the review:** 204 Python tests and 15 web page tests pass, none skipped. Ruff and mypy (strict) report nothing. Coverage without the two speech model tests was 79% of lines and branches, before the tests for the metrics were added; the untested part is mostly the code that drives the speech models, which the audio benchmarks run instead.
@@ -50,3 +52,26 @@ Weaknesses that remain: synthetic voices, only four speakers, generated noise, w
 | Can it be copied? | The parts are known techniques. The combination and the tests are the contribution |
 
 The proposal and the presentation say all of this openly.
+
+## 6. Second round: trying to make it fail
+The question was: how could a judge break this? Most of the answers were real faults.
+
+| Problem found | Change | Check |
+|---|---|---|
+| **A call with every number in order and the words "stop the train" was called compliant** | Every word that no phrase, number or everyday word explains is kept. Such a call goes to a person, with the remark first | 60 new calls with a danger in them: 0 passed as compliant, the remark pointed out in 55 |
+| Nobody was asked when a Private Number was the same as in the movement before, and a cancellation that was not repeated back went unmentioned | Rule R22 asks; rule R23 only informs, because the public text does not say whether it is mandatory | Tests |
+| **A call was accused** (fresh batch 4). The gate in the first of two instructions was not heard, and both replies were tied to the wrong train | A reply that also fits a movement with unheard particulars is a question, not a match | Regression test |
+| **A call was accused after review** (fresh batch 4). "Seven two" in Telugu was misheard as "cancelled", and the rules for a cancelled train were used | No accusation from the rules of a scenario that is itself in doubt | Regression test |
+| **A call was accused** (danger set). "Twenty one" was cut off after "twenty" | A number at the end of a passage that ends in a round ten is not treated as checked | Regression test |
+| A call was accused when the station's gate list was not known (fresh batch 4). "Eight zero" came out as one garbled word and was read as gate 8 | A garbled number is also compared with longer ones | Regression test |
+| With wording it had never seen, the reviewer could type a sentence but not say what it means, so 48 of 59 cases stayed open and 2 were settled wrongly | The page now asks what kind of message it is, and nothing is called missing until that is answered | On the same calls: 39 settled, all right, 20 open. **This is not an independent test** |
+
+First runs with engine 1.1.0:
+
+| | Known wording (72) | Unseen wording (72) | Danger (60) |
+|---|---|---|---|
+| Settled without a person | 7, 6 right | 0 | 1, wrongly |
+| Accused without a proven fault | 1 of 53 | 0 of 46 | 1 of 60 |
+| Passed as compliant with a fault or a danger in it | 0 of 19 | 0 of 26 | 0 of 60 |
+
+What this round did not achieve: the share of calls settled without a person did not rise. It was 31 of 216 with engine 1.0 and is 7 of 72 now. The engine is safer and knows more wording, but it still asks too often. The corrections above were made after these runs and have not been measured on new audio.

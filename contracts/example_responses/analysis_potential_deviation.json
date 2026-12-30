@@ -1,7 +1,7 @@
 {
-  "job_id": "JOB-d2261b6d89f34b05",
+  "job_id": "JOB-1489a8c17d8141cf",
   "recording": {
-    "recording_id": "REC-d3fd72fbfa1a4321",
+    "recording_id": "REC-845371fa936a4bdf",
     "filename": "S4101-00016-c1.wav",
     "content_type": "audio/wav",
     "size_bytes": 108162,
@@ -15,9 +15,9 @@
     "language_hint": "auto",
     "recorded_at": "2026-12-29T04:32:05Z",
     "data_origin": "SYNTHETIC_DEMO",
-    "uploaded_at": "2026-12-29T21:48:39Z"
+    "uploaded_at": "2026-12-29T21:02:00Z"
   },
-  "rule_pack_version": "demo-nilc-1.1.0",
+  "rule_pack_version": "demo-nilc-1.2.0",
   "audio_metrics": {
     "snr_db": 25.5,
     "noise_level": "LOW",
@@ -34,13 +34,13 @@
     "asr_model": "ai4bharat/indicconformer_stt_te_hybrid_ctc_rnnt_large (CTC, ONNX int8)",
     "diarization_model": "speakers separated by embeddings",
     "rule_engine": "ai_engine 1.0.0",
-    "analyzed_at": "2026-12-29T21:49:04Z",
+    "analyzed_at": "2026-12-29T21:02:29Z",
     "fallback_used": false,
     "fallback_reason": null
   },
   "transcript_segments": [
     {
-      "segment_id": "REC-d3fd72fbfa1a4321.s0",
+      "segment_id": "REC-845371fa936a4bdf.s0",
       "start_sec": 0.438,
       "end_sec": 6.323,
       "speaker_label": "S2",
@@ -81,7 +81,7 @@
   ],
   "transactions": [
     {
-      "transaction_id": "T-REC-1ce15d4e3d914693.s0.e1",
+      "transaction_id": "T-REC-7f4d283c5d1d4659.s0.e1",
       "gate_id": "41",
       "train_number": "33059",
       "direction": "DN",
@@ -111,8 +111,8 @@
           "status": "CONFIRMED",
           "alternatives": [],
           "evidence_segment_ids": [
-            "REC-1ce15d4e3d914693.s0",
-            "REC-d3fd72fbfa1a4321.s0"
+            "REC-7f4d283c5d1d4659.s0",
+            "REC-845371fa936a4bdf.s0"
           ],
           "timestamp_range": {
             "start_sec": -123.735,
@@ -127,8 +127,8 @@
           "status": "CONFIRMED",
           "alternatives": [],
           "evidence_segment_ids": [
-            "REC-1ce15d4e3d914693.s0",
-            "REC-1ce15d4e3d914693.s1"
+            "REC-7f4d283c5d1d4659.s0",
+            "REC-7f4d283c5d1d4659.s1"
           ],
           "timestamp_range": {
             "start_sec": -122.295,
@@ -143,8 +143,8 @@
           "status": "CONFIRMED",
           "alternatives": [],
           "evidence_segment_ids": [
-            "REC-1ce15d4e3d914693.s0",
-            "REC-1ce15d4e3d914693.s1"
+            "REC-7f4d283c5d1d4659.s0",
+            "REC-7f4d283c5d1d4659.s1"
           ],
           "timestamp_range": {
             "start_sec": -120.335,
@@ -159,7 +159,7 @@
           "status": "CONFIRMED",
           "alternatives": [],
           "evidence_segment_ids": [
-            "REC-1ce15d4e3d914693.s0"
+            "REC-7f4d283c5d1d4659.s0"
           ],
           "timestamp_range": {
             "start_sec": -116.975,
@@ -174,7 +174,7 @@
           "status": "CONFIRMED",
           "alternatives": [],
           "evidence_segment_ids": [
-            "REC-d3fd72fbfa1a4321.s0"
+            "REC-845371fa936a4bdf.s0"
           ],
           "timestamp_range": {
             "start_sec": 5.118,
@@ -183,14 +183,14 @@
         }
       ],
       "evidence_segment_ids": [
-        "REC-1ce15d4e3d914693.s0",
-        "REC-1ce15d4e3d914693.s1",
-        "REC-d3fd72fbfa1a4321.s0"
+        "REC-7f4d283c5d1d4659.s0",
+        "REC-7f4d283c5d1d4659.s1",
+        "REC-845371fa936a4bdf.s0"
       ],
       "linked_recordings": [
         {
-          "recording_id": "REC-1ce15d4e3d914693",
-          "job_id": "JOB-dbd3fd712b8e4800",
+          "recording_id": "REC-7f4d283c5d1d4659",
+          "job_id": "JOB-3d216dcd3ac44458",
           "filename": "S4101-00016-c0.wav",
           "offset_sec": -125.4359998703003
         }
@@ -210,17 +210,17 @@
       "explanation": "Master PN 63 repeated as 33",
       "observed_value": null,
       "expected_value": null,
-      "transaction_id": "T-REC-1ce15d4e3d914693.s0.e1",
+      "transaction_id": "T-REC-7f4d283c5d1d4659.s0.e1",
       "evidence_segment_ids": [
-        "REC-1ce15d4e3d914693.s0",
-        "REC-1ce15d4e3d914693.s1"
+        "REC-7f4d283c5d1d4659.s0",
+        "REC-7f4d283c5d1d4659.s1"
       ],
       "timestamp_range": {
         "start_sec": -125.015,
         "end_sec": -116.109
       },
       "requires_human_review": false,
-      "configurable_rule_ref": "demo-nilc-1.1.0#R07",
+      "configurable_rule_ref": "demo-nilc-1.2.0#R07",
       "engine_result": "POTENTIAL_EXCEPTION",
       "rule_source": "Challenge problem statement, requirement D (Master PN, Gate PN and timing validation)",
       "readings_tested": 1,
@@ -239,16 +239,16 @@
       "explanation": "Heard: 63.",
       "observed_value": null,
       "expected_value": null,
-      "transaction_id": "T-REC-1ce15d4e3d914693.s0.e1",
+      "transaction_id": "T-REC-7f4d283c5d1d4659.s0.e1",
       "evidence_segment_ids": [
-        "REC-1ce15d4e3d914693.s0"
+        "REC-7f4d283c5d1d4659.s0"
       ],
       "timestamp_range": {
         "start_sec": -125.015,
         "end_sec": -116.109
       },
       "requires_human_review": false,
-      "configurable_rule_ref": "demo-nilc-1.1.0#R01",
+      "configurable_rule_ref": "demo-nilc-1.2.0#R01",
       "engine_result": "PASS",
       "rule_source": "Challenge problem statement, requirement D (Master PN, Gate PN and timing validation)",
       "readings_tested": 1,
@@ -267,16 +267,16 @@
       "explanation": "Heard: 78.",
       "observed_value": null,
       "expected_value": null,
-      "transaction_id": "T-REC-1ce15d4e3d914693.s0.e1",
+      "transaction_id": "T-REC-7f4d283c5d1d4659.s0.e1",
       "evidence_segment_ids": [
-        "REC-d3fd72fbfa1a4321.s0"
+        "REC-845371fa936a4bdf.s0"
       ],
       "timestamp_range": {
         "start_sec": 0.438,
         "end_sec": 6.323
       },
       "requires_human_review": false,
-      "configurable_rule_ref": "demo-nilc-1.1.0#R02",
+      "configurable_rule_ref": "demo-nilc-1.2.0#R02",
       "engine_result": "PASS",
       "rule_source": "Challenge problem statement, requirement D (Master PN, Gate PN and timing validation)",
       "readings_tested": 1,
@@ -295,16 +295,16 @@
       "explanation": "Heard.",
       "observed_value": null,
       "expected_value": null,
-      "transaction_id": "T-REC-1ce15d4e3d914693.s0.e1",
+      "transaction_id": "T-REC-7f4d283c5d1d4659.s0.e1",
       "evidence_segment_ids": [
-        "REC-1ce15d4e3d914693.s1"
+        "REC-7f4d283c5d1d4659.s1"
       ],
       "timestamp_range": {
         "start_sec": -115.835,
         "end_sec": -107.857
       },
       "requires_human_review": false,
-      "configurable_rule_ref": "demo-nilc-1.1.0#R03",
+      "configurable_rule_ref": "demo-nilc-1.2.0#R03",
       "engine_result": "PASS",
       "rule_source": "Southern Railway S.R. 16.03(iii)(a)(iii)(2), used as background only; not South Coast Railway text",
       "readings_tested": 1,
@@ -323,17 +323,17 @@
       "explanation": "Both parties said 33059.",
       "observed_value": null,
       "expected_value": null,
-      "transaction_id": "T-REC-1ce15d4e3d914693.s0.e1",
+      "transaction_id": "T-REC-7f4d283c5d1d4659.s0.e1",
       "evidence_segment_ids": [
-        "REC-1ce15d4e3d914693.s0",
-        "REC-1ce15d4e3d914693.s1"
+        "REC-7f4d283c5d1d4659.s0",
+        "REC-7f4d283c5d1d4659.s1"
       ],
       "timestamp_range": {
         "start_sec": -125.015,
         "end_sec": -116.109
       },
       "requires_human_review": false,
-      "configurable_rule_ref": "demo-nilc-1.1.0#R04",
+      "configurable_rule_ref": "demo-nilc-1.2.0#R04",
       "engine_result": "PASS",
       "rule_source": "Challenge problem statement, requirement F (compliance and exceptions)",
       "readings_tested": 1,
@@ -352,17 +352,17 @@
       "explanation": "Both parties said DN.",
       "observed_value": null,
       "expected_value": null,
-      "transaction_id": "T-REC-1ce15d4e3d914693.s0.e1",
+      "transaction_id": "T-REC-7f4d283c5d1d4659.s0.e1",
       "evidence_segment_ids": [
-        "REC-1ce15d4e3d914693.s0",
-        "REC-1ce15d4e3d914693.s1"
+        "REC-7f4d283c5d1d4659.s0",
+        "REC-7f4d283c5d1d4659.s1"
       ],
       "timestamp_range": {
         "start_sec": -125.015,
         "end_sec": -116.109
       },
       "requires_human_review": false,
-      "configurable_rule_ref": "demo-nilc-1.1.0#R05",
+      "configurable_rule_ref": "demo-nilc-1.2.0#R05",
       "engine_result": "PASS",
       "rule_source": "Challenge problem statement, requirement F (compliance and exceptions)",
       "readings_tested": 1,
@@ -381,17 +381,17 @@
       "explanation": "Both parties said 41.",
       "observed_value": null,
       "expected_value": null,
-      "transaction_id": "T-REC-1ce15d4e3d914693.s0.e1",
+      "transaction_id": "T-REC-7f4d283c5d1d4659.s0.e1",
       "evidence_segment_ids": [
-        "REC-1ce15d4e3d914693.s0",
-        "REC-d3fd72fbfa1a4321.s0"
+        "REC-7f4d283c5d1d4659.s0",
+        "REC-845371fa936a4bdf.s0"
       ],
       "timestamp_range": {
         "start_sec": -125.015,
         "end_sec": -116.109
       },
       "requires_human_review": false,
-      "configurable_rule_ref": "demo-nilc-1.1.0#R06",
+      "configurable_rule_ref": "demo-nilc-1.2.0#R06",
       "engine_result": "PASS",
       "rule_source": "Challenge problem statement, requirement F (compliance and exceptions)",
       "readings_tested": 1,
@@ -410,18 +410,41 @@
       "explanation": "Separate numbers: Master PN 63, Gate PN 78.",
       "observed_value": null,
       "expected_value": null,
-      "transaction_id": "T-REC-1ce15d4e3d914693.s0.e1",
+      "transaction_id": "T-REC-7f4d283c5d1d4659.s0.e1",
       "evidence_segment_ids": [
-        "REC-1ce15d4e3d914693.s0",
-        "REC-d3fd72fbfa1a4321.s0"
+        "REC-7f4d283c5d1d4659.s0",
+        "REC-845371fa936a4bdf.s0"
       ],
       "timestamp_range": {
         "start_sec": -125.015,
         "end_sec": -116.109
       },
       "requires_human_review": false,
-      "configurable_rule_ref": "demo-nilc-1.1.0#R08",
+      "configurable_rule_ref": "demo-nilc-1.2.0#R08",
       "engine_result": "PASS",
+      "rule_source": "Challenge problem statement, requirement D (Master PN, Gate PN and timing validation)",
+      "readings_tested": 1,
+      "readings_failing": 0,
+      "error_source": null,
+      "question": null
+    },
+    {
+      "rule_id": "R22",
+      "rule_name": "Private numbers differ from those of the movement before",
+      "category": "EVIDENCE_QUALITY",
+      "status": "NOT_APPLICABLE",
+      "severity": "INFO",
+      "confidence": null,
+      "confidence_level": "HIGH",
+      "explanation": "No earlier movement at this gate is in the recordings supplied.",
+      "observed_value": null,
+      "expected_value": null,
+      "transaction_id": "T-REC-7f4d283c5d1d4659.s0.e1",
+      "evidence_segment_ids": [],
+      "timestamp_range": null,
+      "requires_human_review": false,
+      "configurable_rule_ref": "demo-nilc-1.2.0#R22",
+      "engine_result": "NOT_APPLICABLE",
       "rule_source": "Challenge problem statement, requirement D (Master PN, Gate PN and timing validation)",
       "readings_tested": 1,
       "readings_failing": 0,
@@ -439,17 +462,17 @@
       "explanation": "In order.",
       "observed_value": null,
       "expected_value": null,
-      "transaction_id": "T-REC-1ce15d4e3d914693.s0.e1",
+      "transaction_id": "T-REC-7f4d283c5d1d4659.s0.e1",
       "evidence_segment_ids": [
-        "REC-1ce15d4e3d914693.s0",
-        "REC-d3fd72fbfa1a4321.s0"
+        "REC-7f4d283c5d1d4659.s0",
+        "REC-845371fa936a4bdf.s0"
       ],
       "timestamp_range": {
         "start_sec": -125.015,
         "end_sec": -116.109
       },
       "requires_human_review": false,
-      "configurable_rule_ref": "demo-nilc-1.1.0#R09",
+      "configurable_rule_ref": "demo-nilc-1.2.0#R09",
       "engine_result": "PASS",
       "rule_source": "Challenge problem statement, requirement D (Master PN, Gate PN and timing validation)",
       "readings_tested": 1,
@@ -468,17 +491,17 @@
       "explanation": "121 s (±2.6 s); expected 110 to 130 s.",
       "observed_value": "121.5 s (+/- 2.6)",
       "expected_value": "110-130 s",
-      "transaction_id": "T-REC-1ce15d4e3d914693.s0.e1",
+      "transaction_id": "T-REC-7f4d283c5d1d4659.s0.e1",
       "evidence_segment_ids": [
-        "REC-1ce15d4e3d914693.s0",
-        "REC-d3fd72fbfa1a4321.s0"
+        "REC-7f4d283c5d1d4659.s0",
+        "REC-845371fa936a4bdf.s0"
       ],
       "timestamp_range": {
         "start_sec": -125.015,
         "end_sec": -116.109
       },
       "requires_human_review": false,
-      "configurable_rule_ref": "demo-nilc-1.1.0#R10",
+      "configurable_rule_ref": "demo-nilc-1.2.0#R10",
       "engine_result": "PASS",
       "rule_source": "Challenge problem statement, requirement D (Master PN, Gate PN and timing validation)",
       "readings_tested": 1,
@@ -497,16 +520,16 @@
       "explanation": "No departure notice was found in the recordings.",
       "observed_value": null,
       "expected_value": null,
-      "transaction_id": "T-REC-1ce15d4e3d914693.s0.e1",
+      "transaction_id": "T-REC-7f4d283c5d1d4659.s0.e1",
       "evidence_segment_ids": [
-        "REC-1ce15d4e3d914693.s0"
+        "REC-7f4d283c5d1d4659.s0"
       ],
       "timestamp_range": {
         "start_sec": -125.015,
         "end_sec": -116.109
       },
       "requires_human_review": false,
-      "configurable_rule_ref": "demo-nilc-1.1.0#R19",
+      "configurable_rule_ref": "demo-nilc-1.2.0#R19",
       "engine_result": "MISSING_INFORMATION",
       "rule_source": "Challenge problem statement, requirement G (departure or passage notification)",
       "readings_tested": 1,
@@ -525,11 +548,11 @@
       "explanation": "Every message is tied to this movement.",
       "observed_value": null,
       "expected_value": null,
-      "transaction_id": "T-REC-1ce15d4e3d914693.s0.e1",
+      "transaction_id": "T-REC-7f4d283c5d1d4659.s0.e1",
       "evidence_segment_ids": [],
       "timestamp_range": null,
       "requires_human_review": false,
-      "configurable_rule_ref": "demo-nilc-1.1.0#R20",
+      "configurable_rule_ref": "demo-nilc-1.2.0#R20",
       "engine_result": "PASS",
       "rule_source": "Challenge problem statement, requirement E (multiple trains and gates)",
       "readings_tested": 1,
@@ -540,7 +563,7 @@
   ],
   "evidence_timeline": [
     {
-      "node_id": "N-T-REC-1ce15d4e3d914693.s0.e1-R07",
+      "node_id": "N-T-REC-7f4d283c5d1d4659.s0.e1-R07",
       "stage": "RULE",
       "label": "R07 Master PN is repeated back correctly",
       "detail": "Master PN 63 repeated as 33",
@@ -548,12 +571,12 @@
       "end_sec": -116.109,
       "status": "DEVIATION",
       "linked_ids": [
-        "REC-1ce15d4e3d914693.s0",
-        "REC-1ce15d4e3d914693.s1"
+        "REC-7f4d283c5d1d4659.s0",
+        "REC-7f4d283c5d1d4659.s1"
       ]
     },
     {
-      "node_id": "N-T-REC-1ce15d4e3d914693.s0.e1-R19",
+      "node_id": "N-T-REC-7f4d283c5d1d4659.s0.e1-R19",
       "stage": "RULE",
       "label": "R19 Station Master notifies departure or passage of the train",
       "detail": "No departure notice was found in the recordings.",
@@ -561,11 +584,11 @@
       "end_sec": -116.109,
       "status": "UNCERTAIN",
       "linked_ids": [
-        "REC-1ce15d4e3d914693.s0"
+        "REC-7f4d283c5d1d4659.s0"
       ]
     },
     {
-      "node_id": "N-REC-d3fd72fbfa1a4321.s0.e1",
+      "node_id": "N-REC-845371fa936a4bdf.s0.e1",
       "stage": "EVENT",
       "label": "Gate Closed",
       "detail": "gate 41, pn 78",
@@ -573,7 +596,7 @@
       "end_sec": 6.323,
       "status": "NORMAL",
       "linked_ids": [
-        "REC-d3fd72fbfa1a4321.s0"
+        "REC-845371fa936a4bdf.s0"
       ]
     }
   ],

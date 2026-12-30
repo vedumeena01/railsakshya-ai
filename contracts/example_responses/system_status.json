@@ -1,8 +1,8 @@
 {
   "backend_reachable": true,
-  "api_version": "1.0.0",
+  "api_version": "1.1.1",
   "mode": "LIVE_API_MODE",
-  "rule_pack_version": "demo-nilc-1.1.0",
+  "rule_pack_version": "demo-nilc-1.2.0",
   "services": [
     {
       "name": "Analysis worker",
@@ -37,13 +37,13 @@
     {
       "name": "Rule engine",
       "status": "HEALTHY",
-      "detail": "2 demonstration rule pack(s) loaded; none approved by a railway authority",
+      "detail": "3 demonstration rule pack(s) loaded; none approved by a railway authority",
       "latency_ms": null
     },
     {
       "name": "Audit log",
       "status": "HEALTHY",
-      "detail": "58 entries, chain intact",
+      "detail": "88 entries, chain intact",
       "latency_ms": null
     }
   ],
@@ -64,5 +64,6 @@
     }
   ],
   "recent_errors": [],
-  "checked_at": "2026-12-29T21:50:38Z"
+  "checked_at": "2026-12-30T15:54:39Z",
+  "signed_in": null
 }

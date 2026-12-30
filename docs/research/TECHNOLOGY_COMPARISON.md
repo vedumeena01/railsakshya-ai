@@ -44,9 +44,9 @@ Voices only separate two unnamed speakers. The role comes from the messages. No 
 
 | Option | For | Against | Decision |
 |---|---|---|---|
-| Best transcript, always right or wrong | Simple | Accused 90 of 98 fully correct synthetic calls (`baseline.json`) | Baseline only |
-| Best transcript, with our "unclear" outcome | Simpler than all readings | Settled 15 of 216 cases, 14 right | Baseline only |
-| Rules on every plausible reading | Settled 31 of 216, 30 right; accused 0 of the 98 correct calls, and knows which value to ask about | 185 of 216 cases go to a person | **Used** |
+| Best transcript, always right or wrong | Simple | Accused 64 of 69 fully correct synthetic calls (`baseline.json`); 90 of 98 with the first engine (`baseline_engine_1.0.json`) | Baseline only |
+| Best transcript, with our "unclear" outcome | Simpler than all readings | First engine: settled 15 of 216 cases, 14 right | Baseline only |
+| Rules on every plausible reading | First engine: settled 31 of 216, 30 right; accused 0 of the 98 correct calls. Engine 1.1.0 on new calls: 7 of 72, 6 right; 0 of 69. It knows which value to ask about | Most cases go to a person | **Used** |
 | A trained model for the verdict | None without real labelled cases | Cannot be explained | Not used |
 
 ## Storage and interface

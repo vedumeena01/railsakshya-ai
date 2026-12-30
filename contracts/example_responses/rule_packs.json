@@ -1,8 +1,8 @@
 {
-  "active_version": "demo-nilc-1.1.0",
+  "active_version": "demo-nilc-1.2.0",
   "rule_packs": [
     {
-      "version": "demo-nilc-1.1.0",
+      "version": "demo-nilc-1.2.0",
       "label": "Demonstration pack for non-interlocked level crossing calls",
       "approval_status": "DRAFT_PENDING_RAILWAY_APPROVAL",
       "pn_interval_target_sec": 120.0,
@@ -36,6 +36,24 @@
       ],
       "effective_from": "2026-01-01",
       "effective_to": "2026-11-13"
+    },
+    {
+      "version": "demo-nilc-1.1.0",
+      "label": "Demonstration pack for non-interlocked level crossing calls",
+      "approval_status": "DRAFT_PENDING_RAILWAY_APPROVAL",
+      "pn_interval_target_sec": 120.0,
+      "pn_interval_tolerance_sec": 10.0,
+      "departure_notice_mode": "ASSURANCE_ONLY_NO_AUTO_VIOLATION",
+      "enabled_scenarios": [
+        "NORMALLY_OPEN_CLOSURE",
+        "PREVIOUS_TRAIN_NOT_PASSED",
+        "TRAIN_MOVEMENT_CANCELLED",
+        "NORMALLY_CLOSED_CONFIRMATION",
+        "RECLOSURE_AFTER_OPENING",
+        "PERMISSION_TO_OPEN"
+      ],
+      "effective_from": "2026-11-14",
+      "effective_to": null
     }
   ]
 }

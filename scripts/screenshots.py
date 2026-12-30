@@ -30,7 +30,7 @@ async def run(url: str, out: Path) -> None:
     pick = {j["filename"]: j["job_id"] for j in jobs}
     shots = [  # name, recording, page
         ("overview", None, "Overview"), ("transcript", "S4101-00016-c0.wav", "Transcript"), ("structured", "S4101-00016-c0.wav", "Extracted Info"),
-        ("rules", "S4101-00016-c0.wav", "Compliance Rules"), ("review", "S4101-00010-c1.wav", "Human Review"), ("timeline", "S4101-00016-c0.wav", "Evidence Timeline"),
+        ("rules", "S4101-00016-c0.wav", "Compliance Rules"), ("review", "D5001-00016-c1.wav", "Human Review"), ("timeline", "S4101-00016-c0.wav", "Evidence Timeline"),
         ("report", "S4101-00016-c0.wav", "Report Export"), ("status", None, "System Status"), ("audio", "S4101-00016-c0.wav", "Audio Analysis"),
     ]  # fmt: skip
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
