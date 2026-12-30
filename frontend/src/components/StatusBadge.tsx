@@ -4,7 +4,7 @@ import {
   HelpCircle,
   XCircle,
 } from 'lucide-react';
-import type { RuleStatus, Verdict } from '../types/api';
+import type { RuleEvaluation, RuleStatus, Verdict } from '../types/api';
 import { ruleStatusLabel, verdictLabel } from '../utils/format';
 
 export function VerdictBadge({ verdict, compact = false }: { verdict: Verdict; compact?: boolean }) {
@@ -64,8 +64,11 @@ export function RuleStatusBadge({ status }: { status: RuleStatus }) {
 export function ConfidencePill({ value }: { value: number | null | undefined }) {
   if (value === null || value === undefined) {
     return (
-      <span className="inline-flex items-center rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-[11px] text-ink-muted">
-        N/A
+      <span
+        className="inline-flex items-center rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-[11px] text-ink-muted"
+        title="No confidence value is available, and none is made up"
+      >
+        not given
       </span>
     );
   }
@@ -83,6 +86,23 @@ export function ConfidencePill({ value }: { value: number | null | undefined }) 
       title={`Estimated confidence: ${pct}%`}
     >
       {pct}%
+    </span>
+  );
+}
+
+/** What a rule result rests on: how many plausible readings of the audio were tested, and how many failed the rule. */
+export function ReadingsPill({ rule }: { rule: RuleEvaluation }) {
+  const tested = rule.readings_tested ?? 0;
+  if (rule.confidence !== null && rule.confidence !== undefined) return <ConfidencePill value={rule.confidence} />;
+  if (tested < 1 || rule.status === 'NOT_APPLICABLE') return null;
+  const failing = rule.readings_failing ?? 0;
+  const text =
+    failing === 0 || failing === tested
+      ? tested === 1 ? '1 reading tested' : `all ${tested} readings agree`
+      : `${failing} of ${tested} readings fail`;
+  return (
+    <span className="rounded bg-surface-subtle px-1.5 py-0.5 text-[11px] text-ink-secondary" title="Every plausible reading of the audio is tested. A deviation is reported only when all of them fail.">
+      {text}
     </span>
   );
 }

@@ -4,7 +4,7 @@ info:
   title: RailSakshya AI
   description: Decision support for authorised reviewers. Not a safety clearance and not an instruction to move a train or operate a gate. Judged
     against a DEMONSTRATION rule pack that no railway authority has approved.
-  version: 1.0.0
+  version: 1.1.0
 paths:
   /api/v1/health:
     get:
@@ -505,6 +505,7 @@ paths:
                 $ref: '#/components/schemas/HTTPValidationError'
     post:
       summary: Add Review
+      description: With a named access token, the review carries that name, whatever name was sent.
       operationId: add_review_api_v1_jobs__job_id__reviews_post
       parameters:
       - name: job_id
@@ -2187,6 +2188,26 @@ components:
       - status
       - detail
       title: ServiceState
+    SignedIn:
+      properties:
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        role:
+          type: string
+          enum:
+          - viewer
+          - reviewer
+          - admin
+          title: Role
+      type: object
+      required:
+      - name
+      - role
+      title: SignedIn
+      description: 'Added: the holder of the access token. Reviews carry this name.'
     Span:
       properties:
         start_sec:
@@ -2276,6 +2297,10 @@ components:
         checked_at:
           type: string
           title: Checked At
+        signed_in:
+          anyOf:
+          - $ref: '#/components/schemas/SignedIn'
+          - type: 'null'
       type: object
       required:
       - api_version

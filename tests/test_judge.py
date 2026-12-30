@@ -192,6 +192,14 @@ def test_gates_with_letters_are_different_gates(language: str, a: str, b: str) -
     assert result(ring(usual(language, i.replace(plain, a)), language)) == V
 
 
+def test_a_read_back_with_a_pause_is_one_message() -> None:
+    calls = usual("en")
+    calls[0][1][1:] = [("S2", "okay sir train number 12728 up"), ("S2", "your private number 47 noted")]
+    assert result(ring(calls)) == C
+    calls[0][1][1:] = [("S2", "okay sir train number 12728 up"), ("S2", "your private number 74 noted")]
+    assert result(ring(calls)) != C
+
+
 @pytest.mark.parametrize("words", ["okay sir train number 12728 up your private number 47 written down", "okay sir train number 12728 up your private number 47 noted down"])
 def test_down_is_not_always_a_direction(words: str) -> None:
     assert result(ring(usual("en", reply=words))) == C

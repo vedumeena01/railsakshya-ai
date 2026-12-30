@@ -10,13 +10,13 @@ export type RuntimeMode = 'DEMO_MODE' | 'LIVE_API_MODE';
 const envMode = import.meta.env.VITE_APP_MODE as string | undefined;
 
 export const DEFAULT_RUNTIME_MODE: RuntimeMode =
-  envMode === 'LIVE_API_MODE' ? 'LIVE_API_MODE' : 'DEMO_MODE';
+  envMode === 'DEMO_MODE' ? 'DEMO_MODE' : 'LIVE_API_MODE';
 
 export const API_BASE_URL: string =
   (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/+$/, '') ||
-  'http://localhost:8000/api/v1';
+  'http://127.0.0.1:8010/api/v1';
 
 export const ALLOWED_AUDIO_EXTENSIONS = ['.wav', '.mp3', '.flac', '.ogg', '.m4a'] as const;
 export const MAX_AUDIO_SIZE_BYTES = 50 * 1024 * 1024; // 50 MB (proposed contract limit)
-export const RULE_PACK_DEFAULT_VERSION = 'scor-default-0.1.0-draft';
-export const APP_VERSION = '1.0.0-v1';
+export const RULE_PACK_DEFAULT_VERSION = 'demo-page-0.1.0-draft';
+export const APP_VERSION = '1.1.0';

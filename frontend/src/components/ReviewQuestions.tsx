@@ -6,19 +6,22 @@ import { formatTime, verdictLabel } from '../utils/format';
 interface ReviewQuestionsProps {
   analysis: AnalysisResult;
   onSubmitReview: (jobId: string, payload: ReviewCreateRequest) => Promise<void>;
+  signedInName?: string | null;
 }
 
 const BUTTON = 'rounded-md border border-border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-teal-600 disabled:opacity-50';
 
 /** The engine names the one doubt that decides each rule. The reviewer hears that clip and answers it. */
-export function ReviewQuestions({ analysis, onSubmitReview }: ReviewQuestionsProps) {
-  const [name, setName] = useState('');
+export function ReviewQuestions({ analysis, onSubmitReview, signedInName }: ReviewQuestionsProps) {
+  const [typedName, setName] = useState('');
+  const name = signedInName ?? typedName;
   const [typed, setTyped] = useState<Record<string, string>>({});
   const [spoken, setSpoken] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
   const stopAt = useRef(0);
+  const loaded = useRef('');
 
   const rules = analysis.reviewed?.rule_evaluations ?? analysis.rule_evaluations;
   const grouped = new Map<string, { question: ReviewQuestion; rules: string[] }>();
@@ -35,10 +38,18 @@ export function ReviewQuestions({ analysis, onSubmitReview }: ReviewQuestionsPro
   const play = async (q: ReviewQuestion) => {
     const player = audio.current;
     if (!player) return;
-    const url = liveApiClient.getAudioUrl(q.recording_id);
-    if (player.src !== url) {
-      player.src = url;
-      await new Promise((done) => player.addEventListener('loadedmetadata', done, { once: true }));
+    try {
+      if (loaded.current !== q.recording_id) {
+        player.src = await liveApiClient.loadAudio(q.recording_id);
+        await new Promise((done, failed) => {
+          player.addEventListener('loadedmetadata', done, { once: true });
+          player.addEventListener('error', failed, { once: true });
+        });
+        loaded.current = q.recording_id;
+      }
+    } catch {
+      setError('The recording could not be played.');
+      return;
     }
     player.currentTime = q.start_sec;
     stopAt.current = q.end_sec;
@@ -78,7 +89,7 @@ export function ReviewQuestions({ analysis, onSubmitReview }: ReviewQuestionsPro
       {open.length > 0 && (
         <label className="mt-3 block text-xs font-medium text-ink-secondary">
           Your name
-          <input value={name} onChange={(e) => setName(e.target.value)} className="ml-2 rounded-md border border-border-hairline bg-surface px-2.5 py-1.5 text-xs text-ink" />
+          <input value={name} readOnly={Boolean(signedInName)} onChange={(e) => setName(e.target.value)} className="ml-2 rounded-md border border-border-hairline bg-surface px-2.5 py-1.5 text-xs text-ink" />
         </label>
       )}
       {error && <p role="alert" className="mt-2 text-xs font-medium text-status-fail-text">{error}</p>}

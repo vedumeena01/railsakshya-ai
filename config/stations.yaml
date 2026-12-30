@@ -5,7 +5,10 @@
 # STN:
 #   gates: ["14", "22", "31A"]
 #   pn_digits: [2]         # how long a private number is here; [2, 3] allows both
+#   language: te           # spoken when the uploader chooses nothing: te, hi or en. Without it the system
+#                          # listens for Telugu or Hindi, and is right for about nine of ten recordings
 #   line_gate: null        # set only when this logger channel is wired to exactly one gate
 stations:
   DEMO:
-    gates: ["27", "39", "41", "46", "48", "52", "58", "66", "71", "80", "86", "88", "91"]
+    language: te
+    gates: ["27", "33", "39", "41", "46", "48", "52", "58", "66", "71", "80", "86", "88", "91", "93"]

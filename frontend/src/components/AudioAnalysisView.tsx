@@ -204,12 +204,13 @@ export function AudioAnalysisView({
         }
       />
 
-      {/* Upload & Validation Panel */}
+      {/* Upload & Validation Panel. Live mode has its own form with station and time: LiveUpload */}
+      {mode === 'DEMO_MODE' && (
       <section className="rounded-lg border border-border-hairline bg-surface p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-semibold text-ink">
-              Upload Recording for Analysis ({mode === 'DEMO_MODE' ? 'Local Demo Inspection' : 'Live Backend Upload'})
+              Upload Recording for Analysis (Local Demo Inspection)
             </h3>
             <p className="text-xs text-ink-muted">
               Accepted: {ALLOWED_AUDIO_EXTENSIONS.join(', ')} (max {formatBytes(MAX_AUDIO_SIZE_BYTES)}).
@@ -320,13 +321,12 @@ export function AudioAnalysisView({
           <div className="mt-3 flex items-center gap-2 rounded-md border border-status-pass-border bg-status-pass-bg px-3 py-2 text-xs text-status-pass-text">
             <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>
-              {mode === 'DEMO_MODE'
-                ? 'Loaded locally for waveform inspection (no real AI transcription ran in DEMO_MODE).'
-                : 'Recording queued and processed via backend API.'}
+              Loaded locally for waveform inspection (no real AI transcription ran in DEMO_MODE).
             </span>
           </div>
         )}
       </section>
+      )}
     </div>
   );
 }

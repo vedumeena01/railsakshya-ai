@@ -17,6 +17,7 @@ from .rules import Coverage, RulePack, evaluate, identify_scenario, pack_for
 from .schema import ACT_ROLE, HEARD_AS_SHOWN, HUMAN_TRANSCRIPT, NO_DANGER, NOTHING_NEW, Act, Analysis, Event, Outcome, Reading, RecordingInfo, Role, Segment, Slot, Transaction
 
 MIN_WORDS = 4  # a message this long without a recognised meaning may be the one that seems to be missing
+ONE_BREATH_S = 1.5  # a longer pause may be a new message
 
 
 class Correction(BaseModel):
@@ -82,6 +83,21 @@ def retype(events: list[Event], segments: list[Segment], recordings: Sequence[Re
                 out.append(e)
         renewed.append(s)
     return sorted(out, key=lambda e: (e.recording_id, e.start)), renewed
+
+
+def _one_breath(events: list[Event], segments: Sequence[Segment]) -> None:
+    """"Okay sir, train 12345" (pause) "your private number 47 noted" is one read-back in two passages. The
+    second half says plainly what it is, so the first half is not a guess any more."""
+    told = {s.id: s for s in segments}
+    sure = [e for e in events if e.act is Act.READBACK and e.act_certain]
+    for e in events:
+        if e.act is Act.READBACK and not e.act_certain and "train" in e.slots:
+            a = told[e.segment_id]
+            for other in sure:
+                b = told[other.segment_id]
+                if a.recording_id == b.recording_id and a.speaker == b.speaker and 0 <= b.start - a.end <= ONE_BREATH_S and "train" not in other.slots:
+                    e.act_certain = True
+                    e.notes.append(f"the read-back continues in {b.id}")
 
 
 def in_force(corrections: Sequence[Correction]) -> list[Correction]:
@@ -229,6 +245,7 @@ def analyse_segments(segments: list[Segment], recordings: Sequence[RecordingInfo
                 for s in e.slots.values():
                     s.readings = [s.readings[0].model_copy(update={"weight": 1.0})]
         events += found
+    _one_breath(events, segments)
     for rec in recordings:  # speaker labels are local to a recording, so roles are too
         assign_roles([s for s in segments if s.recording_id == rec.id], [e for e in events if e.recording_id == rec.id])
     transactions, unlinked = evaluate_events(events, segments, recordings, packs, cfg, covered_until, corrections)

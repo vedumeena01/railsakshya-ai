@@ -2,7 +2,7 @@ import { Download, FileSpreadsheet, Printer } from 'lucide-react';
 import type { AnalysisResult } from '../types/api';
 import { buildReportJson, buildRulesCsv, triggerDownload } from '../utils/export';
 import {
-  formatConfidence,
+  evidenceLabel,
   formatDateTime,
   formatTime,
   ruleStatusLabel,
@@ -90,8 +90,8 @@ export function ReportExportView({ analysis }: ReportExportViewProps) {
           <div className="text-right">
             <VerdictBadge verdict={analysis.overall_verdict} />
             <div className="mt-1 text-xs text-ink-secondary">
-              Review: <strong>{analysis.review_status.replace(/_/g, ' ')}</strong> · Confidence:{' '}
-              <span className="font-mono">{formatConfidence(analysis.overall_confidence)}</span>
+              Review: <strong>{analysis.review_status.replace(/_/g, ' ')}</strong> · Evidence:{' '}
+              <span className="font-mono">{evidenceLabel(analysis.overall_confidence, analysis.confidence_level)}</span>
             </div>
           </div>
         </div>

@@ -147,7 +147,11 @@ def test_env_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     assert os.environ.pop("RS_TEST_A") == "one" and "RS_TEST_B" not in os.environ and os.environ["RS_TEST_C"] == "shell"
 
 
-@pytest.mark.parametrize("raw", ["viewer:short", "king:" + "a" * 20, "a" * 30])
+@pytest.mark.parametrize("raw", ["viewer:short", "king:" + "a" * 20, "a" * 30, "admin:A:" + "a" * 20, "admin:A. Rao:x:" + "a" * 20])
 def test_weak_or_unknown_tokens_are_refused(raw: str) -> None:
     with pytest.raises(ConfigError):
         _tokens(raw)
+
+
+def test_a_token_can_carry_a_name() -> None:
+    assert _tokens(f"reviewer:A. Rao:{'r' * 16}, viewer:{'v' * 16}") == ({"r" * 16: "reviewer", "v" * 16: "viewer"}, {"r" * 16: "A. Rao"})

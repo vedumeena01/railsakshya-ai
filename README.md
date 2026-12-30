@@ -50,7 +50,7 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 powershell -ExecutionPolicy Bypass -File scripts\start.ps1 -Demo
 ```
 
-This opens `http://127.0.0.1:8010` and analyses the 13 synthetic calls in [`samples/`](samples). No account or API key is needed. Every setting is listed in [`.env.example`](.env.example).
+This opens `http://127.0.0.1:8010` and analyses the 17 synthetic calls in [`samples/`](samples). No account or API key is needed. Every setting is listed in [`.env.example`](.env.example).
 
 <div align="center">
 
@@ -140,7 +140,7 @@ webapp/         built copy of the page, served by the backend
 config/         dated rule packs and station settings
 contracts/      API contract, OpenAPI files, example responses
 datasets/       generator and validator for the synthetic calls
-samples/        13 synthetic calls for the demo
+samples/        17 synthetic calls for the demo
 benchmarks/     benchmark programs and every measured result
 tests/          Python tests
 scripts/        setup, start, demo, model download

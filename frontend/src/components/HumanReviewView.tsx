@@ -12,6 +12,7 @@ import { VerdictBadge } from './StatusBadge';
 interface HumanReviewViewProps {
   analysis: AnalysisResult;
   onSubmitReview: (jobId: string, payload: ReviewCreateRequest) => Promise<void>;
+  signedInName?: string | null;
 }
 
 const DECISIONS: Array<{ value: ReviewDecision; label: string; help: string }> = [
@@ -37,10 +38,11 @@ const DECISIONS: Array<{ value: ReviewDecision; label: string; help: string }> =
   },
 ];
 
-export function HumanReviewView({ analysis, onSubmitReview }: HumanReviewViewProps) {
+export function HumanReviewView({ analysis, onSubmitReview, signedInName }: HumanReviewViewProps) {
   const firstTx = analysis.transactions[0];
   const [decision, setDecision] = useState<ReviewDecision>('ACCEPT_AI');
-  const [reviewerName, setReviewerName] = useState('');
+  const [typedName, setReviewerName] = useState('');
+  const reviewerName = signedInName ?? typedName;
   const [reviewerRole, setReviewerRole] = useState('Safety Inspector (Offline Audit)');
   const [comment, setComment] = useState('');
   const [fieldName, setFieldName] = useState(firstTx?.fields[0]?.field_name ?? 'master_pn');
@@ -227,6 +229,7 @@ export function HumanReviewView({ analysis, onSubmitReview }: HumanReviewViewPro
               <input
                 type="text"
                 value={reviewerName}
+                readOnly={Boolean(signedInName)}
                 onChange={(e) => setReviewerName(e.target.value)}
                 placeholder="e.g. A. Verma (Demo Reviewer)"
                 className="w-full rounded-md border border-border-hairline bg-surface px-3 py-2 text-xs text-ink"

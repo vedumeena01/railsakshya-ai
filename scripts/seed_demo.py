@@ -29,7 +29,7 @@ def main() -> int:
         ids = []
         for call in s["calls"]:
             at = datetime.fromisoformat(s["starts_at"]) + timedelta(seconds=call["offset_s"])
-            form = {"station_code": "DEMO", "recorded_at": at.isoformat(), "language_hint": "auto", "data_origin": "SYNTHETIC_DEMO"}
+            form = {"station_code": "DEMO", "recorded_at": at.isoformat(), "language_hint": "auto" if s["language"] == "te" else s["language"], "data_origin": "SYNTHETIC_DEMO"}
             with (SAMPLES / call["file"]).open("rb") as f:
                 r = api.post("/recordings", files={"file": (call["file"], f)}, data=form)
             if r.status_code == 409:
@@ -44,10 +44,15 @@ def main() -> int:
             while api.get(f"/jobs/{j}").json()["status"] in ("queued", "processing"):
                 time.sleep(0.5)
     for s, ids in jobs:
-        got = [r.json()["overall_verdict"] if (r := api.get(f"/jobs/{j}/analysis")).status_code == 200 else "FAILED" for j in ids]
-        say = {"COMPLIANT": "compliant", "POTENTIAL_DEVIATION": "potential deviation", "REVIEW_REQUIRED": "review", "PROCESSING_FAILED": "failed"}
-        note = "" if s["designed_outcome"] in got else f" (designed: {say[s['designed_outcome']]})"
-        print(f"{s['about']:<55} {', '.join(say[g] for g in dict.fromkeys(got))}{note}")
+        found = [r.json() if (r := api.get(f"/jobs/{j}/analysis")).status_code == 200 else {"overall_verdict": "FAILED", "rule_evaluations": []} for j in ids]
+        got = [a["overall_verdict"] for a in found]
+        say = {"COMPLIANT": "compliant", "POTENTIAL_DEVIATION": "potential deviation", "REVIEW_REQUIRED": "review", "PROCESSING_FAILED": "failed", "FAILED": "failed"}
+        print(f"{s['about']:<72} {', '.join(say[g] for g in dict.fromkeys(got))}")
+        asked = next((r["question"]["prompt"] for a in found for r in a["rule_evaluations"] if r["requires_human_review"] and r.get("question")), None)
+        if s["designed_outcome"] not in got:
+            print(f"    The call was made as a {say[s['designed_outcome']]}. The machine is not sure enough and asks a person" + (f": {asked}" if asked else "."))
+        if s.get("needs_coverage"):
+            print("    A missing message counts only after somebody confirms that every call was supplied: Audio Analysis, 'Have all calls of a station been supplied?'")
     return 0
 
 

@@ -34,6 +34,16 @@ export class ApiClientError extends Error {
   }
 }
 
+/** Access token, needed only when the backend was set up for several people. Kept for this browser tab. */
+const TOKEN_KEY = 'railsakshya-token';
+export const getToken = () => sessionStorage.getItem(TOKEN_KEY);
+export const setToken = (token: string | null) =>
+  token ? sessionStorage.setItem(TOKEN_KEY, token) : sessionStorage.removeItem(TOKEN_KEY);
+const authorization = (): Record<string, string> => {
+  const token = getToken();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+};
+
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
   const url = `${API_BASE_URL}${path}`;
   let response: Response;
@@ -42,6 +52,7 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
       ...init,
       headers: {
         Accept: 'application/json',
+        ...authorization(),
         ...(init?.headers ?? {}),
       },
     });
@@ -110,6 +121,20 @@ export const liveApiClient = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     }),
+  declareCoverage: (station: string, body: { complete_until: string; declared_by: string }) =>
+    requestJson<{ station_code: string }>(`/stations/${encodeURIComponent(station)}/coverage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+  /** An audio element cannot send a token, so with a token the recording is fetched first. */
+  loadAudio: async (recordingId: string): Promise<string> => {
+    const url = liveApiClient.getAudioUrl(recordingId);
+    if (!getToken()) return url;
+    const response = await fetch(url, { headers: authorization() });
+    if (!response.ok) throw new Error('The recording could not be loaded.');
+    return URL.createObjectURL(await response.blob());
+  },
   getAudioUrl: (recordingId: string) =>
     `${API_BASE_URL}/recordings/${encodeURIComponent(recordingId)}/audio`,
 };

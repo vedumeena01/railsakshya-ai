@@ -26,7 +26,7 @@ import {
   INITIAL_DEMO_ANALYSES,
   toJobSummary,
 } from './mocks/scenarios';
-import { liveApiClient } from './services/apiClient';
+import { ApiClientError, getToken, liveApiClient, setToken } from './services/apiClient';
 import type {
   AnalysisJobSummary,
   AnalysisResult,
@@ -45,6 +45,7 @@ import { LiveUpload } from './components/LiveUpload';
 import { OverviewView } from './components/OverviewView';
 import { ReportExportView } from './components/ReportExportView';
 import { ReviewQuestions } from './components/ReviewQuestions';
+import { SignIn } from './components/SignIn';
 import { StructuredInfoPanel } from './components/StructuredInfoPanel';
 import { SystemStatusView } from './components/SystemStatusView';
 import { TranscriptPanel } from './components/TranscriptPanel';
@@ -90,6 +91,8 @@ export function App() {
   const [liveStatus, setLiveStatus] = useState<SystemStatus | null>(null);
   const [liveRulePack, setLiveRulePack] = useState<RulePack | null>(null);
   const [liveError, setLiveError] = useState<string | null>(null);
+  const [needsSignIn, setNeedsSignIn] = useState(false);
+  const [fetchedAudio, setFetchedAudio] = useState<{ recordingId: string; url: string } | null>(null);
 
   const [selectedJobId, setSelectedJobId] = useState<string>('DEMO-JOB-008');
   const [seekRequest, setSeekRequest] = useState<{ timeSec: number; nonce: number } | null>(null);
@@ -107,6 +110,7 @@ export function App() {
 
   const loadLiveData = useCallback(async () => {
     setLiveError(null);
+    setNeedsSignIn(false);
     try {
       const [statusResp, summaryResp, jobsResp, ruleResp] = await Promise.all([
         liveApiClient.getSystemStatus(),
@@ -126,9 +130,17 @@ export function App() {
       setLiveSummary(null);
       setLiveJobs([]);
       setLiveSelectedAnalysis(null);
+      setNeedsSignIn(err instanceof ApiClientError && err.status === 401);
       setLiveError(err instanceof Error ? err.message : 'Backend request failed.');
     }
   }, [selectedJobId]);
+
+  const handleSignIn = (token: string | null) => {
+    setToken(token);
+    setLiveSelectedAnalysis(null);
+    void loadLiveData();
+  };
+  const signedInName = mode === 'LIVE_API_MODE' ? (liveStatus?.signed_in?.name ?? null) : null;
 
   useEffect(() => {
     if (mode === 'LIVE_API_MODE') {
@@ -165,13 +177,31 @@ export function App() {
       ? demoAnalyses.find((a) => a.job_id === selectedJobId) ?? demoAnalyses[0] ?? null
       : liveSelectedAnalysis;
 
+  const liveRecordingId = mode === 'LIVE_API_MODE' ? (liveSelectedAnalysis?.recording.recording_id ?? null) : null;
+  useEffect(() => {
+    if (!liveRecordingId || !getToken()) return;
+    let url = '';
+    let stopped = false;
+    void liveApiClient.loadAudio(liveRecordingId).then(
+      (found) => {
+        url = found;
+        if (stopped) URL.revokeObjectURL(found);
+        else setFetchedAudio({ recordingId: liveRecordingId, url: found });
+      },
+      () => setFetchedAudio(null),
+    );
+    return () => {
+      stopped = true;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [liveRecordingId]);
+
   const audioSource = useMemo<{ source: Blob | string | null; isPlaceholder: boolean }>(() => {
     if (!selectedAnalysis) return { source: null, isPlaceholder: false };
     if (mode === 'LIVE_API_MODE') {
-      return {
-        source: liveApiClient.getAudioUrl(selectedAnalysis.recording.recording_id),
-        isPlaceholder: false,
-      };
+      const id = selectedAnalysis.recording.recording_id;
+      if (!getToken()) return { source: liveApiClient.getAudioUrl(id), isPlaceholder: false };
+      return { source: fetchedAudio?.recordingId === id ? fetchedAudio.url : null, isPlaceholder: false };
     }
     const uploaded = localAudioBlobs[selectedAnalysis.recording.recording_id];
     if (uploaded) {
@@ -189,7 +219,7 @@ export function App() {
       selectedAnalysis.audio_metrics?.noise_level ?? 'LOW',
     );
     return { source: wav, isPlaceholder: true };
-  }, [mode, selectedAnalysis, localAudioBlobs]);
+  }, [mode, selectedAnalysis, localAudioBlobs, fetchedAudio]);
 
   const handleSeek = (sec: number) => {
     setSeekRequest({ timeSec: sec, nonce: Date.now() });
@@ -212,41 +242,6 @@ export function App() {
       stageLabel: 'Validating audio container & SHA-256 checksum...',
       error: null,
     });
-
-    if (mode === 'LIVE_API_MODE') {
-      try {
-        const fd = new FormData();
-        fd.append('file', file);
-        fd.append('language_hint', languageHint);
-        const rec = await liveApiClient.uploadRecording(fd);
-        setProcessingState({
-          active: true,
-          progressPct: 55,
-          stageLabel: 'Queueing analysis job on backend...',
-          error: null,
-        });
-        const job = await liveApiClient.createJob({
-          recording_id: rec.recording_id,
-          language_hint: languageHint,
-        });
-        setSelectedJobId(job.job_id);
-        await loadLiveData();
-        setProcessingState({
-          active: false,
-          progressPct: 100,
-          stageLabel: 'Queued successfully',
-          error: null,
-        });
-      } catch (err) {
-        setProcessingState({
-          active: false,
-          progressPct: 0,
-          stageLabel: '',
-          error: err instanceof Error ? err.message : 'Upload failed on live backend.',
-        });
-      }
-      return;
-    }
 
     // DEMO_MODE: honest local inspection (NO fake ASR transcript invented)
     await new Promise((r) => setTimeout(r, 250));
@@ -286,7 +281,7 @@ export function App() {
       },
       rule_pack_version: DEMO_RULE_PACK.version,
       overall_verdict: 'REVIEW_REQUIRED',
-      overall_confidence: 0,
+      overall_confidence: null,
       confidence_level: 'LOW',
       model_provenance: {
         asr_provider: 'NONE (DEMO_MODE)',
@@ -304,7 +299,7 @@ export function App() {
           category: 'EVIDENCE_QUALITY',
           status: 'INSUFFICIENT_EVIDENCE',
           severity: 'INFO',
-          confidence: 0,
+          confidence: null,
           confidence_level: 'LOW',
           explanation:
             'File validated and loaded for local audio waveform playback. Real transcription requires LIVE_API_MODE backend.',
@@ -508,6 +503,14 @@ export function App() {
           </div>
 
           <div className="flex items-center gap-2">
+            {mode === 'LIVE_API_MODE' && liveStatus?.signed_in && (
+              <span className="text-[11px] text-ink-secondary">
+                {liveStatus.signed_in.name ?? 'Signed in'} ({liveStatus.signed_in.role}){' '}
+                <button type="button" className="underline" onClick={() => handleSignIn(null)}>
+                  Sign out
+                </button>
+              </span>
+            )}
             <button
               type="button"
               onClick={() =>
@@ -556,6 +559,8 @@ export function App() {
 
         {/* Content */}
         <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 lg:p-6 space-y-5">
+          {mode === 'LIVE_API_MODE' && needsSignIn && <SignIn onSignIn={handleSignIn} />}
+
           {/* Job Selector Strip on Inspection Views */}
           {isInspectionView && (
             <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border-hairline bg-surface px-4 py-3">
@@ -612,11 +617,11 @@ export function App() {
           )}
 
           {activeView === 'audio' && mode === 'LIVE_API_MODE' && (
-            <LiveUpload selectedJobId={activeJobs.length > 0 ? selectedJobId : ''} onFinished={handleLiveFinished} />
+            <LiveUpload selectedJobId={activeJobs.length > 0 ? selectedJobId : ''} onFinished={handleLiveFinished} signedInName={signedInName} />
           )}
 
           {activeView === 'review' && mode === 'LIVE_API_MODE' && selectedAnalysis && (
-            <ReviewQuestions key={selectedAnalysis.job_id} analysis={selectedAnalysis} onSubmitReview={handleSubmitReview} />
+            <ReviewQuestions key={selectedAnalysis.job_id} analysis={selectedAnalysis} onSubmitReview={handleSubmitReview} signedInName={signedInName} />
           )}
 
           {activeView === 'audio' && selectedAnalysis && (
@@ -694,6 +699,7 @@ export function App() {
             <HumanReviewView
               analysis={selectedAnalysis}
               onSubmitReview={handleSubmitReview}
+              signedInName={signedInName}
             />
           )}
 

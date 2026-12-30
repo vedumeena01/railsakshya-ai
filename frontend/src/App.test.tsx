@@ -40,7 +40,7 @@ describe('RailSakshya AI Dashboard', () => {
   it('filters recent jobs by search text and verdict dropdown', () => {
     render(<App />);
     const search = screen.getByPlaceholderText(/Search gate, train, ID/i);
-    fireEvent.change(search, { target: { value: '12704' } });
+    fireEvent.change(search, { target: { value: '99904' } });
     expect(screen.getByText('DEMO-JOB-008')).toBeInTheDocument();
     expect(screen.queryByText('DEMO-JOB-001')).not.toBeInTheDocument();
 

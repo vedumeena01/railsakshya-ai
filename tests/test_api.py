@@ -4,6 +4,7 @@ import csv
 import io
 import json
 import logging
+from dataclasses import replace
 from typing import Any
 
 import pytest
@@ -384,6 +385,18 @@ def test_roles_when_tokens_are_set(tmp_path) -> None:  # type: ignore[no-untyped
 def test_unsafe_configuration_is_refused(tmp_path) -> None:  # type: ignore[no-untyped-def]
     with pytest.raises(ConfigError):
         Settings(data_dir=tmp_path, host="0.0.0.0")
+    with pytest.raises(ConfigError, match="needs a name"):
+        Settings(data_dir=tmp_path, host="0.0.0.0", tokens={"r" * 16: "reviewer"})
+    Settings(data_dir=tmp_path, host="0.0.0.0", tokens={"r" * 16: "reviewer"}, people={"r" * 16: "A. Rao"})
+
+
+def test_a_review_carries_the_name_of_the_token(api: Api) -> None:
+    _, jobs = api.scenario("normal")
+    api.service.settings = replace(api.service.settings, tokens={"r" * 16: "reviewer"}, people={"r" * 16: "A. Rao"})
+    head = {"Authorization": "Bearer " + "r" * 16}
+    body = {"decision": "ACCEPT_AI", "reviewer_name": "Somebody Else", "comment": "heard both calls"}
+    assert api.post(f"/jobs/{jobs[0]}/reviews", json=body, headers=head).json()["reviewer_name"] == "A. Rao"
+    assert api.get("/system/status", headers=head).json()["signed_in"] == {"name": "A. Rao", "role": "reviewer"}
 
 
 def test_transcripts_stay_out_of_logs_and_audit(api: Api, caplog: pytest.LogCaptureFixture) -> None:
@@ -415,6 +428,17 @@ def test_the_same_gate_number_at_two_stations_is_two_gates(api: Api) -> None:
             api.run(f"{station}{i.filename}", station=station, at=i.started_at)
     found = api.get("/dashboard/summary").json()
     assert found["totals"]["gates_monitored"] == 2 and {r["station_code"] for r in found["gate_breakdown"]} == {"AAA", "BBB"}
+
+
+def test_usual_language_of_a_station_is_used_when_none_is_chosen(api: Api) -> None:
+    asked: list[str] = []
+    hear = api.service._transcribe
+    api.service._transcribe = lambda path, info, cfg, language, progress: (asked.append(language), hear(path, info, cfg, language, progress))[1]  # type: ignore[assignment]
+    api.service.stations["TELUGU"] = {"gates": frozenset(), "line_gate": None, "pn_digits": (2,), "language": "te"}
+    api.run("a.wav", station="TELUGU")
+    api.run("b.wav", station="TELUGU", language_hint="hi")
+    api.run("c.wav", station="ELSEWHERE")
+    assert asked == ["te", "hi", "auto"]
 
 
 def test_length_of_private_numbers_is_a_station_setting(api: Api) -> None:

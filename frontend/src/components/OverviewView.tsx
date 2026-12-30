@@ -13,7 +13,7 @@ import {
 import { ArrowRight, Search } from 'lucide-react';
 import type { AnalysisJobSummary, DashboardSummary, Verdict } from '../types/api';
 import {
-  formatConfidence,
+  evidenceLabel,
   formatDateTime,
   formatTime,
   scenarioLabel,
@@ -85,6 +85,8 @@ export function OverviewView({
     },
   ];
 
+  // The same gate number exists at many stations.
+  const gates = summary.gate_breakdown.map((g) => ({ ...g, label: g.station_code ? `${g.station_code} ${g.gate_id}` : g.gate_id }));
   const verdictData = summary.verdict_distribution.map((v) => ({
     ...v,
     label: verdictLabel(v.verdict),
@@ -134,9 +136,9 @@ export function OverviewView({
           </p>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={summary.gate_breakdown} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
+              <BarChart data={gates} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--rs-border)" />
-                <XAxis dataKey="gate_id" tick={{ fontSize: 12, fill: 'var(--rs-ink-muted)' }} />
+                <XAxis dataKey="label" tick={{ fontSize: 12, fill: 'var(--rs-ink-muted)' }} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: 'var(--rs-ink-muted)' }} />
                 <Tooltip
                   contentStyle={{
@@ -158,7 +160,7 @@ export function OverviewView({
         <div className="rounded-lg border border-border-hairline bg-surface p-5 lg:col-span-2">
           <h2 className="text-sm font-semibold text-ink">Outcome Distribution</h2>
           <p className="mb-4 text-xs text-ink-muted">
-            Low-confidence audio routes to Review Required, never automatic violation.
+            Unclear audio goes to Review Required, never to an automatic deviation.
           </p>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -232,7 +234,7 @@ export function OverviewView({
                 <th className="px-3 py-2.5">Gate · Train</th>
                 <th className="px-3 py-2.5">Scenario</th>
                 <th className="px-3 py-2.5">Verdict</th>
-                <th className="px-3 py-2.5">Confidence</th>
+                <th className="px-3 py-2.5">Evidence</th>
                 <th className="px-3 py-2.5">Review</th>
                 <th className="px-3 py-2.5">Duration</th>
                 <th className="px-4 py-2.5 text-right">Action</th>
@@ -261,7 +263,7 @@ export function OverviewView({
                     <VerdictBadge verdict={job.overall_verdict} compact />
                   </td>
                   <td className="px-3 py-3 font-mono tabular-nums text-ink-secondary">
-                    {formatConfidence(job.overall_confidence)}
+                    {job.overall_verdict === 'PROCESSING_FAILED' ? '—' : evidenceLabel(job.overall_confidence, job.overall_verdict === 'REVIEW_REQUIRED' ? 'LOW' : 'HIGH')}
                   </td>
                   <td className="px-3 py-3 text-[11px] font-medium text-ink-secondary">
                     {job.review_status.replace(/_/g, ' ')}

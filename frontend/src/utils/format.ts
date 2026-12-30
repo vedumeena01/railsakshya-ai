@@ -16,8 +16,13 @@ export function formatBytes(bytes: number): string {
 }
 
 export function formatConfidence(value: number | null | undefined): string {
-  if (value === null || value === undefined) return 'N/A';
+  if (value === null || value === undefined) return 'not given';
   return `${Math.round(value * 100)}%`;
+}
+
+/** The evidence level comes from the engine: HIGH when every plausible reading agrees, LOW when a person must decide. */
+export function evidenceLabel(value: number | null | undefined, level: string): string {
+  return value === null || value === undefined ? level.charAt(0) + level.slice(1).toLowerCase() : formatConfidence(value);
 }
 
 export function verdictLabel(verdict: Verdict): string {

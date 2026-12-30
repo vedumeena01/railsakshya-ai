@@ -3,6 +3,7 @@
     python benchmarks/bench_transcripts.py            about a minute; writes results/transcripts.json
 
 The scenarios come from a seed that was not used for tuning. This says nothing about speech recognition.
+"dev" and "held" wording is known to the grammar; "fresh" wording was set aside before the grammar was widened.
 """
 from __future__ import annotations
 
@@ -28,7 +29,8 @@ CONDITIONS: dict[str, tuple[str, dict[str, Any]]] = {
     "clean text, no word times (as BHASHINI documents)": ("dev", {"word_times": False}),
     "6% of digits misheard, one transcript": ("dev", {"error_rate": 0.06}),
     "6% of digits misheard, two recognisers": ("dev", {"error_rate": 0.06, "second": True}),
-    "wording never seen by the grammar": ("held", {}),
+    "the second set of known wording": ("held", {}),
+    "wording never seen by the grammar": ("fresh", {}),
 }
 
 
@@ -53,9 +55,10 @@ def main() -> int:
     t0 = time.time()
     everything = generate(4 * N, SEED, 0.4)
     sets = {split: [s for s in everything if s.split == split][:N] for split in ("dev", "held")}
+    sets["fresh"] = generate(N, SEED, wording="fresh")
     result = {
         "date": dt.date.today().isoformat(), "engine": __version__, "seed": SEED, "synthetic": True, "machine": platform.processor(),
-        "note": "'dev' wording was visible while the grammar was written; 'held' wording was not. Digit errors are simulated.",
+        "note": "'dev' and 'held' wording was visible while the grammar was written; 'fresh' wording was not. Digit errors are simulated.",
         "conditions": {name: table(run_many(sets[split], **opt)) for name, (split, opt) in CONDITIONS.items()},
     }  # fmt: skip
     out = ROOT / "benchmarks" / "results" / "transcripts.json"

@@ -43,7 +43,7 @@ If `accepts_value` is true, a typed value may be sent with `target_id = event_id
 After each answer, load the analysis again: usually one or two further questions follow. Before a deviation is reported, the reviewer is asked to confirm each message it rests on. The new result appears in `reviewed`; `overall_verdict` stays as the machine left it. `components/ReviewQuestions.tsx` does all this.
 
 ## Settings
-See `.env.example`. Set `RAILSAKSHYA_TOKENS` before letting any other computer connect; the backend refuses to start on a public address without it. Then send `Authorization: Bearer <token>`. *The web app has no sign-in page yet.*
+See `.env.example`. Set `RAILSAKSHYA_TOKENS` before letting any other computer connect; the backend refuses to start on a shared address without it. Each entry is `role:name:token`; a review carries the name that belongs to the token, whatever name was typed. Send `Authorization: Bearer <token>`. The web app asks for the token when the backend needs one and keeps it for that browser tab only.
 
 ## Known limits
 * `POST /jobs` answers 422 `NO_RULE_PACK` when no rule pack covers the recording's day. Show the message; do not offer a retry.

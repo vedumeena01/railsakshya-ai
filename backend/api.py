@@ -28,7 +28,7 @@ from .config import LOOPBACK, ROLES, Settings
 from .service import NEARBY_S, Service, blank_stages
 from .store import new_id
 
-API_VERSION = "1.0.0"
+API_VERSION = "1.1.0"
 IST = timezone(timedelta(hours=5, minutes=30))
 MEDIA = {".wav": "audio/wav", ".mp3": "audio/mpeg", ".flac": "audio/flac", ".ogg": "audio/ogg", ".m4a": "audio/mp4"}
 JOBS_SQL = "SELECT j.*, r.filename, r.station, r.duration_s, r.data_origin, r.recorded_at, r.uploaded_at FROM jobs j JOIN recordings r ON r.id=j.recording_id"
@@ -56,20 +56,24 @@ Svc = Annotated[Service, Depends(service_of)]
 
 
 def needs(role: str) -> Callable[[Request], str]:
-    """Roles apply only when tokens are configured. On a single computer without tokens, the user is trusted."""
+    """Roles apply only when tokens are configured. On a single computer without tokens, the user is trusted.
+    Returns who is asking, for the log. A name that belongs to the token is also kept in request.state.person."""
 
     def check(request: Request) -> str:
-        tokens = service_of(request).settings.tokens
+        settings = service_of(request).settings
+        tokens, request.state.person, request.state.role = settings.tokens, None, None
         if not tokens:
             return "local"
         scheme, _, given = request.headers.get("authorization", "").partition(" ")
         digest = hashlib.sha256(given.encode()).digest()
-        found = next((r for t, r in tokens.items() if hashlib.sha256(t.encode()).digest() == digest), None) if scheme.lower() == "bearer" else None
-        if found is None:
+        token = next((t for t in tokens if hashlib.sha256(t.encode()).digest() == digest), None) if scheme.lower() == "bearer" else None
+        if token is None:
             raise ApiError(401, "UNAUTHENTICATED", "A valid access token is needed.")
+        found, name = tokens[token], settings.people.get(token)
         if ROLES.index(found) < ROLES.index(role):
             raise ApiError(403, "FORBIDDEN", f"This needs the {role} role.")
-        return found
+        request.state.person, request.state.role = name, found
+        return f"{name} ({found})" if name else found
 
     return check
 
@@ -125,7 +129,7 @@ def health(s: Svc) -> c.Health:
 
 
 @router.get("/system/status")
-def system_status(s: Svc, _: Viewer) -> c.SystemStatus:
+def system_status(s: Svc, _: Viewer, request: Request) -> c.SystemStatus:
     def state(name: str, ok: bool, why: str, otherwise: Any = "UNAVAILABLE") -> c.ServiceState:
         return c.ServiceState(name=name, status="HEALTHY" if ok else otherwise, detail=why)
 
@@ -135,6 +139,7 @@ def system_status(s: Svc, _: Viewer) -> c.SystemStatus:
     errors = [(j, present.job_status(j).error) for j in failed]
     return c.SystemStatus(
         api_version=API_VERSION, rule_pack_version=present.rule_pack(s.active_pack(None)).version, checked_at=present.now(),
+        signed_in=c.SignedIn(name=request.state.person, role=request.state.role) if request.state.role else None,
         services=[
             state("Analysis worker", s.running(), "running" if s.running() else "stopped: restart the backend"), state("Telugu and Hindi speech recognition (offline)", *local),
             state("English speech recognition (offline)", *english, "DEGRADED"), state("BHASHINI speech recognition", *cloud, "NOT_CONFIGURED"), state("Speech and speaker detection", *voices, "DEGRADED"),
@@ -286,8 +291,10 @@ def reviews(s: Svc, _: Viewer, job_id: str) -> c.ReviewList:
 
 
 @router.post("/jobs/{job_id}/reviews", status_code=201, responses={k: ERRORS[k] for k in (400, 404, 409)})
-def add_review(s: Svc, _: Reviewer, job_id: str, body: c.ReviewCreate) -> c.Review:
+def add_review(s: Svc, _: Reviewer, job_id: str, body: c.ReviewCreate, request: Request) -> c.Review:
+    """With a named access token, the review carries that name, whatever name was sent."""
     job = finished(s, job_id)
+    body.reviewer_name = request.state.person or body.reviewer_name
     if body.decision == "CORRECT_FIELDS" and not (body.field_corrections or body.answers):
         raise ApiError(400, "NOTHING_TO_CORRECT", "Give at least one corrected field or answer.")
     try:
@@ -330,11 +337,12 @@ def daily(s: Svc, role: Viewer, date: str) -> Response:
 
 
 @router.post("/stations/{station_code}/coverage", status_code=201, responses={400: ERRORS[400]})
-def declare_coverage(s: Svc, role: Admin, station_code: str, body: c.CoverageCreate) -> c.Coverage:
+def declare_coverage(s: Svc, role: Admin, station_code: str, body: c.CoverageCreate, request: Request) -> c.Coverage:
     """Added: state that every call of a station up to a time was supplied, so that silence means something."""
     until, station = moment(body.complete_until, "complete_until"), station_code.strip().upper()
     if until > time.time():
         raise ApiError(400, "INVALID_TIME", "complete_until is in the future.")
+    body.declared_by = request.state.person or body.declared_by
     with s.judging, s.store.write() as db:
         before = s.store.row("SELECT complete_until FROM coverage WHERE station=? ORDER BY id DESC LIMIT 1", station)
         old = before["complete_until"] if before else None

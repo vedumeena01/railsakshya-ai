@@ -1,7 +1,7 @@
 {
  "synthetic": true,
  "notice": "Fictional calls spoken by synthetic voices. Not railway recordings. Picked to show different outcomes, so they are not a performance sample.",
- "voices": "Piper te_IN-padmavathi and te_IN-venkatesh, trained on ai4bharat/indicvoices_r (CC-BY-4.0)",
+ "voices": "Telugu and Hindi: Piper te_IN-padmavathi and te_IN-venkatesh, trained on ai4bharat/indicvoices_r (CC-BY-4.0). English: Piper en_US-libritts_r, trained on LibriTTS-R (CC-BY-4.0)",
  "scenarios": [
   {
    "id": "S4101-00064",
@@ -368,6 +368,120 @@
      ]
     }
    ]
+  },
+  {
+   "id": "D5001-00016",
+   "about": "Stop the train! Every rule is met, but the Gate Keeper adds a warning.",
+   "language": "te",
+   "snr_db": 30.0,
+   "designed_outcome": "REVIEW_REQUIRED",
+   "benchmark_outcome": "REVIEW_REQUIRED",
+   "starts_at": "2026-12-29T15:00:00+05:30",
+   "calls": [
+    {
+     "file": "D5001-00016-c0.wav",
+     "offset_s": 0.2,
+     "spoken": [
+      {
+       "at_s": 0.6,
+       "role": "SM",
+       "text": "హలో గేట్ నంబర్ నైంటీ త్రీ ట్రైన్ నంబర్ నైన్ జీరో సెవెన్ సిక్స్ ఎయిట్ డౌన్ వస్తోంది గేట్ మూసివేయండి నా ప్రైవేట్ నంబర్ టెన్",
+       "truth": {
+        "gate": "93",
+        "train": "90768",
+        "direction": "DN",
+        "pn": "10"
+       }
+      },
+      {
+       "at_s": 11.908,
+       "role": "GK",
+       "text": "ట్రైన్ నంబర్ నైన్ జీరో సెవెన్ సిక్స్ ఎయిట్ డౌన్ అర్థమైంది మీ ప్రైవేట్ నంబర్ టెన్",
+       "truth": {
+        "train": "90768",
+        "direction": "DN",
+        "pn": "10"
+       }
+      },
+      {
+       "at_s": 17.301,
+       "role": "SM",
+       "text": "ట్రైన్ నంబర్ నైన్ జీరో సెవెన్ సిక్స్ ఎయిట్ స్టేషన్ నుంచి బయలుదేరింది",
+       "truth": {
+        "train": "90768"
+       }
+      }
+     ]
+    },
+    {
+     "file": "D5001-00016-c1.wav",
+     "offset_s": 126.342,
+     "spoken": [
+      {
+       "at_s": 0.6,
+       "role": "GK",
+       "text": "సార్ గేట్ నంబర్ నైంటీ త్రీ మూసేశాను నా ప్రైవేట్ నంబర్ ట్వంటీ సెవెన్ ట్రైన్ ఆపండి",
+       "truth": {
+        "gate": "93",
+        "pn": "27"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S4101-00056",
+   "about": "English. The Gate Keeper gives no private number.",
+   "language": "en",
+   "snr_db": 30.0,
+   "designed_outcome": "POTENTIAL_DEVIATION",
+   "benchmark_outcome": "POTENTIAL_DEVIATION",
+   "starts_at": "2026-12-29T16:00:00+05:30",
+   "calls": [
+    {
+     "file": "S4101-00056-c0.wav",
+     "offset_s": 0.2,
+     "spoken": [
+      {
+       "at_s": 0.6,
+       "role": "SM",
+       "text": "gate thirty three listen train number seven one zero two zero down line please close gate private number seventy seven",
+       "truth": {
+        "gate": "33",
+        "train": "71020",
+        "direction": "DN",
+        "pn": "77"
+       }
+      },
+      {
+       "at_s": 7.429,
+       "role": "GK",
+       "text": "train number seven one zero two zero down understood your private number seventy seven",
+       "truth": {
+        "train": "71020",
+        "direction": "DN",
+        "pn": "77"
+       }
+      }
+     ]
+    },
+    {
+     "file": "S4101-00056-c1.wav",
+     "offset_s": 125.939,
+     "spoken": [
+      {
+       "at_s": 0.6,
+       "role": "GK",
+       "text": "gate thirty three closed and locked",
+       "truth": {
+        "gate": "33"
+       }
+      }
+     ]
+    }
+   ],
+   "needs_coverage": true
   }
  ]
 }

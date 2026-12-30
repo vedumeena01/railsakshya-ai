@@ -73,7 +73,7 @@ class Service:
         if not path.exists():
             return {}
         raw = (yaml.safe_load(path.read_text("utf-8")) or {}).get("stations") or {}
-        return {str(k): {"gates": frozenset(str(g) for g in v.get("gates") or ()), "line_gate": v.get("line_gate"), "pn_digits": tuple(v.get("pn_digits") or (2,))} for k, v in raw.items()}
+        return {str(k): {"gates": frozenset(str(g) for g in v.get("gates") or ()), "line_gate": v.get("line_gate"), "pn_digits": tuple(v.get("pn_digits") or (2,)), "language": v.get("language")} for k, v in raw.items()}
 
     # --- recognisers ------------------------------------------------------------------------
     @property
@@ -173,6 +173,8 @@ class Service:
             info = RecordingInfo(id=rec["id"], sha256=rec["sha256"], filename=rec["filename"], started_at=rec["recorded_at"], station=station,
                                  line_gate=self.stations.get(station or "", {}).get("line_gate"), synthetic=rec["data_origin"] == "SYNTHETIC_DEMO")  # fmt: skip
             language = {"mixed": "auto"}.get(job["language"], job["language"])
+            if language == "auto":  # one short call is thin evidence for a language; the station's usual one is safer
+                language = self.stations.get(station or "", {}).get("language") or "auto"
             info, segments, heard = self._transcribe(self.path_of(rec), info, asr, language, progress)
             enter(3)
             analysis = analyse_segments(segments, [info], self.packs, self.engine_config(station), heard)

@@ -1,7 +1,7 @@
 import { Clock, Info, UserCheck } from 'lucide-react';
 import type { RuleEvaluation } from '../types/api';
 import { formatTime } from '../utils/format';
-import { ConfidencePill, RuleStatusBadge } from './StatusBadge';
+import { ReadingsPill, RuleStatusBadge } from './StatusBadge';
 
 interface CompliancePanelProps {
   rules: RuleEvaluation[];
@@ -56,7 +56,7 @@ export function CompliancePanel({ rules, rulePackVersion, onSeek }: CompliancePa
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <ConfidencePill value={rule.confidence} />
+                  <ReadingsPill rule={rule} />
                   {rule.timestamp_range && (
                     <button
                       type="button"

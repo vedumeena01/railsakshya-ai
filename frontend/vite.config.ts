@@ -24,5 +24,6 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     css: false,
+    env: { VITE_APP_MODE: 'DEMO_MODE' }, // the page tests use the built-in fixtures
   },
 });

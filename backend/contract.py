@@ -417,6 +417,13 @@ class RecentError(BaseModel):
     recovery_hint: str
 
 
+class SignedIn(BaseModel):
+    """Added: the holder of the access token. Reviews carry this name."""
+
+    name: str | None
+    role: Literal["viewer", "reviewer", "admin"]
+
+
 class SystemStatus(BaseModel):
     backend_reachable: bool = True
     api_version: str
@@ -426,6 +433,7 @@ class SystemStatus(BaseModel):
     models: list[ModelState]
     recent_errors: list[RecentError]
     checked_at: str
+    signed_in: SignedIn | None = None  # added; null when no access tokens are set
 
 
 class Health(BaseModel):

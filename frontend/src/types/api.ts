@@ -201,6 +201,8 @@ export interface RuleEvaluation {
   severity: 'INFO' | 'WARNING' | 'CRITICAL';
   confidence: number | null;
   confidence_level: ConfidenceLevel;
+  readings_tested?: number;
+  readings_failing?: number;
   explanation: string;
   observed_value?: string | null;
   expected_value?: string | null;
@@ -332,6 +334,7 @@ export interface DashboardSummary {
     gates_monitored: number;
   };
   gate_breakdown: Array<{
+    station_code?: string | null;
     gate_id: string;
     total: number;
     compliant: number;
@@ -371,6 +374,7 @@ export interface SystemStatus {
     loaded: boolean;
     license: string | null;
   }>;
+  signed_in?: { name: string | null; role: 'viewer' | 'reviewer' | 'admin' } | null;
   recent_errors: Array<{
     timestamp: string;
     component: string;

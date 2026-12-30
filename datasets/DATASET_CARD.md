@@ -14,7 +14,7 @@ Testing whether the software reaches the right outcome when the truth is known. 
 | Fresh audio, batch 1 | 72 scenarios, 147 files (Telugu 56, Hindi 7, English 9) | `--audio 72 --seed 4300 --audio-set final` |
 | Fresh audio, batch 2 | 72 scenarios, 150 files (Telugu 34, Hindi 24, English 14) | `--audio 72 --seed 4500 --audio-set final2` |
 | Fresh audio, batch 3 | 72 scenarios, 151 files (Telugu 47, Hindi 15, English 10) | `--audio 72 --seed 4700 --audio-set final3` |
-| Samples in the repository | 6 scenarios, 13 files | `samples/`, picked from the analysis audio to show different outcomes |
+| Samples in the repository | 8 scenarios, 17 files | `samples/`, picked from the analysis audio to show different outcomes |
 
 Generated files stay in `datasets/generated/` and are not committed. `manifest.json` records the seeds and the SHA-256 of the transcript set.
 
